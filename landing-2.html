@@ -9,10 +9,10 @@
   <!-- Google Fonts: Cormorant Garamond (editorial serif) + Manrope (clean sans) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Forum&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="web/booking.css?v=5">
-  <script src="web/booking.js?v=4" defer></script>
+  <link rel="stylesheet" href="web/booking.css?v=6">
+  <script src="web/booking.js?v=5" defer></script>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -69,7 +69,9 @@
 
     /* Fluid editorial serif headings */
     .hero-title {
-      font-size: clamp(2.4rem, 5.6vw, 4.9rem);
+      font-family: var(--bk-display);
+      font-size: clamp(2.75rem, 6.8vw, 5.4rem);
+      letter-spacing: 0.08rem;
       line-height: 1.07;
       font-weight: 400;
     }
@@ -318,18 +320,9 @@
 
     <!-- Centered Panorama Glass Lodge Editorial Composition -->
     <div class="relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-8 text-center text-pure my-auto">
-      <p class="micro-label text-pure/90 mb-5 sm:mb-6">
-        60 КМ ОТ МОСКВЫ &bull; НОСОВИХИНСКОЕ ШОССЕ &bull; РЕКА СЛОГАВКА
-      </p>
-
-      <h1 class="font-serif hero-title text-pure tracking-tight">
-        Дом у реки, где тишина<br class="hidden sm:inline" /> становится <span class="italic">роскошью</span>
-      </h1>
-
-      <p class="mt-6 flex flex-col gap-1 text-pure/90 max-w-2xl mx-auto leading-relaxed [word-spacing:0.1rem]">
-        <span class="text-[0.8rem] sm:text-lg font-medium [text-wrap:balance]">Снять современный барнхаус посуточно</span>
-        <span class="text-[0.8rem] sm:text-base [text-wrap:balance]">60&nbsp;км от Москвы · участок 15&nbsp;соток · 4&nbsp;взрослых</span>
-      </p>
+      <h1 class="font-serif hero-title text-pure">Дом у реки</h1>
+      <p class="bk-hero-lead">Снять современный барнхаус посуточно в&nbsp;60&nbsp;км от&nbsp;Москвы</p>
+      <p class="bk-hero-description">Современный дом с панорамными окнами в популярном стиле барнхаус (65,9 м² на участке 15 соток) в уединённом месте на живописном берегу реки Слогавка. Дом 2023 года постройки с новой мебелью и техникой для комфортного отдыха до четырёх взрослых вдали от городской суеты. Подъезд по Носовихинскому шоссе.</p>
 
       <!-- Бронирование на первом экране -->
       <form class="bk bk-hero" aria-label="Бронирование дома" data-bk>
@@ -348,79 +341,69 @@
           <button type="button" class="bk-primary" data-bk-book>Забронировать</button>
         </div>
         <div class="bk-foot">
+          <div class="bk-foot-info">
+            <p class="bk-note" data-bk-hero-breakdown hidden></p>
+            <p class="bk-confirm">Даты и итоговую стоимость подтвердит хозяин</p>
+          </div>
           <p class="bk-estimate" role="status">
-            <span data-bk-estimate>Стоимость проживания</span>
+            <span data-bk-estimate>Итого</span>
             <span data-bk-amount>от 5 900 ₽ / ночь</span>
           </p>
-          <p class="bk-confirm">Даты и итоговую стоимость подтвердит хозяин</p>
         </div>
         <template data-bk-pane="dates">
           <h2>Даты проживания</h2>
           <div class="bk-calendar" data-bk-calendar>
             <div class="bk-cal-head">
-              <button type="button" class="bk-icon bk-prev gold-action" data-bk-month="-1" aria-label="Предыдущий месяц"></button>
+              <button type="button" class="bk-icon bk-prev" data-bk-month="-1" aria-label="Предыдущий месяц"></button>
               <p data-bk-instruction role="status">Выберите дату заезда</p>
-              <button type="button" class="bk-icon bk-next gold-action" data-bk-month="1" aria-label="Следующий месяц"></button>
+              <button type="button" class="bk-icon bk-next" data-bk-month="1" aria-label="Следующий месяц"></button>
             </div>
             <div class="bk-months" data-bk-months aria-label="Календарь бронирования"></div>
             <p class="bk-note">Заезд с 16:00 · выезд до 12:00 · минимум 2 ночи</p>
-            <div class="bk-quick">
-              <button type="button" class="gold-action" data-bk-quick="today">Сегодня</button>
-              <button type="button" class="gold-action" data-bk-quick="tomorrow">Завтра</button>
-              <button type="button" class="gold-action" data-bk-quick="weekend">Выходные</button>
-              <button type="button" class="gold-action" data-bk-quick="clear">Сбросить</button>
-            </div>
           </div>
           <div class="bk-actions">
+            <button type="button" data-bk-clear>Сбросить</button>
             <button type="button" class="bk-primary" data-bk-apply>Готово</button>
           </div>
         </template>
         <template data-bk-pane="guests">
           <h2>Гости</h2>
-          <p class="bk-note">До четырёх гостей по взрослому тарифу. Состав группы подтвердит хозяин.</p>
           <div class="bk-guests">
-            <section class="bk-guest-group">
-              <h3>С ночёвкой</h3>
-              <div class="bk-line">
-                <p>Взрослые <small>До двух входят в стоимость</small></p>
-                <span class="bk-step">
-                  <button type="button" class="bk-icon bk-minus" data-bk-step="-1" aria-label="Уменьшить — Число взрослых"></button>
-                  <input type="number" inputmode="numeric" name="adults" aria-label="Число взрослых в базовом тарифе" min="1" max="2" value="2" required>
-                  <button type="button" class="bk-icon bk-plus" data-bk-step="1" aria-label="Увеличить — Число взрослых"></button>
-                </span>
-              </div>
-              <div class="bk-line">
-                <p>Дополнительные гости <small>С третьего гостя · 1 000 ₽ за человека за ночь</small></p>
-                <span class="bk-step">
-                  <button type="button" class="bk-icon bk-minus" data-bk-step="-1" aria-label="Уменьшить число дополнительных гостей"></button>
-                  <input type="number" inputmode="numeric" name="extraGuests" aria-label="Число дополнительных гостей" min="0" max="2" value="0" required>
-                  <button type="button" class="bk-icon bk-plus" data-bk-step="1" aria-label="Увеличить число дополнительных гостей"></button>
-                </span>
-              </div>
-              <div class="bk-line">
-                <label class="bk-check">
-                  <input type="checkbox" name="childrenUnder12">
-                  <span>Дети до 12 лет<small>Бесплатно</small></span>
-                </label>
-                <span class="bk-step" hidden>
-                  <button type="button" class="bk-icon bk-minus" data-bk-step="-1" aria-label="Уменьшить число детей до 12 лет"></button>
-                  <input type="number" inputmode="numeric" name="children" aria-label="Число детей до 12 лет" min="1" max="12" value="1" required disabled>
-                  <button type="button" class="bk-icon bk-plus" data-bk-step="1" aria-label="Увеличить число детей до 12 лет"></button>
-                </span>
-              </div>
-            </section>
-            <section class="bk-guest-group">
-              <h3>Без ночёвки</h3>
-              <div class="bk-line">
-                <p>Гости без ночёвки <small>500 ₽ за человека.</small></p>
-                <span class="bk-step">
-                  <button type="button" class="bk-icon bk-minus" data-bk-step="-1" aria-label="Уменьшить — Число гостей без ночёвки"></button>
-                  <input type="number" inputmode="numeric" name="dayGuests" aria-label="Число гостей без ночёвки" min="0" max="6" value="0" required>
-                  <button type="button" class="bk-icon bk-plus" data-bk-step="1" aria-label="Увеличить — Число гостей без ночёвки"></button>
-                </span>
-              </div>
-              <p class="bk-note">Можно добавить к проживающим.</p>
-            </section>
+            <div class="bk-line">
+              <p>Взрослые <small>Четыре гостя входят в стоимость</small></p>
+              <span class="bk-step">
+                <button type="button" class="bk-icon bk-minus" data-bk-step="-1" aria-label="Уменьшить число взрослых"></button>
+                <input type="number" inputmode="numeric" name="adults" aria-label="Число взрослых в базовом тарифе" min="1" max="4" value="2" required>
+                <button type="button" class="bk-icon bk-plus" data-bk-step="1" aria-label="Увеличить число взрослых"></button>
+              </span>
+            </div>
+            <div class="bk-line">
+              <label class="bk-check">
+                <input type="checkbox" name="childrenUnder12">
+                <span>Дети до 12 лет<small>Бесплатно</small></span>
+              </label>
+              <span class="bk-step">
+                <button type="button" class="bk-icon bk-minus" data-bk-step="-1" aria-label="Уменьшить число детей до 12 лет"></button>
+                <input type="number" inputmode="numeric" name="children" aria-label="Число детей до 12 лет" min="0" max="12" value="0" required>
+                <button type="button" class="bk-icon bk-plus" data-bk-step="1" aria-label="Увеличить число детей до 12 лет"></button>
+              </span>
+            </div>
+            <div class="bk-line">
+              <p>Гости без ночёвки <small>500 ₽ за человека</small></p>
+              <span class="bk-step">
+                <button type="button" class="bk-icon bk-minus" data-bk-step="-1" aria-label="Уменьшить число гостей без ночёвки"></button>
+                <input type="number" inputmode="numeric" name="dayGuests" aria-label="Число гостей без ночёвки" min="0" max="6" value="0" required>
+                <button type="button" class="bk-icon bk-plus" data-bk-step="1" aria-label="Увеличить число гостей без ночёвки"></button>
+              </span>
+            </div>
+            <div class="bk-line">
+              <p>Дополнительные гости с ночёвкой <small>С пятого гостя — 1 000 ₽ за человека за ночь</small></p>
+              <span class="bk-step">
+                <button type="button" class="bk-icon bk-minus" data-bk-step="-1" aria-label="Уменьшить число дополнительных гостей с ночёвкой"></button>
+                <input type="number" inputmode="numeric" name="extraGuests" aria-label="Число дополнительных гостей с ночёвкой" min="0" max="2" value="0" required>
+                <button type="button" class="bk-icon bk-plus" data-bk-step="1" aria-label="Увеличить число дополнительных гостей с ночёвкой"></button>
+              </span>
+            </div>
           </div>
           <p class="bk-error" data-bk-guest-error role="alert" hidden></p>
           <p class="bk-estimate" role="status"><span>Доплаты за гостей</span><span data-bk-guest-cost>0 ₽</span></p>
@@ -484,18 +467,28 @@
           </div>
         </template>
         <template data-bk-pane="contact">
-          <h2>Заявка на бронирование</h2>
-          <p class="bk-range" data-bk-request-dates>Даты проживания</p>
-          <p data-bk-request-guests>Состав гостей</p>
-          <ul class="bk-list" data-bk-request-services hidden></ul>
-          <ul class="bk-costs" data-bk-costs hidden></ul>
-          <p class="bk-estimate" role="status">
-            <span data-bk-estimate>Стоимость проживания</span>
-            <span data-bk-amount>от 5 900 ₽ / ночь</span>
-          </p>
-          <p class="bk-note" data-bk-notes hidden></p>
+          <header class="bk-request-head">
+            <p>Заявка на бронирование</p>
+            <h2>Дом у реки</h2>
+            <p class="bk-note">От двух суток · Заезд с 16:00 · Выезд до 12:00</p>
+          </header>
+          <div class="bk-request">
+            <p class="bk-range" data-bk-request-dates>Даты проживания</p>
+            <p data-bk-request-nights hidden></p>
+            <p data-bk-request-guests>Состав гостей</p>
+            <div class="bk-actions" data-bk-date-action hidden>
+              <button type="button" data-bk-contact-dates>Выбрать даты</button>
+            </div>
+            <ul class="bk-list" data-bk-request-services hidden></ul>
+            <ul class="bk-costs" data-bk-costs hidden></ul>
+            <p class="bk-estimate" role="status">
+              <span data-bk-estimate>Стоимость проживания</span>
+              <span data-bk-amount>от 5 900 ₽ / ночь</span>
+            </p>
+            <p class="bk-note" data-bk-notes hidden></p>
+          </div>
           <div class="bk-contact">
-            <label class="bk-label">Ваш телефон
+            <label class="bk-label">Номер телефона
               <input type="tel" name="phone" autocomplete="tel" inputmode="tel" maxlength="20"
                 pattern="\+?[0-9](?:[ \(\)\-]*[0-9]){9,14}[ \)]?" title="Например, +7 915 123-45-67" placeholder="+7 915 123-45-67">
             </label>
@@ -524,13 +517,16 @@
         </template>
         <noscript><p>Чтобы уточнить даты, <a href="tel:+79154575972" title="Позвонить хозяину">позвоните хозяину</a>.</p></noscript>
       </form>
+      <div id="heroVideoControls" hidden>
+        <span>Видеообзор дома</span>
+        <button id="heroTogglePlay" type="button"><span id="heroPlayLabel">Пауза</span></button>
+        <button id="heroToggleMode" type="button">Показать фото</button>
+      </div>
     </div>
 
-    <!-- Bottom Hero Bar: Minimalist Scroll Cue + Quiet Video Controls -->
-    <div class="relative z-10 max-w-[1320px] w-full mx-auto px-5 sm:px-8 lg:px-12 pb-7 sm:pb-9 flex items-end justify-between">
-      <div class="w-24 hidden sm:block"></div>
-
-      <!-- Center scroll cue -->
+    <!-- Переход к описанию дома -->
+    <div class="relative z-10 max-w-[1320px] w-full mx-auto px-5 sm:px-8 lg:px-12 pb-7 sm:pb-9 flex">
+      <!-- Переход к описанию -->
       <a href="#about" aria-label="Перейти к описанию дома" class="mx-auto flex flex-col items-center gap-2.5 text-pure/85 hover:text-pure transition-colors">
         <span class="text-[10px] tracking-[0.22em] uppercase">Узнать больше</span>
         <span class="w-[1px] h-9 bg-pure/35 relative overflow-hidden block">
@@ -538,16 +534,6 @@
         </span>
       </a>
 
-      <!-- Quiet bottom-right Video controls (visible when video is loaded) -->
-      <div id="heroVideoControls" class="hidden items-center gap-1.5 bg-pure/15 backdrop-blur-md border border-pure/30 px-2.5 py-1.5 rounded-nordic text-pure">
-        <button id="heroTogglePlay" type="button" aria-label="Пауза или воспроизведение видео" class="p-1.5 hover:opacity-75 transition-opacity text-[10px] tracking-[0.16em] uppercase flex items-center gap-1.5">
-          <span id="heroPlayLabel">Пауза</span>
-        </button>
-        <span class="w-[1px] h-3.5 bg-pure/35"></span>
-        <button id="heroToggleMode" type="button" aria-label="Переключить видео или фото" class="p-1.5 hover:opacity-75 transition-opacity text-[10px] tracking-[0.16em] uppercase">
-          Фото
-        </button>
-      </div>
     </div>
   </section>
 
@@ -1837,7 +1823,7 @@
     }
 
     /* -----------------------------------------------------------------------
-     * 2. Hero Video Playback & Quiet Bottom-Right Toggle
+     * 2. Управление видео и фото под формой
      * ----------------------------------------------------------------------- */
     function initHeroVideo() {
       const video = document.getElementById('heroVideo');
@@ -1854,10 +1840,7 @@
           video.classList.remove('opacity-0');
           video.classList.add('opacity-100');
         }
-        if (controls) {
-          controls.classList.remove('hidden');
-          controls.classList.add('flex');
-        }
+        if (controls) controls.hidden = false;
       };
 
       video.addEventListener('loadeddata', revealVideo);
@@ -1870,7 +1853,7 @@
             playLabel.textContent = 'Пауза';
           } else {
             video.pause();
-            playLabel.textContent = 'Играть';
+            playLabel.textContent = 'Воспроизвести';
           }
         });
       }
@@ -1881,11 +1864,11 @@
           if (mediaStore.videoVisible) {
             video.classList.remove('opacity-0');
             video.classList.add('opacity-100');
-            modeBtn.textContent = 'Фото';
+            modeBtn.textContent = 'Показать фото';
           } else {
             video.classList.remove('opacity-100');
             video.classList.add('opacity-0');
-            modeBtn.textContent = 'Видео';
+            modeBtn.textContent = 'Показать видео';
           }
         });
       }
@@ -1911,7 +1894,7 @@
       video.load();
       video.play().catch(() => {});
       if (playLabel) playLabel.textContent = 'Пауза';
-      if (modeBtn) modeBtn.textContent = 'Фото';
+      if (modeBtn) modeBtn.textContent = 'Показать фото';
     }
 
     /* -----------------------------------------------------------------------
