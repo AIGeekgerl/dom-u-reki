@@ -5,7 +5,6 @@
   --bk-field: #fffaf3;
   --bk-edge: #d7c7b5;
   --bk-action: #644b39;
-  --bk-active: #8a674e;
   --bk-action-text: #fffaf2;
   --bk-range: #ead9c5;
   --bk-page-bg: #14251e;
@@ -15,8 +14,16 @@
   --bk-green-muted: #b6cabb;
   --bk-green-edge: #587267;
   --bk-green-action: #c3dab8;
-  --bk-green-active: #a7c69a;
-  --bk-green-range: #3c5a48;
+  --bk-sand-stripe: #e3c9a7;
+  --bk-sand-picked: #d7b994;
+  --bk-hatched-range: repeating-linear-gradient(135deg, var(--bk-range) 0 0.25rem, var(--bk-sand-stripe) 0.25rem 0.35rem);
+  --bk-gold-edge: #c89555;
+  --bk-gold-middle: #e9c681;
+  --bk-gold-light: #f3d9a1;
+  --bk-gold-ink: #32200f;
+  --bk-gold-sheen: rgb(255 249 228 / 0.65);
+  --bk-gold-time: 0.75s;
+  --bk-gold-gradient: linear-gradient(112deg, var(--bk-gold-edge), var(--bk-gold-light) 38%, var(--bk-gold-middle) 58%, var(--bk-gold-edge));
   --bk-alert: #8b3426;
   --bk-green-alert: #ffd1b8;
   --bk-overlay: rgb(26 21 16 / 0.6);
@@ -104,7 +111,6 @@ body:has(.bk-page) {
   --bk-control: var(--bk-field);
   --bk-border: var(--bk-edge);
   --bk-cta: var(--bk-action);
-  --bk-cta-hover: var(--bk-active);
   --bk-cta-text: var(--bk-action-text);
   --bk-period: var(--bk-range);
   --bk-error: var(--bk-alert);
@@ -124,9 +130,13 @@ body:has(.bk-page) {
   --bk-control: var(--bk-green-field);
   --bk-border: var(--bk-green-edge);
   --bk-cta: var(--bk-green-action);
-  --bk-cta-hover: var(--bk-green-active);
   --bk-cta-text: var(--bk-page-bg);
-  --bk-period: var(--bk-green-range);
+  --bk-period: var(--bk-hatched-range);
+  --bk-range-ink: var(--bk-name);
+  --bk-date-picked: var(--bk-sand-picked);
+  --bk-date-picked-ink: var(--bk-name);
+  --bk-range-radius: 0;
+  --bk-date-dialog-width: 27rem;
   --bk-error: var(--bk-green-alert);
   color-scheme: dark;
   display: grid;
@@ -134,7 +144,7 @@ body:has(.bk-page) {
   gap: 1rem;
 }
 
-.bk-standalone .bk-date-card,
+.bk-standalone .bk-options,
 .bk-standalone .bk-side {
   display: grid;
   gap: 1rem;
@@ -148,12 +158,6 @@ body:has(.bk-page) {
 .bk-row {
   display: grid;
   align-items: stretch;
-  gap: 0.5rem;
-}
-
-.bk-date-pair {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.5rem;
 }
 
@@ -211,27 +215,61 @@ body:has(.bk-page) {
   pointer-events: none;
 }
 
+/* Единая позолота для основных кнопок на сайте и в формах. */
+.gold-action,
+.bk .bk-primary {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--bk-gold-ink);
+  background: var(--bk-gold-gradient);
+
+  &:hover {
+    box-shadow: var(--bk-shadow-hover);
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(105deg, transparent 30%, var(--bk-gold-sheen) 50%, transparent 70%);
+    background-size: 250% 100%;
+  }
+}
+
+.gold-action:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
 .bk .bk-primary {
   display: block;
   padding-inline: 1rem;
   border: 1px solid transparent;
   border-radius: var(--bk-radius-field);
-  background: var(--bk-cta);
-  color: var(--bk-cta-text);
   text-decoration: none;
   text-align: center;
   text-wrap: nowrap;
   font-weight: 690;
   line-height: 2.8rem;
 
-  &:hover {
-    background: var(--bk-cta-hover);
-    box-shadow: var(--bk-shadow-hover);
-  }
-
   &:disabled {
     opacity: 0.55;
   }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.gold-action, .bk-primary):is(:hover, :focus-visible)::after {
+    animation: bk-gold-shine var(--bk-gold-time) ease-out both;
+  }
+}
+
+@keyframes bk-gold-shine {
+  0% { opacity: 0; background-position: 100% 0; }
+  25%, 75% { opacity: 1; }
+  100% { opacity: 0; background-position: 0 0; }
 }
 
 .bk-foot, .bk-estimate, .bk-actions, .bk-quick {
@@ -433,7 +471,7 @@ body:has(.bk-dialog[open]) {
   min-width: 0;
   padding: 0;
   border: 1px solid transparent;
-  border-radius: var(--bk-radius-field);
+  border-radius: var(--bk-day-radius, var(--bk-radius-field));
   background: var(--bk-day-bg, transparent);
 
   &:hover:not(:disabled) {
@@ -446,11 +484,13 @@ body:has(.bk-dialog[open]) {
 
   &[data-bk-in-range] {
     --bk-day-bg: var(--bk-period);
+    --bk-day-radius: var(--bk-range-radius, var(--bk-radius-field));
+    color: var(--bk-range-ink, var(--bk-text));
   }
 
   &[aria-pressed="true"] {
-    --bk-day-bg: var(--bk-cta);
-    color: var(--bk-cta-text);
+    --bk-day-bg: var(--bk-date-picked, var(--bk-cta));
+    color: var(--bk-date-picked-ink, var(--bk-cta-text));
     font-weight: 700;
   }
 
@@ -680,20 +720,22 @@ body:has(.bk-dialog[open]) {
     border-radius: var(--bk-radius-panel);
   }
 
-  .bk-dialog[data-bk-kind="dates"],
+  .bk-dialog[data-bk-kind="dates"] {
+    --bk-dialog-width: var(--bk-date-dialog-width, 42rem);
+  }
+
   .bk-dialog[data-bk-kind="services"] {
     --bk-dialog-width: 42rem;
   }
 
   .bk-pane { padding: 1.35rem; }
 
-  .bk-dialog .bk-months,
+  .bk-hero .bk-dialog .bk-months,
   .bk-services,
   .bk-pair {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .bk-standalone .bk-month + .bk-month { display: none; }
 }
 
 @media (width > 839px) {

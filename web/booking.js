@@ -182,7 +182,8 @@
       amount: form.querySelector('[data-bk-amount]').textContent,
       services: form.querySelector('[data-bk-open="services"] [data-bk-value]').textContent
     };
-    const calendarInline = form.querySelector('[data-bk-calendar]');
+    const rangeField = dateFields.find(button => button.dataset.bkDate === 'range');
+    const checkoutField = rangeField || dateFields.find(button => button.dataset.bkDate === 'checkout');
     const panes = new Map();
     const triggerButtons = [...form.querySelectorAll('[data-bk-open]')];
     let dialog;
@@ -261,11 +262,13 @@
       serviceFields();
       const values = data();
       const result = quote(values);
-      const selected = [values.checkin, values.checkout];
+      const dates = Object.fromEntries(['checkin', 'checkout'].map(name => {
+        const day = parseDay(values[name]);
+        return [name, day === null ? '' : dayFormat.format(dayDate(day))];
+      }));
+      if (dates.checkin) dates.range = dates.checkin + ' — ' + (dates.checkout || '…');
       dateFields.forEach((button, index) => {
-        const day = parseDay(selected[index]);
-        button.querySelector('[data-bk-value]').textContent =
-          day === null ? initial.dates[index] : dayFormat.format(dayDate(day));
+        button.querySelector('[data-bk-value]').textContent = dates[button.dataset.bkDate] || initial.dates[index];
       });
       form.querySelector('[data-bk-open="guests"] [data-bk-value]').textContent = values.children.length
         ? number.format(values.adults) + ' ' + L.adult + ', ' + number.format(values.children.length) + ' ' + L.children
@@ -302,7 +305,7 @@
     }
 
     function calendarElement() {
-      return calendarInline || panes.get('dates')?.querySelector('[data-bk-calendar]');
+      return panes.get('dates')?.querySelector('[data-bk-calendar]');
     }
 
     function calendarMin() {
@@ -328,7 +331,7 @@
       const earliest = calendarMin();
       const today = currentDay();
       const monthTemplate = form.querySelector('[data-bk-month-template]');
-      const monthCount = calendarInline ? 1 : 2;
+      const monthCount = rangeField ? 1 : 2;
       grid.replaceChildren();
       for (let index = 0; index < monthCount; index++) {
         const first = monthStart(visibleMonth, index);
@@ -360,7 +363,7 @@
       }
       calendar.querySelector('[data-bk-month="-1"]').disabled = visibleMonth <= monthStart(earliest);
       calendarInstruction();
-      if (calendarInline || dialog?.open) {
+      if (dialog?.open) {
         const visibleDays = [...grid.querySelectorAll('[data-bk-day]:enabled')]
           .filter(button => button.getClientRects().length);
         const focusDay = visibleDays.find(button => Number(button.dataset.bkDay) === calendarFocus) || visibleDays[0];
@@ -382,7 +385,7 @@
     }
 
     function revealMonth(day) {
-      const shownMonths = calendarInline || matchMedia('(width <= 639px)').matches ? 1 : 2;
+      const shownMonths = rangeField || matchMedia('(width <= 639px)').matches ? 1 : 2;
       if (day < visibleMonth || day >= monthStart(visibleMonth, shownMonths)) visibleMonth = monthStart(day);
     }
 
@@ -541,18 +544,20 @@
     function showDates(which, trigger) {
       const start = parseDay(fieldValue('checkin'));
       const end = parseDay(fieldValue('checkout'));
-      dateMode = which === 'checkout' && start !== null ? 'checkout' : 'checkin';
+      const choosingEnd = which === 'checkout' || which === 'range' && end === null;
+      dateMode = choosingEnd && start !== null ? 'checkout' : 'checkin';
       dateError = false;
       calendarFocus = dateMode === 'checkout' ? end ?? calendarMin() : start ?? currentDay();
       visibleMonth = monthStart(calendarFocus);
-      if (!calendarInline) showPane('dates', trigger);
+      showPane('dates', trigger);
       renderCalendar({ moveFocus: true });
     }
 
     function showContact(trigger = mainButton) {
       const selection = renderSummary();
       if (!selection.result.validDates || parseDay(selection.values.checkin) < currentDay()) {
-        showDates(selection.values.checkin ? 'checkout' : 'checkin', dateFields[selection.values.checkin ? 1 : 0]);
+        const trigger = selection.values.checkin && parseDay(selection.values.checkin) >= currentDay() ? checkoutField : dateFields[0];
+        showDates(trigger.dataset.bkDate, trigger);
         return;
       }
       if (selection.result.hasMissingAges) {
@@ -701,9 +706,8 @@
     for (const button of triggerButtons) {
       if (button.hasAttribute('aria-haspopup')) button.setAttribute('aria-expanded', 'false');
     }
-    if (calendarInline) renderCalendar();
     matchMedia('(width <= 639px)').addEventListener('change', () => {
-      if (calendarInline || activeName === 'dates') renderCalendar();
+      if (activeName === 'dates' && dialog.open) renderCalendar();
     });
     renderSummary();
 

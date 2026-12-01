@@ -11,8 +11,8 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:url" content="https://aigeekgerl.github.io/dom-u-reki/booking.html">
-  <link rel="stylesheet" href="web/booking.css?v=1">
-  <script src="web/booking.js?v=1" defer></script>
+  <link rel="stylesheet" href="web/booking.css?v=2">
+  <script src="web/booking.js?v=2" defer></script>
 </head>
 <body>
   <main>
@@ -21,15 +21,29 @@
       <form class="bk bk-standalone" aria-label="Бронирование дома" data-bk>
         <input class="bk-carrier" type="text" name="checkin" tabindex="-1" aria-hidden="true" readonly>
         <input class="bk-carrier" type="text" name="checkout" tabindex="-1" aria-hidden="true" readonly>
-        <section class="bk-date-card" aria-label="Даты проживания">
-          <div class="bk-date-pair">
-            <button type="button" class="bk-field" data-bk-open="dates" data-bk-date="checkin">
-              <span>Заезд</span><span data-bk-value>Выберите дату</span>
-            </button>
-            <button type="button" class="bk-field" data-bk-open="dates" data-bk-date="checkout">
-              <span>Выезд</span><span data-bk-value>Выберите дату</span>
-            </button>
-          </div>
+        <section class="bk-options" aria-label="Даты, гости и услуги">
+          <button type="button" class="bk-field" data-bk-open="dates" data-bk-date="range" aria-haspopup="dialog">
+            <span>Даты проживания</span><span data-bk-value>Выберите даты</span>
+          </button>
+          <button type="button" class="bk-field" data-bk-open="guests" aria-haspopup="dialog">
+            <span>Гости</span><span data-bk-value>2 взрослых</span>
+          </button>
+          <button type="button" class="bk-field" data-bk-open="services" aria-haspopup="dialog">
+            <span>Услуги и пожелания</span><span data-bk-value>Добавить</span>
+          </button>
+        </section>
+        <section class="bk-side" aria-label="Стоимость проживания">
+          <p class="bk-estimate" role="status">
+            <span data-bk-estimate>Стоимость проживания</span>
+            <span data-bk-amount>от 5 900 ₽ / ночь</span>
+          </p>
+          <ul class="bk-costs" data-bk-costs hidden></ul>
+          <p class="bk-note" data-bk-notes hidden></p>
+          <button type="button" class="bk-primary" data-bk-book>Забронировать</button>
+          <p class="bk-confirm">Даты и итоговую стоимость подтвердит хозяин</p>
+        </section>
+        <template data-bk-pane="dates">
+          <h2>Даты проживания</h2>
           <div class="bk-calendar" data-bk-calendar>
             <div class="bk-cal-head">
               <button type="button" class="bk-icon bk-prev" data-bk-month="-1" aria-label="Предыдущий месяц"></button>
@@ -45,23 +59,10 @@
               <button type="button" data-bk-quick="clear">Сбросить</button>
             </div>
           </div>
-        </section>
-        <section class="bk-side" aria-label="Гости, услуги и стоимость">
-          <button type="button" class="bk-field" data-bk-open="guests" aria-haspopup="dialog">
-            <span>Гости</span><span data-bk-value>2 взрослых</span>
-          </button>
-          <button type="button" class="bk-field" data-bk-open="services" aria-haspopup="dialog">
-            <span>Услуги и пожелания</span><span data-bk-value>Добавить</span>
-          </button>
-          <p class="bk-estimate" role="status">
-            <span data-bk-estimate>Стоимость проживания</span>
-            <span data-bk-amount>от 5 900 ₽ / ночь</span>
-          </p>
-          <ul class="bk-costs" data-bk-costs hidden></ul>
-          <p class="bk-note" data-bk-notes hidden></p>
-          <button type="button" class="bk-primary" data-bk-book>Забронировать</button>
-          <p class="bk-confirm">Даты и итоговую стоимость подтвердит хозяин</p>
-        </section>
+          <div class="bk-actions">
+            <button type="button" class="bk-primary" data-bk-apply>Готово</button>
+          </div>
+        </template>
         <template data-bk-pane="guests">
           <h2>Гости</h2>
           <p class="bk-note">До 4 гостей с ночёвкой. Для каждого ребёнка укажите возраст и нужно ли отдельное место.</p>
