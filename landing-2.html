@@ -11,6 +11,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
+  <link rel="stylesheet" href="web/booking.css?v=1">
+  <script src="web/booking.js?v=1" defer></script>
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -302,9 +305,9 @@
   </div>
 
   <!-- ======================================================================= -->
-  <!-- 2. FULL-BLEED VIDEO HERO (100vh)                                        -->
+  <!-- 2. Панорамное видео и форма бронирования -->
   <!-- ======================================================================= -->
-  <section id="hero" class="relative min-h-screen h-screen flex flex-col justify-between overflow-hidden bg-stone">
+  <section id="hero" class="relative min-h-screen flex flex-col justify-between overflow-hidden bg-stone">
     <!-- Scenic Background Image (always crisp & bright behind video) -->
     <img
       id="heroFallbackImg"
@@ -334,10 +337,10 @@
     ></div>
 
     <!-- Top spacer for fixed header -->
-    <div class="h-20 relative z-10"></div>
+    <div class="h-20 shrink-0 relative z-10"></div>
 
     <!-- Centered Panorama Glass Lodge Editorial Composition -->
-    <div class="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 text-center text-pure my-auto">
+    <div class="relative z-10 max-w-6xl w-full mx-auto px-5 sm:px-8 text-center text-pure my-auto">
       <p class="micro-label text-pure/90 mb-5 sm:mb-6">
         60 КМ ОТ МОСКВЫ &bull; НОСОВИХИНСКОЕ ШОССЕ &bull; РЕКА СЛОГАВКА
       </p>
@@ -350,22 +353,198 @@
         Современный панорамный барнхаус 65,9&nbsp;м² на уединённом участке 15&nbsp;соток для 4&nbsp;гостей
       </p>
 
-      <!-- Dual Action Row -->
-      <div class="mt-9 sm:mt-10 flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4">
-        <button
-          type="button"
-          data-open-booking
-          class="w-full sm:w-auto px-8 py-4 rounded-nordic bg-pure text-ink text-[11px] tracking-[0.2em] uppercase font-medium hover:bg-alabaster transition-colors"
-        >
-          Забронировать даты
-        </button>
-        <a
-          href="#rates"
-          class="w-full sm:w-auto px-8 py-4 rounded-nordic border border-pure/75 text-pure text-[11px] tracking-[0.2em] uppercase font-medium hover:bg-pure hover:text-ink transition-colors"
-        >
-          Рассчитать стоимость
-        </a>
-      </div>
+      <!-- Бронирование на первом экране -->
+      <form class="bk bk-hero" aria-label="Бронирование дома" data-bk>
+        <input class="bk-carrier" type="text" name="checkin" tabindex="-1" aria-hidden="true" readonly>
+        <input class="bk-carrier" type="text" name="checkout" tabindex="-1" aria-hidden="true" readonly>
+        <div class="bk-row">
+          <button type="button" class="bk-field" data-bk-open="dates" data-bk-date="checkin" aria-haspopup="dialog">
+            <span>Заезд</span><span data-bk-value>Выберите дату</span>
+          </button>
+          <button type="button" class="bk-field" data-bk-open="dates" data-bk-date="checkout" aria-haspopup="dialog">
+            <span>Выезд</span><span data-bk-value>Выберите дату</span>
+          </button>
+          <button type="button" class="bk-field" data-bk-open="guests" aria-haspopup="dialog">
+            <span>Гости</span><span data-bk-value>2 взрослых</span>
+          </button>
+          <button type="button" class="bk-field" data-bk-open="services" aria-haspopup="dialog">
+            <span>Услуги и пожелания</span><span data-bk-value>Добавить</span>
+          </button>
+          <button type="button" class="bk-primary" data-bk-book>Забронировать</button>
+        </div>
+        <div class="bk-foot">
+          <p class="bk-estimate" role="status">
+            <span data-bk-estimate>Стоимость проживания</span>
+            <span data-bk-amount>от 5 900 ₽ / ночь</span>
+          </p>
+          <p class="bk-confirm">Даты и итоговую стоимость подтвердит хозяин</p>
+        </div>
+        <template data-bk-pane="dates">
+          <h2>Даты проживания</h2>
+          <div class="bk-calendar" data-bk-calendar>
+            <div class="bk-cal-head">
+              <button type="button" class="bk-icon bk-prev" data-bk-month="-1" aria-label="Предыдущий месяц"></button>
+              <p data-bk-instruction role="status">Выберите дату заезда</p>
+              <button type="button" class="bk-icon bk-next" data-bk-month="1" aria-label="Следующий месяц"></button>
+            </div>
+            <div class="bk-months" data-bk-months aria-label="Календарь бронирования"></div>
+            <p class="bk-note">Заезд с 16:00 · выезд до 12:00 · минимум 2 ночи</p>
+            <div class="bk-quick">
+              <button type="button" data-bk-quick="today">Сегодня</button>
+              <button type="button" data-bk-quick="tomorrow">Завтра</button>
+              <button type="button" data-bk-quick="weekend">Выходные</button>
+              <button type="button" data-bk-quick="clear">Сбросить</button>
+            </div>
+          </div>
+          <div class="bk-actions">
+            <button type="button" class="bk-primary" data-bk-apply>Готово</button>
+          </div>
+        </template>
+        <template data-bk-pane="guests">
+          <h2>Гости</h2>
+          <p class="bk-note">До 4 гостей с ночёвкой. Для каждого ребёнка укажите возраст и нужно ли отдельное место.</p>
+          <div class="bk-line">
+            <p>Взрослые</p>
+            <span class="bk-step">
+              <button type="button" class="bk-icon bk-minus" data-bk-step="-1" aria-label="Уменьшить — Число взрослых"></button>
+              <input type="number" inputmode="numeric" name="adults" aria-label="Число взрослых" min="1" max="4" value="2" required>
+              <button type="button" class="bk-icon bk-plus" data-bk-step="1" aria-label="Увеличить — Число взрослых"></button>
+            </span>
+          </div>
+          <div class="bk-line">
+            <p>Дети до 18 лет</p>
+            <span class="bk-step">
+              <button type="button" class="bk-icon bk-minus" data-bk-step="-1" aria-label="Уменьшить — Число детей"></button>
+              <input type="number" inputmode="numeric" name="children" aria-label="Число детей" min="0" max="3" value="0" required>
+              <button type="button" class="bk-icon bk-plus" data-bk-step="1" aria-label="Увеличить — Число детей"></button>
+            </span>
+          </div>
+          <div class="bk-children" data-bk-children hidden></div>
+          <p class="bk-note">Для детей младше 12 лет без отдельного места в расчёте нет доплаты. Условия для 10–11 лет подтвердит хозяин.</p>
+          <div class="bk-actions">
+            <button type="button" class="bk-primary" data-bk-apply>Готово</button>
+          </div>
+        </template>
+        <template data-bk-pane="services">
+          <h2>Услуги и пожелания</h2>
+          <div class="bk-services">
+            <section class="bk-group">
+              <h3>Услуги и доплаты</h3>
+              <div class="bk-line">
+                <p>Банный чан <small>4 500 ₽ за топку на 3–4 часа</small></p>
+                <span class="bk-step">
+                  <button type="button" class="bk-icon bk-minus" data-bk-step="-1" aria-label="Уменьшить — Число топок чана"></button>
+                  <input type="number" inputmode="numeric" name="tub" aria-label="Число топок чана" min="0" max="99" value="0" required>
+                  <button type="button" class="bk-icon bk-plus" data-bk-step="1" aria-label="Увеличить — Число топок чана"></button>
+                </span>
+              </div>
+              <div class="bk-pair" data-bk-tub-times hidden>
+                <label>День чана<input type="date" name="tubDate" disabled></label>
+                <label>Желаемое время<input type="time" name="tubTime" disabled></label>
+              </div>
+              <div class="bk-line">
+                <p>Гости без ночёвки <small>500 ₽ за человека</small></p>
+                <span class="bk-step">
+                  <button type="button" class="bk-icon bk-minus" data-bk-step="-1" aria-label="Уменьшить — Число гостей без ночёвки"></button>
+                  <input type="number" inputmode="numeric" name="dayGuests" aria-label="Число гостей без ночёвки" min="0" max="6" value="0" required>
+                  <button type="button" class="bk-icon bk-plus" data-bk-step="1" aria-label="Увеличить — Число гостей без ночёвки"></button>
+                </span>
+              </div>
+              <label class="bk-check">
+                <input type="checkbox" name="dog">
+                <span>Приедем с маленькой собакой<small>По согласованию, от 1 500 ₽</small></span>
+              </label>
+              <label class="bk-label" data-bk-dog-details hidden>Порода или размер собаки<input type="text" name="dogDetails" maxlength="80" placeholder="Например, шпиц" disabled></label>
+            </section>
+            <section class="bk-group">
+              <h3>Пожелания к заезду</h3>
+              <label class="bk-check">
+                <input type="checkbox" name="selfCheckin">
+                <span>Бесконтактное заселение</span>
+              </label>
+              <label class="bk-check">
+                <input type="checkbox" name="documents">
+                <span>Отчётные документы<small>По согласованию</small></span>
+              </label>
+              <label class="bk-check">
+                <input type="checkbox" name="highChair">
+                <span>Детский стульчик</span>
+              </label>
+              <div class="bk-line">
+                <p>Велосипеды для взрослых</p>
+                <span class="bk-step">
+                  <button type="button" class="bk-icon bk-minus" data-bk-step="-1" aria-label="Уменьшить — Число велосипедов"></button>
+                  <input type="number" inputmode="numeric" name="bikes" aria-label="Число велосипедов" min="0" max="2" value="0" required>
+                  <button type="button" class="bk-icon bk-plus" data-bk-step="1" aria-label="Увеличить — Число велосипедов"></button>
+                </span>
+              </div>
+              <label class="bk-check">
+                <input type="checkbox" name="sup">
+                <span>Уточнить наличие сапбордов</span>
+              </label>
+              <label class="bk-label">Планируемое время приезда<input type="time" name="arrivalTime"></label>
+              <label class="bk-label">Другие пожелания<textarea name="comment" rows="2" maxlength="400" placeholder="Например, нужен ранний заезд"></textarea></label>
+            </section>
+          </div>
+          <p class="bk-note">Хозяин подтвердит выбранное. Мангал, шампуры, уголь и розжиг входят в проживание.</p>
+          <p class="bk-estimate" role="status"><span data-bk-estimate>Стоимость проживания</span><span data-bk-amount>от 5 900 ₽ / ночь</span></p>
+          <div class="bk-actions">
+            <button type="button" class="bk-primary" data-bk-apply>Готово</button>
+          </div>
+        </template>
+        <template data-bk-pane="contact">
+          <h2>Заявка на бронирование</h2>
+          <p class="bk-range" data-bk-request-dates>Даты проживания</p>
+          <p data-bk-request-guests>Состав гостей</p>
+          <ul class="bk-list" data-bk-request-services hidden></ul>
+          <ul class="bk-costs" data-bk-costs hidden></ul>
+          <p class="bk-estimate" role="status">
+            <span data-bk-estimate>Стоимость проживания</span>
+            <span data-bk-amount>от 5 900 ₽ / ночь</span>
+          </p>
+          <p class="bk-note" data-bk-notes hidden></p>
+          <div class="bk-contact">
+            <label class="bk-label">Ваш телефон
+              <input type="tel" name="phone" autocomplete="tel" inputmode="tel" maxlength="20"
+                pattern="\+?[0-9](?:[ \(\)\-]*[0-9]){9,14}[ \)]?" title="Например, +7 915 123-45-67" placeholder="+7 915 123-45-67">
+            </label>
+            <button type="submit" class="bk-primary" data-bk-prepare>Подготовить заявку</button>
+          </div>
+          <div class="bk-ready" hidden>
+            <p role="status">Заявка готова к отправке</p>
+            <a class="bk-primary" data-bk-whatsapp href="https://wa.me/79154575972" title="Открыть заявку в WhatsApp" target="_blank" rel="nofollow noopener">Отправить в WhatsApp</a>
+            <div class="bk-actions">
+              <button type="button" data-bk-copy>Скопировать заявку</button>
+              <a href="tel:+79154575972" title="Позвонить хозяину">Позвонить хозяину</a>
+            </div>
+            <p class="bk-note" data-bk-copy-status hidden role="status">Заявка скопирована</p>
+            <pre data-bk-message hidden tabindex="0" aria-label="Текст заявки"></pre>
+            <button type="button" data-bk-edit>Изменить данные</button>
+          </div>
+        </template>
+        <template data-bk-child>
+          <fieldset class="bk-child">
+            <legend>Ребёнок</legend>
+            <label>Возраст
+              <input type="number" inputmode="numeric" min="0" max="17" placeholder="Полных лет" required>
+            </label>
+            <label class="bk-check">
+              <input type="checkbox">
+              <span>Нужно отдельное спальное место</span>
+            </label>
+          </fieldset>
+        </template>
+        <template data-bk-month-template>
+          <section class="bk-month">
+            <h3>Месяц</h3>
+            <div class="bk-week" aria-hidden="true">
+              <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
+            </div>
+            <div class="bk-days" role="group" aria-label="Дни месяца"></div>
+          </section>
+        </template>
+        <noscript><p>Чтобы уточнить даты, <a href="tel:+79154575972" title="Позвонить хозяину">позвоните хозяину</a>.</p></noscript>
+      </form>
     </div>
 
     <!-- Bottom Hero Bar: Minimalist Scroll Cue + Quiet Video Controls -->
@@ -1030,7 +1209,7 @@
             </div>
 
             <div id="calcNyNote" class="hidden px-3.5 py-2.5 bg-pure border border-sandBorder rounded-nordic text-xs text-ink">
-              Даты включают новогодний период (31&nbsp;декабря &ndash; 3&nbsp;января): действует специальный тариф 55&nbsp;000&nbsp;₽ для 4&nbsp;гостей.
+              Хозяин уточнит стоимость на новогодние даты. Пакет с 31&nbsp;декабря по 3&nbsp;января стоит 55&nbsp;000&nbsp;₽ для 4&nbsp;гостей.
             </div>
 
             <div class="pt-4 border-t border-hairline flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -1290,103 +1469,6 @@
         <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
       </svg>
     </button>
-  </div>
-
-  <!-- ======================================================================= -->
-  <!-- CLEAN WHITE SCANDINAVIAN BOOKING MODAL                                  -->
-  <!-- ======================================================================= -->
-  <div id="bookingModal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 sm:p-6 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="bookingModalTitle">
-    <div id="bookingModalBackdrop" class="fixed inset-0 bg-ink/35 backdrop-blur-[4px]"></div>
-
-    <div class="relative z-10 w-full max-w-lg bg-pure text-ink border border-hairline rounded-nordic p-7 sm:p-9 my-auto">
-      <button id="bookingModalClose" type="button" aria-label="Закрыть окно" class="absolute top-6 right-6 p-2 text-muted hover:text-ink transition-colors">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-        </svg>
-      </button>
-
-      <p class="micro-label text-muted">ЗАЯВКА НА БРОНИРОВАНИЕ</p>
-      <h3 id="bookingModalTitle" class="font-serif text-3xl text-ink mt-1.5">Дом у реки</h3>
-      <p class="mt-1 text-xs text-muted">От 2-х суток &bull; Заезд с 16:00, выезд до 12:00</p>
-
-      <!-- Pre-filled Summary -->
-      <div id="bookingSummary" class="mt-5 p-4 bg-alabaster border border-hairline rounded-nordic text-xs text-body leading-relaxed"></div>
-
-      <!-- Form View -->
-      <form id="bookingForm" class="mt-5 space-y-4" novalidate>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-          <div>
-            <label for="bookName" class="block micro-label text-muted mb-1.5">Ваше имя *</label>
-            <input type="text" id="bookName" required placeholder="Например, Анна" class="w-full px-3.5 py-2.5 rounded-nordic bg-alabaster border border-hairline text-sm text-ink focus:outline-none focus:border-taupe" />
-          </div>
-          <div>
-            <label for="bookPhone" class="block micro-label text-muted mb-1.5">Телефон *</label>
-            <input type="tel" id="bookPhone" required placeholder="+7 (999) 000-00-00" class="w-full px-3.5 py-2.5 rounded-nordic bg-alabaster border border-hairline text-sm text-ink focus:outline-none focus:border-taupe" />
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-          <div>
-            <label for="bookDates" class="block micro-label text-muted mb-1.5">Даты</label>
-            <input type="text" id="bookDates" placeholder="Например, 15.01 — 17.01" class="w-full px-3.5 py-2.5 rounded-nordic bg-alabaster border border-hairline text-sm text-ink focus:outline-none focus:border-taupe" />
-          </div>
-          <div>
-            <label for="bookGuests" class="block micro-label text-muted mb-1.5">Гости</label>
-            <input type="text" id="bookGuests" placeholder="2 взрослых" class="w-full px-3.5 py-2.5 rounded-nordic bg-alabaster border border-hairline text-sm text-ink focus:outline-none focus:border-taupe" />
-          </div>
-        </div>
-
-        <div>
-          <label for="bookComment" class="block micro-label text-muted mb-1.5">Комментарий</label>
-          <textarea id="bookComment" rows="2" placeholder="Пожелания по заезду или вопросы" class="w-full px-3.5 py-2.5 rounded-nordic bg-alabaster border border-hairline text-sm text-ink focus:outline-none focus:border-taupe resize-none"></textarea>
-        </div>
-
-        <p id="bookingError" class="hidden text-xs text-red-700 bg-red-50 border border-red-200 px-3.5 py-2 rounded-nordic">
-          Пожалуйста, укажите ваше имя и номер телефона.
-        </p>
-
-        <button
-          type="submit"
-          class="w-full py-3.5 px-5 rounded-nordic bg-ink text-pure text-[11px] tracking-[0.2em] uppercase font-medium hover:bg-taupe transition-colors"
-        >
-          Подготовить заявку
-        </button>
-      </form>
-
-      <!-- Confirmation View -->
-      <div id="bookingSuccess" class="hidden mt-5 space-y-4">
-        <div class="p-4 bg-alabaster border border-sandBorder rounded-nordic space-y-2">
-          <p class="font-serif text-2xl text-ink">Заявка готова к отправке</p>
-          <p class="text-xs text-body leading-relaxed">
-            Отправьте готовое сообщение напрямую в WhatsApp или позвоните нам, чтобы закрепить выбранные даты.
-          </p>
-          <pre id="bookingPreparedMsg" class="mt-2 p-3 bg-pure border border-hairline text-[11px] text-body whitespace-pre-wrap font-sans rounded-nordic"></pre>
-        </div>
-
-        <div class="space-y-2.5">
-          <a
-            id="bookingWhatsappLink"
-            href="https://wa.me/79154575972"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="block w-full text-center py-3.5 px-5 rounded-nordic bg-ink text-pure text-[11px] tracking-[0.2em] uppercase font-medium hover:bg-taupe transition-colors"
-          >
-            Отправить в WhatsApp
-          </a>
-          <div class="grid grid-cols-2 gap-2.5">
-            <button type="button" id="bookingCopyBtn" class="py-3 px-4 rounded-nordic border border-hairline text-ink text-[11px] tracking-[0.16em] uppercase hover:border-ink transition-colors">
-              Скопировать
-            </button>
-            <a href="tel:+79154575972" class="text-center py-3 px-4 rounded-nordic border border-hairline text-ink text-[11px] tracking-[0.16em] uppercase hover:border-ink transition-colors">
-              Позвонить
-            </a>
-          </div>
-          <button type="button" id="bookingEditAgain" class="w-full text-center text-xs text-muted hover:text-ink underline underline-offset-4 pt-1">
-            Изменить данные заявки
-          </button>
-        </div>
-      </div>
-    </div>
   </div>
 
   <!-- ======================================================================= -->
@@ -1723,7 +1805,7 @@
       initGallery();
       initLightbox();
       initCalculator();
-      initBookingModal();
+      initBookingLinks();
       initMediaLoader();
       initAddressCopy();
       initScrollReveal();
@@ -2022,32 +2104,15 @@
     /* -----------------------------------------------------------------------
      * 6. Interactive Cost Calculator
      * ----------------------------------------------------------------------- */
-    const calcState = {
-      adults: 2,
-      children: 0,
-      dayguests: 0,
-      checkin: '',
-      checkout: '',
-      nights: 2,
-      total: 0,
-      summary: ''
-    };
-
-    function formatRub(n) {
-      return n.toLocaleString('ru-RU') + ' ₽';
-    }
+    const calcState = { adults: 2, children: 0, dayguests: 0 };
 
     function toIsoDate(d) {
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
 
-    function toRuDate(iso) {
-      if (!iso) return '';
-      const [y, m, d] = iso.split('-');
-      return `${d}.${m}.${y}`;
-    }
-
     function initCalculator() {
+      const booking = window.houseBooking;
+      if (!booking) return;
       const inEl = document.getElementById('calcCheckin');
       const outEl = document.getElementById('calcCheckout');
       const warnEl = document.getElementById('calcMinWarn');
@@ -2057,9 +2122,8 @@
       const totalEl = document.getElementById('calcTotalVal');
       const submitBtn = document.getElementById('calcSubmitBtn');
 
-      const today = new Date();
-      today.setHours(12, 0, 0, 0);
-      inEl.min = toIsoDate(today);
+      const today = new Date(booking.today() + 'T12:00:00');
+      inEl.min = booking.today();
 
       // Default: next Friday -> Sunday (2 nights)
       const defIn = new Date(today);
@@ -2072,6 +2136,7 @@
       outEl.value = toIsoDate(defOut);
 
       const calculate = (showWarn = false) => {
+        if (inEl.value && inEl.value < inEl.min) inEl.value = inEl.min;
         const dIn = new Date(inEl.value + 'T12:00:00');
         let dOut = new Date(outEl.value + 'T12:00:00');
         if (isNaN(dIn.getTime())) return;
@@ -2088,78 +2153,25 @@
         }
         warnEl.classList.toggle('hidden', !(adjusted && showWarn));
 
-        const nights = Math.round((dOut - dIn) / 86400000);
-        calcState.checkin = inEl.value;
-        calcState.checkout = outEl.value;
-        calcState.nights = nights;
-
-        const isExactNY =
-          dIn.getMonth() === 11 && dIn.getDate() === 31 &&
-          dOut.getMonth() === 0 && dOut.getDate() === 3 &&
-          nights === 3;
-
-        let overlapsNY = false;
-        let wd = 0, we = 0, sun = 0, baseCost = 0;
-
-        for (let i = 0; i < nights; i++) {
-          const cur = new Date(dIn);
-          cur.setDate(dIn.getDate() + i);
-          const m = cur.getMonth(), dt = cur.getDate();
-          if ((m === 11 && dt === 31) || (m === 0 && (dt === 1 || dt === 2))) {
-            overlapsNY = true;
-          }
-          const dow = cur.getDay();
-          if (dow === 5 || dow === 6) {
-            baseCost += 9900;
-            we++;
-          } else if (dow === 0) {
-            baseCost += 6900;
-            sun++;
-          } else {
-            baseCost += 5900;
-            wd++;
-          }
+        const result = booking.quote({
+          checkin: inEl.value,
+          checkout: outEl.value,
+          adults: calcState.adults,
+          children: Array.from({ length: calcState.children }, () => ({ age: 0, bed: false })),
+          dayGuests: calcState.dayguests
+        });
+        breakEl.replaceChildren();
+        for (const [label, cost] of result.lines) {
+          const row = breakEl.appendChild(document.createElement('div'));
+          row.className = 'flex justify-between gap-2';
+          row.appendChild(document.createElement('span')).textContent = label;
+          const price = row.appendChild(document.createElement('span'));
+          price.className = 'text-ink font-medium';
+          price.textContent = booking.rub(cost);
         }
-
-        const extraAdults = Math.max(0, calcState.adults - 2);
-        let extraCost = extraAdults * 1000 * nights;
-        const dayGuestsCost = calcState.dayguests * 500;
-
-        const lines = [];
-        if (isExactNY) {
-          baseCost = 55000;
-          extraCost = 0;
-          lines.push(`<div class="flex justify-between gap-2"><span>Новогодний пакет (31.12 — 03.01, до 4 гостей)</span><span class="text-ink font-medium">${formatRub(55000)}</span></div>`);
-        } else {
-          if (wd > 0) lines.push(`<div class="flex justify-between gap-2"><span>Пн–Чт (${wd} сут. × 5 900 ₽)</span><span class="text-ink font-medium">${formatRub(wd * 5900)}</span></div>`);
-          if (we > 0) lines.push(`<div class="flex justify-between gap-2"><span>Пт–Сб (${we} сут. × 9 900 ₽)</span><span class="text-ink font-medium">${formatRub(we * 9900)}</span></div>`);
-          if (sun > 0) lines.push(`<div class="flex justify-between gap-2"><span>Воскресенье (${sun} сут. × 6 900 ₽)</span><span class="text-ink font-medium">${formatRub(sun * 6900)}</span></div>`);
-          if (extraCost > 0) lines.push(`<div class="flex justify-between gap-2"><span>Доп. гости (+${extraAdults} чел. × ${nights} сут. × 1 000 ₽)</span><span class="text-ink font-medium">${formatRub(extraCost)}</span></div>`);
-        }
-
-        if (calcState.children > 0) {
-          lines.push(`<div class="flex justify-between gap-2"><span>Дети до 12 лет (${calcState.children} чел.)</span><span class="text-taupe font-medium">Бесплатно</span></div>`);
-        }
-        if (calcState.dayguests > 0) {
-          lines.push(`<div class="flex justify-between gap-2"><span>Гости без ночёвки (${calcState.dayguests} чел. × 500 ₽)</span><span class="text-ink font-medium">${formatRub(dayGuestsCost)}</span></div>`);
-        }
-
-        const total = baseCost + extraCost + dayGuestsCost;
-        calcState.total = total;
-
-        breakEl.innerHTML = lines.join('');
-        totalEl.textContent = formatRub(total);
-        discEl.classList.toggle('hidden', !(nights >= 5 && !isExactNY));
-        nyEl.classList.toggle('hidden', !overlapsNY);
-
-        const gParts = [`${calcState.adults} взр.`];
-        if (calcState.children > 0) gParts.push(`${calcState.children} дет. до 12 лет`);
-        if (calcState.dayguests > 0) gParts.push(`${calcState.dayguests} без ночёвки`);
-
-        calcState.summary =
-          `Даты: ${toRuDate(calcState.checkin)} — ${toRuDate(calcState.checkout)} (${nights} сут.) • ` +
-          `Гости: ${gParts.join(', ')} • Ориентировочно: ${formatRub(total)}` +
-          (nights >= 5 && !isExactNY ? ' (действует скидка от 5 суток)' : '');
+        totalEl.textContent = result.validDates ? booking.rub(result.total) : '—';
+        discEl.classList.toggle('hidden', !result.discount);
+        nyEl.classList.toggle('hidden', !result.overlapsPackage || result.exactPackage);
       };
 
       inEl.addEventListener('change', () => calculate(true));
@@ -2169,7 +2181,7 @@
         btn.addEventListener('click', () => {
           const field = btn.dataset.calcStep;
           const delta = Number(btn.dataset.delta);
-          const bounds = { adults: [1, 4], children: [0, 3], dayguests: [0, 6] };
+          const bounds = { adults: [1, 4 - calcState.children], children: [0, 4 - calcState.adults], dayguests: [0, 6] };
           const [min, max] = bounds[field];
           calcState[field] = Math.min(max, Math.max(min, calcState[field] + delta));
           const elMap = { adults: 'calcAdultsVal', children: 'calcChildrenVal', dayguests: 'calcDayguestsVal' };
@@ -2179,136 +2191,40 @@
       });
 
       submitBtn.addEventListener('click', () => {
-        const gParts = [`${calcState.adults} взр.`];
-        if (calcState.children > 0) gParts.push(`${calcState.children} дет.`);
-        if (calcState.dayguests > 0) gParts.push(`${calcState.dayguests} без ночёвки`);
-        openBookingModal({
-          dates: `${toRuDate(calcState.checkin)} — ${toRuDate(calcState.checkout)}`,
-          guests: gParts.join(', '),
-          summary: calcState.summary
-        });
+        booking.fromCalculator({
+          checkin: inEl.value,
+          checkout: outEl.value,
+          adults: calcState.adults,
+          children: calcState.children,
+          dayGuests: calcState.dayguests
+        }, submitBtn);
       });
 
       calculate(false);
     }
 
-    /* -----------------------------------------------------------------------
-     * 7. Clean White Booking Modal (Confirmation + WhatsApp / Copy / Call)
-     * ----------------------------------------------------------------------- */
-    let preparedBookingText = '';
-
-    function openBookingModal(prefill = null) {
-      const modal = document.getElementById('bookingModal');
-      const form = document.getElementById('bookingForm');
-      const success = document.getElementById('bookingSuccess');
-      const err = document.getElementById('bookingError');
-      const summaryEl = document.getElementById('bookingSummary');
-
-      // Close mobile menu if open
-      const drawer = document.getElementById('mobileDrawer');
-      if (drawer && !drawer.classList.contains('pointer-events-none')) {
-        document.getElementById('mobileMenuClose').click();
-      }
-
-      form.classList.remove('hidden');
-      success.classList.add('hidden');
-      err.classList.add('hidden');
-
-      const data = prefill || {
-        dates: `${toRuDate(calcState.checkin)} — ${toRuDate(calcState.checkout)}`,
-        guests: `${calcState.adults} взр.`,
-        summary: calcState.summary
-      };
-
-      document.getElementById('bookDates').value = data.dates || '';
-      document.getElementById('bookGuests').value = data.guests || '';
-      summaryEl.textContent = data.summary || 'Базовая стоимость от 5 900 ₽ / сутки (за 2 гостей).';
-
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function initBookingModal() {
-      const modal = document.getElementById('bookingModal');
-      const closeBtn = document.getElementById('bookingModalClose');
-      const backdrop = document.getElementById('bookingModalBackdrop');
-      const form = document.getElementById('bookingForm');
-      const success = document.getElementById('bookingSuccess');
-      const err = document.getElementById('bookingError');
-      const preparedEl = document.getElementById('bookingPreparedMsg');
-      const waLink = document.getElementById('bookingWhatsappLink');
-      const copyBtn = document.getElementById('bookingCopyBtn');
-      const editBtn = document.getElementById('bookingEditAgain');
-
-      const close = () => {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-        document.body.style.overflow = '';
-      };
-
-      document.querySelectorAll('[data-open-booking]').forEach((btn) => {
-        btn.addEventListener('click', () => openBookingModal());
-      });
-
-      const nyBtn = document.getElementById('btnBookNewYear');
-      if (nyBtn) {
-        nyBtn.addEventListener('click', () => {
-          openBookingModal({
-            dates: '31.12 — 03.01 (Новый год)',
-            guests: '4 гостя',
-            summary: 'Новогоднее предложение: с 31 декабря по 3 января — 55 000 ₽ для 4 гостей.'
-          });
+    // Кнопки в шапке и секциях ведут к форме на первом экране.
+    function initBookingLinks() {
+      const booking = window.houseBooking;
+      if (!booking) return;
+      document.querySelectorAll('[data-open-booking]').forEach(button => {
+        button.addEventListener('click', () => {
+          const drawer = document.getElementById('mobileDrawer');
+          if (drawer && !drawer.classList.contains('pointer-events-none')) {
+            document.getElementById('mobileMenuClose').click();
+          }
+          booking.reveal();
         });
-      }
-
-      closeBtn.addEventListener('click', close);
-      backdrop.addEventListener('click', close);
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && !modal.classList.contains('hidden')) close();
       });
 
-      form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const name = document.getElementById('bookName').value.trim();
-        const phone = document.getElementById('bookPhone').value.trim();
-        const dates = document.getElementById('bookDates').value.trim() || 'Уточнить';
-        const guests = document.getElementById('bookGuests').value.trim() || 'Не указано';
-        const comment = document.getElementById('bookComment').value.trim();
-        const summary = document.getElementById('bookingSummary').textContent.trim();
-
-        if (!name || !phone) {
-          err.classList.remove('hidden');
-          return;
-        }
-        err.classList.add('hidden');
-
-        preparedBookingText =
-          `Здравствуйте! Хочу забронировать «Дом у реки».\n` +
-          `Имя: ${name}\n` +
-          `Телефон: ${phone}\n` +
-          `Даты: ${dates}\n` +
-          `Гости: ${guests}\n` +
-          `Расчёт: ${summary}` +
-          (comment ? `\nКомментарий: ${comment}` : '');
-
-        preparedEl.textContent = preparedBookingText;
-        waLink.href = `https://wa.me/79154575972?text=${encodeURIComponent(preparedBookingText)}`;
-
-        form.classList.add('hidden');
-        success.classList.remove('hidden');
-      });
-
-      copyBtn.addEventListener('click', () => {
-        if (preparedBookingText && copyText(preparedBookingText)) {
-          showToast('Текст заявки скопирован в буфер обмена');
-        }
-      });
-
-      editBtn.addEventListener('click', () => {
-        success.classList.add('hidden');
-        form.classList.remove('hidden');
-      });
+      const newYear = document.getElementById('btnBookNewYear');
+      newYear?.addEventListener('click', () => booking.fromCalculator({
+        checkin: booking.package.checkin,
+        checkout: booking.package.checkout,
+        adults: 4,
+        children: 0,
+        dayGuests: 0
+      }, newYear));
     }
 
     /* -----------------------------------------------------------------------
