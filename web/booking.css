@@ -7,139 +7,24 @@
   --bk-action: #644b39;
   --bk-action-text: #fffaf2;
   --bk-range: #ead9c5;
-  --bk-night-bg: #1a1512;
-  --bk-night-panel: #25201c;
-  --bk-night-field: #302823;
-  --bk-night-text: #fff6ed;
-  --bk-night-muted: #d7c6b6;
-  --bk-night-border: #726054;
-  --bk-night-accent: #ead9c5;
-  --bk-night-scrim: linear-gradient(180deg, rgb(24 18 14 / 0.45), rgb(24 18 14 / 0.4) 45%, rgb(20 15 13 / 0.7));
   --bk-sand-stripe: #e3c9a7;
-  --bk-sand-picked: #d7b994;
   --bk-hatched-range: repeating-linear-gradient(135deg, var(--bk-range) 0 0.25rem, var(--bk-sand-stripe) 0.25rem 0.35rem);
-  --bk-gold-edge: #77512f;
-  --bk-gold-warm: #63442f;
-  --bk-gold-brown: #4b3326;
-  --bk-gold-deep: #35221b;
-  --bk-gold-ink: #fff8ef;
-  --bk-gold-focus: #9b7444;
-  --bk-gold-sheen-soft: rgb(191 132 66 / 0.1);
-  --bk-gold-sheen: rgb(220 174 99 / 0.25);
-  --bk-gold-time: 7.5s;
-  --bk-gold-gradient: linear-gradient(90deg, var(--bk-gold-edge), var(--bk-gold-warm) 16%, var(--bk-gold-brown) 42%, var(--bk-gold-deep));
-  --bk-gold-reflection: linear-gradient(90deg, transparent, var(--bk-gold-sheen-soft) 26%, var(--bk-gold-sheen) 52%, var(--bk-gold-sheen-soft) 76%, transparent);
+  --bk-gold-edge: #d7a747;
+  --bk-gold-amber: #ebaa38;
+  --bk-gold-light: #ffe478;
+  --bk-gold-glow: rgb(255 204 79 / 0.6);
+  --bk-gold-wash: rgb(255 203 71 / 0.2);
+  --bk-gold-time: 4.8s;
+  --bk-gold-gradient: linear-gradient(90deg, var(--bk-gold-amber), var(--bk-gold-light) 14%, transparent 64%) top / 100% 2px no-repeat,
+    linear-gradient(100deg, var(--bk-gold-wash), transparent 38%);
+  --bk-gold-reflection: linear-gradient(105deg, transparent 12%, var(--bk-gold-glow) 39%, var(--bk-gold-light) 52%, transparent 82%) top / 100% 4px no-repeat,
+    radial-gradient(ellipse at 50% 0%, var(--bk-gold-glow), var(--bk-gold-wash) 38%, transparent 74%);
   --bk-alert: #8b3426;
-  --bk-night-alert: #ffd1b8;
   --bk-overlay: rgb(26 21 16 / 0.6);
   --bk-radius-panel: 18px;
   --bk-radius-field: 10px;
   --bk-shadow: 0 15px 48px rgb(23 19 15 / 0.22);
   --bk-shadow-hover: 0 5px 16px rgb(23 19 15 / 0.23);
-}
-
-body:has(.bk-preview) {
-  margin: 0;
-  background: var(--bk-night-bg);
-}
-
-.bk-preview {
-  position: relative;
-  display: grid;
-  place-items: center;
-  box-sizing: border-box;
-  min-height: 100svh;
-  padding-block: 2rem;
-  isolation: isolate;
-  overflow: hidden;
-  color: var(--bk-night-text);
-  font-family: Manrope, system-ui, sans-serif;
-
-  & > img, & > video, &::before {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-  }
-
-  & > img, & > video { object-fit: cover; }
-
-  & > video:not([data-bk-playing]) { opacity: 0; }
-
-  &::before {
-    content: '';
-    z-index: 1;
-    background: var(--bk-night-scrim);
-    pointer-events: none;
-  }
-}
-
-.bk-preview-content {
-  position: relative;
-  z-index: 2;
-  box-sizing: border-box;
-  width: 100%;
-  max-width: 1152px;
-  padding-inline: 16px;
-  text-align: center;
-}
-
-.bk-preview-copy {
-  display: grid;
-  gap: 0.6rem;
-
-  & h1 {
-    margin: 0;
-    font: 500 var(--bk-preview-title) / 1 'Cormorant Garamond', Georgia, serif;
-    text-wrap: balance;
-  }
-
-  & p {
-    margin: 0;
-    line-height: 1.4;
-    text-wrap: balance;
-  }
-
-  & h1 + p {
-    font-size: var(--bk-preview-lead);
-    font-weight: 650;
-    word-spacing: 0.05rem;
-  }
-
-  & p + p { font-size: 0.9rem; }
-}
-
-.bk-preview-controls {
-  width: fit-content;
-  margin: 1rem auto 0;
-  padding: 0.35rem 0.6rem;
-  border: 1px solid var(--bk-night-border);
-  border-radius: var(--bk-radius-field);
-  background: var(--bk-night-panel);
-
-  &:not([hidden]) {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.5rem;
-  }
-
-  & button {
-    border: 0;
-    padding: 0.25rem 0.45rem;
-    color: var(--bk-night-text);
-    background: transparent;
-    font: inherit;
-    font-size: 0.8rem;
-    cursor: pointer;
-  }
-
-  & button:hover { text-decoration: underline; }
-
-  & button:focus-visible {
-    outline: 2px solid var(--bk-night-accent);
-    outline-offset: 2px;
-  }
 }
 
 .bk {
@@ -191,7 +76,7 @@ body:has(.bk-preview) {
   }
 }
 
-.bk-hero:not(.bk-standalone) {
+.bk-hero {
   --bk-text: var(--bk-name);
   --bk-subtle: var(--bk-muted);
   --bk-card: var(--bk-panel);
@@ -199,11 +84,9 @@ body:has(.bk-preview) {
   --bk-border: var(--bk-edge);
   --bk-cta: var(--bk-action);
   --bk-cta-text: var(--bk-action-text);
-  --bk-period: var(--bk-range);
+  --bk-period: var(--bk-hatched-range);
+  --bk-range-radius: 0;
   --bk-error: var(--bk-alert);
-}
-
-.bk-hero {
   max-width: 66rem;
   margin-inline: auto;
   background: var(--bk-card);
@@ -211,25 +94,6 @@ body:has(.bk-preview) {
   border-radius: var(--bk-radius-panel);
   box-shadow: var(--bk-shadow);
   scroll-margin-top: 6rem;
-}
-
-.bk-standalone {
-  --bk-text: var(--bk-night-text);
-  --bk-subtle: var(--bk-night-muted);
-  --bk-card: var(--bk-night-panel);
-  --bk-control: var(--bk-night-field);
-  --bk-border: var(--bk-night-border);
-  --bk-cta: var(--bk-night-accent);
-  --bk-cta-text: var(--bk-night-bg);
-  --bk-period: var(--bk-hatched-range);
-  --bk-range-ink: var(--bk-name);
-  --bk-date-picked: var(--bk-sand-picked);
-  --bk-date-picked-ink: var(--bk-name);
-  --bk-range-radius: 0;
-  --bk-date-dialog-width: 28rem;
-  --bk-services-dialog-width: 37rem;
-  --bk-error: var(--bk-night-alert);
-  color-scheme: dark;
 }
 
 .bk-row {
@@ -292,14 +156,15 @@ body:has(.bk-preview) {
   pointer-events: none;
 }
 
-/* Тёмно-коричневый фон с золотым отражением для основных кнопок. */
+/* Коричневая основа и жёлто-золотое отражение кнопок. */
 .gold-action,
-.bk .bk-primary {
+.bk :is(.bk-primary, .gold-action) {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  color: var(--bk-gold-ink);
-  background: var(--bk-gold-gradient);
+  color: var(--bk-action-text);
+  color-scheme: only light;
+  background: var(--bk-gold-gradient) var(--bk-action);
 
   &:hover {
     box-shadow: var(--bk-shadow-hover);
@@ -309,7 +174,7 @@ body:has(.bk-preview) {
     content: '';
     position: absolute;
     inset: 0 auto 0 0;
-    width: 40%;
+    width: 38%;
     z-index: -1;
     pointer-events: none;
     opacity: 0;
@@ -318,7 +183,7 @@ body:has(.bk-preview) {
 }
 
 .gold-action:focus-visible {
-  outline: 2px solid var(--bk-gold-focus);
+  outline: 2px solid var(--bk-gold-edge);
   outline-offset: 2px;
 }
 
@@ -346,8 +211,8 @@ body:has(.bk-preview) {
 
 @keyframes bk-gold-shine {
   0% { opacity: 0; transform: translateX(-100%); }
-  10%, 30% { opacity: 1; }
-  46%, 100% { opacity: 0; transform: translateX(250%); }
+  12%, 62% { opacity: 1; }
+  80%, 100% { opacity: 0; transform: translateX(300%); }
 }
 
 .bk-foot, .bk-estimate, .bk-actions, .bk-quick {
@@ -444,7 +309,8 @@ body:has(.bk-dialog[open]) {
   padding: 0;
   border: 1px solid var(--bk-border);
   border-radius: var(--bk-radius-field);
-  background: var(--bk-control);
+
+  &:not(.gold-action) { background: var(--bk-control); }
 
   &:hover {
     border-color: var(--bk-cta);
@@ -496,7 +362,6 @@ body:has(.bk-dialog[open]) {
 .bk-month,
 .bk-services,
 .bk-group,
-.bk-children,
 .bk-label,
 .bk-contact,
 .bk-ready {
@@ -563,12 +428,12 @@ body:has(.bk-dialog[open]) {
   &[data-bk-in-range] {
     --bk-day-bg: var(--bk-period);
     --bk-day-radius: var(--bk-range-radius, var(--bk-radius-field));
-    color: var(--bk-range-ink, var(--bk-text));
+    color: var(--bk-text);
   }
 
   &[aria-pressed="true"] {
-    --bk-day-bg: var(--bk-date-picked, var(--bk-cta));
-    color: var(--bk-date-picked-ink, var(--bk-cta-text));
+    --bk-day-bg: var(--bk-cta);
+    color: var(--bk-cta-text);
     font-weight: 700;
   }
 
@@ -585,7 +450,13 @@ body:has(.bk-dialog[open]) {
   }
 }
 
-.bk-quick button,
+.bk-quick button {
+  border: 1px solid var(--bk-gold-edge);
+  border-radius: var(--bk-radius-field);
+  padding: 0.45rem 0.7rem;
+  font-size: 0.85rem;
+}
+
 .bk-actions > :not(.bk-primary),
 .bk-ready > button {
   border: 1px solid var(--bk-border);
@@ -639,7 +510,6 @@ body:has(.bk-dialog[open]) {
   }
 }
 
-.bk-child,
 .bk-pair {
   min-width: 0;
   display: grid;
@@ -647,21 +517,8 @@ body:has(.bk-dialog[open]) {
   gap: 0.6rem;
 }
 
-.bk-child {
-  padding: 0.4rem 0.65rem 0.6rem;
-  border: 1px solid var(--bk-border);
-  border-radius: var(--bk-radius-field);
-
-  & legend { padding-inline: 0.3rem; }
-
-  & input[type="number"] {
-    width: 100%;
-  }
-}
-
 .bk-label,
-.bk-pair label,
-.bk-child label {
+.bk-pair label {
   font-size: 0.85rem;
 }
 
@@ -672,7 +529,7 @@ body:has(.bk-dialog[open]) {
   min-width: 0;
 }
 
-.bk :is(.bk-label, .bk-pair, .bk-child) :is(input:not([type="checkbox"]), textarea) {
+.bk :is(.bk-label, .bk-pair) :is(input:not([type="checkbox"]), textarea) {
   min-width: 0;
   max-width: 100%;
   min-height: 2.6rem;
@@ -754,51 +611,25 @@ body:has(.bk-dialog[open]) {
   font: inherit;
 }
 
-/* В светлой форме группы гостей идут друг за другом. В тёмной — рядом на широком экране. */
 .bk-guests,
-.bk-guest-group,
-.bk-request,
-.bk-request > section,
-.bk-summary {
+.bk-guest-group {
   display: grid;
   min-width: 0;
   align-content: start;
   gap: 0.65rem;
 }
 
-.bk-guest-group,
-.bk-request > section,
-.bk-extra {
+.bk-guest-group {
   padding: 0.7rem;
   border: 1px solid var(--bk-border);
   border-radius: var(--bk-radius-field);
 }
 
-.bk-extra {
-  & summary {
-    cursor: pointer;
-    font-weight: 650;
-  }
-
-  & .bk-group { margin-block-start: 0.75rem; }
-}
-
-.bk-standalone .bk-foot {
-  margin-block-start: 0.85rem;
-  border-top: 1px solid var(--bk-border);
-}
-
-.bk-standalone .bk-summary .bk-estimate span + span {
-  font: 600 1.6rem / 1.1 'Cormorant Garamond', Georgia, serif;
-}
-
 /* На телефоне календарь открывается снизу и показывает один месяц. */
 @media (width <= 639px) {
-  .bk-preview { --bk-preview-title: 3.25rem; --bk-preview-lead: 1.05rem; }
-
   .bk-hero {
     margin-block-start: 1.35rem;
-    padding: 0.85rem 0.75rem;
+    padding: 1.5rem 0.9rem;
   }
 
   .bk-row {
@@ -806,9 +637,7 @@ body:has(.bk-dialog[open]) {
   }
 
   .bk-row .bk-primary,
-  .bk-standalone [data-bk-date="range"] { grid-column: 1 / -1; }
-
-  .bk-standalone .bk-foot > .bk-primary { width: 100%; }
+  [data-bk-date="range"] { grid-column: 1 / -1; }
 
   .bk-dialog {
     width: 100%;
@@ -819,28 +648,17 @@ body:has(.bk-dialog[open]) {
   }
 
   .bk-pane { padding: 0.9rem; }
-  .bk-month + .bk-month { display: none; }
 }
 
-/* Два месяца помещаются в окне на планшете и компьютере. */
+/* На планшете и компьютере окно календаря открывается по центру. */
 @media (width > 639px) {
-  .bk-preview { --bk-preview-title: 5.2rem; --bk-preview-lead: 1.45rem; }
-
   .bk-hero {
     margin-block-start: 2rem;
-    padding: 1.25rem;
+    padding: 2.15rem 1.25rem;
   }
 
-  .bk-standalone .bk-row {
-    grid-template-columns: minmax(0, 1.3fr) repeat(2, minmax(0, 1fr));
-  }
-
-  .bk-standalone .bk-children {
-    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
-  }
-
-  .bk-hero:not(.bk-standalone) .bk-row {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.4fr) auto;
+  .bk-row {
+    grid-template-columns: minmax(0, 1.3fr) repeat(2, minmax(0, 1fr)) auto;
   }
 
   .bk-dialog {
@@ -852,23 +670,16 @@ body:has(.bk-dialog[open]) {
   }
 
   .bk-dialog[data-bk-kind="dates"] {
-    --bk-dialog-width: var(--bk-date-dialog-width, 42rem);
+    --bk-dialog-width: 28rem;
   }
 
   .bk-dialog[data-bk-kind="services"] {
-    --bk-dialog-width: var(--bk-services-dialog-width, 42rem);
-  }
-
-  .bk-standalone .bk-dialog:is([data-bk-kind="guests"], [data-bk-kind="contact"]) {
-    --bk-dialog-width: 46rem;
+    --bk-dialog-width: 42rem;
   }
 
   .bk-pane { padding: 1.35rem; }
 
-  .bk-hero:not(.bk-standalone) .bk-dialog .bk-months,
-  .bk-hero:not(.bk-standalone) .bk-services,
-  .bk-standalone .bk-guests,
-  .bk-request,
+  .bk-services,
   .bk-pair {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

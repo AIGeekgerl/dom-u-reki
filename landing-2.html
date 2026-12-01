@@ -11,8 +11,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="web/booking.css?v=4">
-  <script src="web/booking.js?v=3" defer></script>
+  <link rel="stylesheet" href="web/booking.css?v=5">
+  <script src="web/booking.js?v=4" defer></script>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -336,11 +336,8 @@
         <input class="bk-carrier" type="text" name="checkin" tabindex="-1" aria-hidden="true" readonly>
         <input class="bk-carrier" type="text" name="checkout" tabindex="-1" aria-hidden="true" readonly>
         <div class="bk-row">
-          <button type="button" class="bk-field" data-bk-open="dates" data-bk-date="checkin" aria-haspopup="dialog">
-            <span>Заезд</span><span data-bk-value>Выберите дату</span>
-          </button>
-          <button type="button" class="bk-field" data-bk-open="dates" data-bk-date="checkout" aria-haspopup="dialog">
-            <span>Выезд</span><span data-bk-value>Выберите дату</span>
+          <button type="button" class="bk-field" data-bk-open="dates" data-bk-date="range" aria-haspopup="dialog">
+            <span>Даты проживания</span><span data-bk-value>Выберите даты</span>
           </button>
           <button type="button" class="bk-field" data-bk-open="guests" aria-haspopup="dialog">
             <span>Гости</span><span data-bk-value>2 взрослых</span>
@@ -361,17 +358,17 @@
           <h2>Даты проживания</h2>
           <div class="bk-calendar" data-bk-calendar>
             <div class="bk-cal-head">
-              <button type="button" class="bk-icon bk-prev" data-bk-month="-1" aria-label="Предыдущий месяц"></button>
+              <button type="button" class="bk-icon bk-prev gold-action" data-bk-month="-1" aria-label="Предыдущий месяц"></button>
               <p data-bk-instruction role="status">Выберите дату заезда</p>
-              <button type="button" class="bk-icon bk-next" data-bk-month="1" aria-label="Следующий месяц"></button>
+              <button type="button" class="bk-icon bk-next gold-action" data-bk-month="1" aria-label="Следующий месяц"></button>
             </div>
             <div class="bk-months" data-bk-months aria-label="Календарь бронирования"></div>
             <p class="bk-note">Заезд с 16:00 · выезд до 12:00 · минимум 2 ночи</p>
             <div class="bk-quick">
-              <button type="button" data-bk-quick="today">Сегодня</button>
-              <button type="button" data-bk-quick="tomorrow">Завтра</button>
-              <button type="button" data-bk-quick="weekend">Выходные</button>
-              <button type="button" data-bk-quick="clear">Сбросить</button>
+              <button type="button" class="gold-action" data-bk-quick="today">Сегодня</button>
+              <button type="button" class="gold-action" data-bk-quick="tomorrow">Завтра</button>
+              <button type="button" class="gold-action" data-bk-quick="weekend">Выходные</button>
+              <button type="button" class="gold-action" data-bk-quick="clear">Сбросить</button>
             </div>
           </div>
           <div class="bk-actions">
@@ -385,22 +382,32 @@
             <section class="bk-guest-group">
               <h3>С ночёвкой</h3>
               <div class="bk-line">
-                <p>Взрослые <small>Двое входят в цену. С третьего гостя — по 1 000 ₽ за ночь.</small></p>
+                <p>Взрослые <small>До двух входят в стоимость</small></p>
                 <span class="bk-step">
                   <button type="button" class="bk-icon bk-minus" data-bk-step="-1" aria-label="Уменьшить — Число взрослых"></button>
-                  <input type="number" inputmode="numeric" name="adults" aria-label="Число взрослых" min="1" max="4" value="2" required>
+                  <input type="number" inputmode="numeric" name="adults" aria-label="Число взрослых в базовом тарифе" min="1" max="2" value="2" required>
                   <button type="button" class="bk-icon bk-plus" data-bk-step="1" aria-label="Увеличить — Число взрослых"></button>
                 </span>
               </div>
               <div class="bk-line">
-                <p>Дети <small>До 12 лет бесплатно. С 12 лет — взрослый тариф.</small></p>
+                <p>Дополнительные гости <small>С третьего гостя · 1 000 ₽ за человека за ночь</small></p>
                 <span class="bk-step">
-                  <button type="button" class="bk-icon bk-minus" data-bk-step="-1" aria-label="Уменьшить — Число детей"></button>
-                  <input type="number" inputmode="numeric" name="children" aria-label="Число детей" min="0" max="12" value="0" required>
-                  <button type="button" class="bk-icon bk-plus" data-bk-step="1" aria-label="Увеличить — Число детей"></button>
+                  <button type="button" class="bk-icon bk-minus" data-bk-step="-1" aria-label="Уменьшить число дополнительных гостей"></button>
+                  <input type="number" inputmode="numeric" name="extraGuests" aria-label="Число дополнительных гостей" min="0" max="2" value="0" required>
+                  <button type="button" class="bk-icon bk-plus" data-bk-step="1" aria-label="Увеличить число дополнительных гостей"></button>
                 </span>
               </div>
-              <div class="bk-children" data-bk-children hidden></div>
+              <div class="bk-line">
+                <label class="bk-check">
+                  <input type="checkbox" name="childrenUnder12">
+                  <span>Дети до 12 лет<small>Бесплатно</small></span>
+                </label>
+                <span class="bk-step" hidden>
+                  <button type="button" class="bk-icon bk-minus" data-bk-step="-1" aria-label="Уменьшить число детей до 12 лет"></button>
+                  <input type="number" inputmode="numeric" name="children" aria-label="Число детей до 12 лет" min="1" max="12" value="1" required disabled>
+                  <button type="button" class="bk-icon bk-plus" data-bk-step="1" aria-label="Увеличить число детей до 12 лет"></button>
+                </span>
+              </div>
             </section>
             <section class="bk-guest-group">
               <h3>Без ночёвки</h3>
@@ -454,10 +461,6 @@
                 <input type="checkbox" name="documents">
                 <span>Отчётные документы<small>По согласованию</small></span>
               </label>
-              <label class="bk-check">
-                <input type="checkbox" name="highChair">
-                <span>Детский стульчик</span>
-              </label>
               <div class="bk-line">
                 <p>Велосипеды для взрослых</p>
                 <span class="bk-step">
@@ -509,18 +512,6 @@
             <pre data-bk-message hidden tabindex="0" aria-label="Текст заявки"></pre>
             <button type="button" data-bk-edit>Изменить данные</button>
           </div>
-        </template>
-        <template data-bk-child>
-          <fieldset class="bk-child">
-            <legend>Ребёнок</legend>
-            <label>Возраст
-              <input type="number" inputmode="numeric" min="0" max="17" placeholder="Полных лет" required>
-            </label>
-            <label class="bk-check">
-              <input type="checkbox">
-              <span>Нужно отдельное спальное место</span>
-            </label>
-          </fieldset>
         </template>
         <template data-bk-month-template>
           <section class="bk-month">
@@ -2145,7 +2136,7 @@
           checkin: inEl.value,
           checkout: outEl.value,
           adults: calcState.adults,
-          children: Array.from({ length: calcState.children }, () => ({ age: 0, bed: false })),
+          children: calcState.children,
           dayGuests: calcState.dayguests
         });
         breakEl.replaceChildren();

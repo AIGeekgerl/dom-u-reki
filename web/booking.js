@@ -8,7 +8,6 @@
     maxPaidGuests: 4,
     maxChildren: 12,
     includedGuests: 2,
-    freeChildAge: 12,
     discountNights: 5,
     rates: { weekday: 5900, weekend: 9900, sunday: 6900, holiday: 9900 },
     extras: { guest: 1000, day: 500, tub: 4500, dog: 1500, deposit: 5000 },
@@ -25,24 +24,15 @@
     nights: { one: 'ночь', few: 'ночи', many: 'ночей', other: 'ночей' },
     guests: { one: 'гость', few: 'гостя', many: 'гостей', other: 'гостей' },
     options: { one: 'опция', few: 'опции', many: 'опций', other: 'опций' },
-    years: { one: 'год', few: 'года', many: 'лет', other: 'лет' },
-    child: 'Ребёнок',
-    separateBed: 'отдельное спальное место',
-    noBed: 'без отдельного места',
-    ageMissing: 'Укажите возраст каждого ребёнка',
     estimate: 'Ориентировочная стоимость',
     selectedExtras: 'Доплаты',
     freeChildren: 'Дети до 12 лет',
     free: 'Бесплатно',
-    overCapacity: 'До четырёх гостей по взрослому тарифу. Уменьшите число взрослых или детей от 12 лет.',
+    overCapacity: 'До четырёх гостей по взрослому тарифу. Уменьшите число дополнительных гостей.',
     guestCapacity: 'Проверьте состав гостей',
     perNight: 'за ночь',
     perVisit: 'за визит',
     dayVisitSummary: 'без ночёвки',
-    videoPause: 'Пауза',
-    videoPlay: 'Воспроизвести видео',
-    videoPhoto: 'Показать фото',
-    videoMode: 'Показать видео',
     rates: { weekday: 'Пн–Чт', weekend: 'Пт–Сб', sunday: 'Воскресенье', holiday: 'Праздничные ночи' },
     package: 'Новогодний пакет до 4 гостей',
     addGuest: 'Дополнительные гости с ночёвкой',
@@ -137,7 +127,7 @@
     ]);
   }
 
-  function quote({ checkin, checkout, adults, children = [], dayGuests = 0, tub = 0, dog = false }) {
+  function quote({ checkin, checkout, adults, children = 0, dayGuests = 0, tub = 0, dog = false }) {
     const start = parseDay(checkin);
     const end = parseDay(checkout);
     const nights = start === null || end === null ? 0 : end - start;
@@ -146,18 +136,15 @@
     const packageEnd = parseDay(CFG.package.checkout);
     const exactPackage = validDates && start === packageStart && end === packageEnd;
     const overlapsPackage = validDates && start < packageEnd && end > packageStart;
-    const hasMissingAges = children.some(child => child.age === null);
-    const freeChildren = children.filter(child => Number.isInteger(child.age) && child.age < CFG.freeChildAge).length;
-    const billable = adults + children.filter(child => child.age >= CFG.freeChildAge).length;
-    const overCapacity = billable > CFG.maxPaidGuests;
-    const extraGuests = Math.max(0, billable - CFG.includedGuests);
+    const overCapacity = adults > CFG.maxPaidGuests;
+    const extraGuests = Math.max(0, adults - CFG.includedGuests);
     const overnightFee = validDates && !exactPackage ? extraGuests * nights * CFG.extras.guest : 0;
     const dayFee = dayGuests * CFG.extras.day;
     const lines = exactPackage ? [[L.package, CFG.package.amount]] : validDates ? lodgingLines(start, end) : [];
     if (overnightFee) {
       lines.push([L.addGuest + ' (' + extraGuests + ' × ' + nights + ')', overnightFee]);
     }
-    if (validDates && freeChildren) lines.push([L.freeChildren + ' × ' + freeChildren, 0]);
+    if (validDates && children) lines.push([L.freeChildren + ' × ' + children, 0]);
     if (dayFee) lines.push([L.dayGuests + ' × ' + dayGuests, dayFee]);
     if (tub) lines.push([L.tub + ' × ' + tub, tub * CFG.extras.tub]);
     if (dog) lines.push([L.dog, CFG.extras.dog, true]);
@@ -168,7 +155,7 @@
     if (overlapsPackage && !exactPackage) notes.push(L.specialDates);
     if (dog) notes.push(L.dogRate);
     const total = lines.reduce((sum, line) => sum + line[1], 0);
-    return { validDates, nights, exactPackage, overlapsPackage, hasMissingAges, overCapacity,
+    return { validDates, nights, exactPackage, overlapsPackage, overCapacity,
       extraGuests, overnightFee, dayFee, discount, notes, lines, total };
   }
 
@@ -186,16 +173,15 @@
       return Number.isSafeInteger(value) && value >= 0 ? value : fallback;
     };
     const flag = name => Boolean(field(name)?.checked);
-    const dateFields = [...form.querySelectorAll('[data-bk-date]')];
+    const rangeField = form.querySelector('[data-bk-date="range"]');
+    const dateValue = rangeField.querySelector('[data-bk-value]');
     const mainButton = form.querySelector('[data-bk-book]');
     const initial = {
-      dates: dateFields.map(button => button.querySelector('[data-bk-value]').textContent),
+      dates: dateValue.textContent,
       estimate: form.querySelector('[data-bk-estimate]').textContent,
       amount: form.querySelector('[data-bk-amount]').textContent,
       services: form.querySelector('[data-bk-open="services"] [data-bk-value]').textContent
     };
-    const rangeField = dateFields.find(button => button.dataset.bkDate === 'range');
-    const checkoutField = rangeField || dateFields.find(button => button.dataset.bkDate === 'checkout');
     const panes = new Map();
     const triggerButtons = [...form.querySelectorAll('[data-bk-open]')];
     let dialog;
@@ -208,17 +194,10 @@
     let prepared = '';
 
     function data() {
-      const childCount = amount('children');
-      const children = Array.from({ length: childCount }, (_, index) => {
-        const input = field('childAge' + (index + 1));
-        return {
-          age: input?.value && input.validity.valid ? input.valueAsNumber : null,
-          bed: flag('childBed' + (index + 1))
-        };
-      });
       return {
         checkin: fieldValue('checkin'), checkout: fieldValue('checkout'),
-        adults: amount('adults', CFG.includedGuests), children,
+        adults: amount('adults', CFG.includedGuests) + amount('extraGuests'),
+        children: flag('childrenUnder12') ? amount('children') : 0,
         dayGuests: amount('dayGuests'), tub: amount('tub'), dog: flag('dog')
       };
     }
@@ -233,7 +212,7 @@
         const dogDetails = fieldValue('dogDetails').trim();
         options.push(L.dog + (dogDetails ? ' — ' + dogDetails : ''));
       }
-      for (const name of ['selfCheckin', 'documents', 'highChair', 'sup']) {
+      for (const name of ['selfCheckin', 'documents', 'sup']) {
         const input = field(name);
         if (input?.checked) options.push(input.labels[0].querySelector('span').firstChild.textContent.trim());
       }
@@ -244,7 +223,6 @@
     }
 
     function guestCostText(result) {
-      if (result.hasMissingAges) return L.ageMissing;
       if (result.overCapacity) return L.guestCapacity;
       if (result.validDates) return rub(result.overnightFee + result.dayFee);
       const parts = [];
@@ -255,7 +233,6 @@
 
     function estimateText(result) {
       if (result.overCapacity) return L.guestCapacity;
-      if (result.hasMissingAges) return L.ageMissing;
       if (result.validDates || result.lines.length) {
         return (result.lines.some(line => line[2]) ? 'от ' : '') + rub(result.total);
       }
@@ -288,14 +265,11 @@
         const day = parseDay(values[name]);
         return [name, day === null ? '' : dayFormat.format(dayDate(day))];
       }));
-      if (dates.checkin) dates.range = dates.checkin + ' — ' + (dates.checkout || '…');
-      dateFields.forEach((button, index) => {
-        button.querySelector('[data-bk-value]').textContent = dates[button.dataset.bkDate] || initial.dates[index];
-      });
+      dateValue.textContent = dates.checkin ? dates.checkin + ' — ' + (dates.checkout || '…') : initial.dates;
       const guestParts = [];
-      if (values.children.length || values.dayGuests) {
+      if (values.children || values.dayGuests) {
         guestParts.push(number.format(values.adults) + ' ' + L.adult);
-        if (values.children.length) guestParts.push(number.format(values.children.length) + ' ' + L.children);
+        if (values.children) guestParts.push(number.format(values.children) + ' ' + L.children);
         if (values.dayGuests) guestParts.push('+' + number.format(values.dayGuests) + ' ' + L.dayVisitSummary);
       } else {
         guestParts.push(number.format(values.adults) + (values.adults === 1 ? ' взрослый' : ' взрослых'));
@@ -325,7 +299,7 @@
         if (result.validDates && panes.get('contact')?.contains(list)) {
           lines.push([L.deposit + ' (отдельно)', CFG.extras.deposit]);
         }
-        list.hidden = !lines.length || result.hasMissingAges || result.overCapacity;
+        list.hidden = !lines.length || result.overCapacity;
         for (const [label, cost, from] of lines) {
           const row = list.appendChild(document.createElement('li'));
           addText(row, 'span', label);
@@ -366,36 +340,32 @@
       const earliest = calendarMin();
       const today = currentDay();
       const monthTemplate = form.querySelector('[data-bk-month-template]');
-      const monthCount = rangeField ? 1 : 2;
-      grid.replaceChildren();
-      for (let index = 0; index < monthCount; index++) {
-        const first = monthStart(visibleMonth, index);
-        const limit = monthStart(first, 1);
-        const fragment = monthTemplate.content.cloneNode(true);
-        const title = monthFormat.format(dayDate(first));
-        fragment.querySelector('h3').textContent = title[0].toLocaleUpperCase(lang) + title.slice(1);
-        const cells = fragment.querySelector('.bk-days');
-        cells.setAttribute('aria-label', title);
-        const spacerCount = (dayDate(first).getUTCDay() + 6) % 7;
-        for (let spacer = 0; spacer < spacerCount; spacer++) {
-          const blank = addText(cells, 'span', '\u00a0');
-          blank.setAttribute('aria-hidden', 'true');
-        }
-        for (let day = first; day < limit; day++) {
-          const button = addText(cells, 'button', dayDate(day).getUTCDate());
-          button.type = 'button';
-          button.dataset.bkDay = String(day);
-          button.disabled = day < earliest;
-          button.tabIndex = -1;
-          button.setAttribute('aria-label', fullFormat.format(dayDate(day)));
-          button.setAttribute('aria-pressed', String(day === start || day === end));
-          if (start !== null && end !== null && start < day && day < end) {
-            button.setAttribute('data-bk-in-range', '');
-          }
-          if (day === today) button.setAttribute('aria-current', 'date');
-        }
-        grid.append(fragment);
+      const first = visibleMonth;
+      const limit = monthStart(first, 1);
+      const fragment = monthTemplate.content.cloneNode(true);
+      const title = monthFormat.format(dayDate(first));
+      fragment.querySelector('h3').textContent = title[0].toLocaleUpperCase(lang) + title.slice(1);
+      const cells = fragment.querySelector('.bk-days');
+      cells.setAttribute('aria-label', title);
+      const spacerCount = (dayDate(first).getUTCDay() + 6) % 7;
+      for (let spacer = 0; spacer < spacerCount; spacer++) {
+        const blank = addText(cells, 'span', '\u00a0');
+        blank.setAttribute('aria-hidden', 'true');
       }
+      for (let day = first; day < limit; day++) {
+        const button = addText(cells, 'button', dayDate(day).getUTCDate());
+        button.type = 'button';
+        button.dataset.bkDay = String(day);
+        button.disabled = day < earliest;
+        button.tabIndex = -1;
+        button.setAttribute('aria-label', fullFormat.format(dayDate(day)));
+        button.setAttribute('aria-pressed', String(day === start || day === end));
+        if (start !== null && end !== null && start < day && day < end) {
+          button.setAttribute('data-bk-in-range', '');
+        }
+        if (day === today) button.setAttribute('aria-current', 'date');
+      }
+      grid.replaceChildren(fragment);
       calendar.querySelector('[data-bk-month="-1"]').disabled = visibleMonth <= monthStart(earliest);
       calendarInstruction();
       if (dialog?.open) {
@@ -420,8 +390,7 @@
     }
 
     function revealMonth(day) {
-      const shownMonths = rangeField || matchMedia('(width <= 639px)').matches ? 1 : 2;
-      if (day < visibleMonth || day >= monthStart(visibleMonth, shownMonths)) visibleMonth = monthStart(day);
+      if (day < visibleMonth || day >= monthStart(visibleMonth, 1)) visibleMonth = monthStart(day);
     }
 
     function selectDay(day) {
@@ -476,25 +445,23 @@
     }
 
     function stepBounds() {
+      const adults = field('adults');
+      if (adults) {
+        const extra = field('extraGuests');
+        const children = field('children');
+        const canAdd = amount('adults') === CFG.includedGuests;
+        adults.min = amount('extraGuests') ? CFG.includedGuests : 1;
+        extra.max = canAdd ? CFG.maxPaidGuests - CFG.includedGuests : 0;
+        extra.disabled = !canAdd;
+        children.disabled = !flag('childrenUnder12');
+        children.closest('.bk-step').hidden = children.disabled;
+      }
       for (const input of form.querySelectorAll('.bk-step input')) {
         const step = input.closest('.bk-step');
         const value = amount(input.name);
-        step.querySelector('[data-bk-step="-1"]').disabled = value <= Number(input.min);
-        step.querySelector('[data-bk-step="1"]').disabled = input.max !== '' && value >= Number(input.max);
+        step.querySelector('[data-bk-step="-1"]').disabled = input.disabled || value <= Number(input.min);
+        step.querySelector('[data-bk-step="1"]').disabled = input.disabled || input.max !== '' && value >= Number(input.max);
       }
-      const holder = form.querySelector('[data-bk-children]');
-      if (!holder) return;
-      const count = amount('children');
-      while (holder.children.length > count) holder.lastElementChild.remove();
-      while (holder.children.length < count) {
-        const index = holder.children.length + 1;
-        const fragment = form.querySelector('[data-bk-child]').content.cloneNode(true);
-        fragment.querySelector('legend').textContent = L.child + ' ' + index;
-        fragment.querySelector('input[type="number"]').name = 'childAge' + index;
-        fragment.querySelector('input[type="checkbox"]').name = 'childBed' + index;
-        holder.append(fragment);
-      }
-      holder.hidden = count === 0;
     }
 
     function setStep(input, value) {
@@ -570,26 +537,24 @@
       renderSummary();
     }
 
-    function showDates(which, trigger) {
+    function showDates() {
       const start = parseDay(fieldValue('checkin'));
       const end = parseDay(fieldValue('checkout'));
-      const choosingEnd = which === 'checkout' || which === 'range' && end === null;
-      dateMode = choosingEnd && start !== null ? 'checkout' : 'checkin';
+      dateMode = start !== null && end === null ? 'checkout' : 'checkin';
       dateError = false;
-      calendarFocus = dateMode === 'checkout' ? end ?? calendarMin() : start ?? currentDay();
+      calendarFocus = dateMode === 'checkout' ? calendarMin() : start ?? currentDay();
       visibleMonth = monthStart(calendarFocus);
-      showPane('dates', trigger);
+      showPane('dates', rangeField);
       renderCalendar({ moveFocus: true });
     }
 
     function showContact(trigger = mainButton) {
       const selection = renderSummary();
       if (!selection.result.validDates || parseDay(selection.values.checkin) < currentDay()) {
-        const trigger = selection.values.checkin && parseDay(selection.values.checkin) >= currentDay() ? checkoutField : dateFields[0];
-        showDates(trigger.dataset.bkDate, trigger);
+        showDates();
         return;
       }
-      if (selection.result.hasMissingAges || selection.result.overCapacity) {
+      if (selection.result.overCapacity) {
         const guestsButton = form.querySelector('[data-bk-open="guests"]');
         showPane('guests', guestsButton);
         const invalid = panes.get('guests').querySelector('input:invalid');
@@ -612,12 +577,10 @@
     function requestInfo({ values, result }) {
       const dates = fullFormat.format(dayDate(parseDay(values.checkin))) + ' — ' +
         fullFormat.format(dayDate(parseDay(values.checkout))) + ' · ' + counted(result.nights, L.nights);
-      const guestCount = values.adults + values.children.length;
-      const children = values.children.map(child =>
-        counted(child.age, L.years) + ', ' + (child.bed ? L.separateBed : L.noBed)
-      ).join('; ');
+      const guestCount = values.adults + values.children;
       let guests = counted(guestCount, L.guests) + ' · ' + values.adults + ' ' + L.adult;
-      if (values.children.length) guests += ', ' + values.children.length + ' ' + L.children + ' (' + children + ')';
+      if (result.extraGuests) guests += ' · ' + L.addGuest.toLowerCase() + ': ' + result.extraGuests;
+      if (values.children) guests += ' · ' + L.freeChildren.toLowerCase() + ': ' + values.children + ' (' + L.free.toLowerCase() + ')';
       if (values.dayGuests) guests += ' · ' + L.dayGuests.toLowerCase() + ': ' + values.dayGuests;
       return { dates, guests };
     }
@@ -702,7 +665,7 @@
       if ('bkDay' in trigger) selectDay(Number(trigger.bkDay));
       if ('bkMonth' in trigger) navigateMonth(Number(trigger.bkMonth));
       if ('bkQuick' in trigger) quickDates(trigger.bkQuick);
-      if ('bkDate' in trigger) showDates(trigger.bkDate, button);
+      if ('bkDate' in trigger) showDates();
       if ('bkOpen' in trigger && !('bkDate' in trigger)) showPane(trigger.bkOpen, button);
       if ('bkBook' in trigger) showContact();
       if ('bkClose' in trigger) dialog.close();
@@ -725,6 +688,7 @@
     form.addEventListener('input', event => {
       const input = event.target;
       if (input.name === 'phone') return;
+      if (input.name === 'childrenUnder12') stepBounds();
       if (input.closest('.bk-step')) {
         if (input.value !== '') setStep(input, input.valueAsNumber);
       } else {
@@ -740,14 +704,11 @@
     for (const button of triggerButtons) {
       if (button.hasAttribute('aria-haspopup')) button.setAttribute('aria-expanded', 'false');
     }
-    matchMedia('(width <= 639px)').addEventListener('change', () => {
-      if (activeName === 'dates' && dialog.open) renderCalendar();
-    });
     renderSummary();
 
     function reveal() {
       form.scrollIntoView({ block: 'center', behavior: 'instant' });
-      dateFields[0].focus({ preventScroll: true });
+      rangeField.focus({ preventScroll: true });
     }
 
     function fromCalculator(selection, trigger) {
@@ -756,69 +717,17 @@
       const end = parseDay(selection.checkout);
       chooseRange(start, end);
       pane('guests');
-      field('adults').value = String(selection.adults);
-      field('children').value = String(selection.children);
+      field('adults').value = String(Math.min(CFG.includedGuests, selection.adults));
+      field('extraGuests').value = String(Math.max(0, selection.adults - CFG.includedGuests));
+      field('childrenUnder12').checked = selection.children > 0;
+      field('children').value = String(selection.children || 1);
       field('dayGuests').value = String(selection.dayGuests);
       stepBounds();
-      for (const age of form.querySelectorAll('input[name^=childAge]')) {
-        if (age.valueAsNumber >= CFG.freeChildAge) age.value = '';
-      }
       showContact(trigger);
     }
 
     return { reveal, fromCalculator };
   }
-
-  function mountPreview(preview) {
-    const video = preview.querySelector('video');
-    const actions = preview.querySelector('.bk-preview-controls');
-    const playButton = preview.querySelector('[data-bk-video-play]');
-    const modeButton = preview.querySelector('[data-bk-video-mode]');
-    const motion = matchMedia('(prefers-reduced-motion: reduce)');
-
-    function updateLabels() {
-      const shown = video.hasAttribute('data-bk-playing');
-      playButton.hidden = !shown;
-      playButton.textContent = video.paused ? L.videoPlay : L.videoPause;
-      modeButton.textContent = shown ? L.videoPhoto : L.videoMode;
-    }
-
-    function showPhoto() {
-      video.removeAttribute('data-bk-playing');
-      video.pause();
-      updateLabels();
-    }
-
-    async function showVideo() {
-      try {
-        await video.play();
-        video.setAttribute('data-bk-playing', '');
-        updateLabels();
-      } catch {
-        showPhoto();
-      }
-    }
-
-    video.addEventListener('loadedmetadata', () => { actions.hidden = false; });
-    video.addEventListener('pause', updateLabels);
-    video.addEventListener('playing', () => { actions.hidden = false; updateLabels(); });
-    video.addEventListener('error', () => { actions.hidden = true; showPhoto(); });
-    playButton.addEventListener('click', () => {
-      if (video.paused) void showVideo();
-      else video.pause();
-    });
-    modeButton.addEventListener('click', () => {
-      if (video.hasAttribute('data-bk-playing')) showPhoto();
-      else void showVideo();
-    });
-    motion.addEventListener('change', () => { if (motion.matches) showPhoto(); });
-    if (video.readyState > 0) actions.hidden = false;
-    updateLabels();
-    if (!motion.matches) void showVideo();
-  }
-
-  const preview = document.querySelector('[data-bk-preview]');
-  if (preview) mountPreview(preview);
 
   const pageForm = document.querySelector('[data-bk]');
   const controls = pageForm ? mount(pageForm) : {};
