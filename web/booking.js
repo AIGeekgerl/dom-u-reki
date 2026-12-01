@@ -5,10 +5,10 @@
     millisecondsPerDay: 86_400_000,
     timezone: 'Europe/Moscow',
     minNights: 2,
-    maxGuests: 4,
+    maxPaidGuests: 4,
+    maxChildren: 12,
     includedGuests: 2,
     freeChildAge: 12,
-    listingChildAge: 10,
     discountNights: 5,
     rates: { weekday: 5900, weekend: 9900, sunday: 6900, holiday: 9900 },
     extras: { guest: 1000, day: 500, tub: 4500, dog: 1500, deposit: 5000 },
@@ -31,7 +31,18 @@
     noBed: 'без отдельного места',
     ageMissing: 'Укажите возраст каждого ребёнка',
     estimate: 'Ориентировочная стоимость',
-    selectedExtras: 'Выбранные услуги',
+    selectedExtras: 'Доплаты',
+    freeChildren: 'Дети до 12 лет',
+    free: 'Бесплатно',
+    overCapacity: 'До четырёх гостей по взрослому тарифу. Уменьшите число взрослых или детей от 12 лет.',
+    guestCapacity: 'Проверьте состав гостей',
+    perNight: 'за ночь',
+    perVisit: 'за визит',
+    dayVisitSummary: 'без ночёвки',
+    videoPause: 'Пауза',
+    videoPlay: 'Воспроизвести видео',
+    videoPhoto: 'Показать фото',
+    videoMode: 'Показать видео',
     rates: { weekday: 'Пн–Чт', weekend: 'Пт–Сб', sunday: 'Воскресенье', holiday: 'Праздничные ночи' },
     package: 'Новогодний пакет до 4 гостей',
     addGuest: 'Дополнительные гости с ночёвкой',
@@ -44,7 +55,6 @@
     deposit: 'Возвратный залог по объявлению Суточно.ру',
     discount: 'Хозяин уточнит скидку от 5 ночей.',
     specialDates: 'Хозяин уточнит стоимость на новогодние даты.',
-    childRate: 'Условия для детей 10–11 лет подтвердит хозяин.',
     dogRate: 'Доплата за собаку рассчитана по нижней границе.',
     copyError: 'Выделите текст и скопируйте его вручную.',
     greeting: 'Здравствуйте! Хочу забронировать «Дом у реки».',
@@ -137,16 +147,18 @@
     const exactPackage = validDates && start === packageStart && end === packageEnd;
     const overlapsPackage = validDates && start < packageEnd && end > packageStart;
     const hasMissingAges = children.some(child => child.age === null);
-    const ageNeedsConfirmation = children.some(child =>
-      child.age !== null && child.age >= CFG.listingChildAge && child.age < CFG.freeChildAge && !child.bed
-    );
-    const billable = adults + children.filter(child => child.bed || child.age >= CFG.freeChildAge).length;
+    const freeChildren = children.filter(child => Number.isInteger(child.age) && child.age < CFG.freeChildAge).length;
+    const billable = adults + children.filter(child => child.age >= CFG.freeChildAge).length;
+    const overCapacity = billable > CFG.maxPaidGuests;
     const extraGuests = Math.max(0, billable - CFG.includedGuests);
+    const overnightFee = validDates && !exactPackage ? extraGuests * nights * CFG.extras.guest : 0;
+    const dayFee = dayGuests * CFG.extras.day;
     const lines = exactPackage ? [[L.package, CFG.package.amount]] : validDates ? lodgingLines(start, end) : [];
-    if (validDates && !exactPackage && extraGuests) {
-      lines.push([L.addGuest + ' (' + extraGuests + ' × ' + nights + ')', extraGuests * nights * CFG.extras.guest]);
+    if (overnightFee) {
+      lines.push([L.addGuest + ' (' + extraGuests + ' × ' + nights + ')', overnightFee]);
     }
-    if (dayGuests) lines.push([L.dayGuests + ' × ' + dayGuests, dayGuests * CFG.extras.day]);
+    if (validDates && freeChildren) lines.push([L.freeChildren + ' × ' + freeChildren, 0]);
+    if (dayFee) lines.push([L.dayGuests + ' × ' + dayGuests, dayFee]);
     if (tub) lines.push([L.tub + ' × ' + tub, tub * CFG.extras.tub]);
     if (dog) lines.push([L.dog, CFG.extras.dog, true]);
 
@@ -154,10 +166,10 @@
     const notes = [];
     if (discount) notes.push(L.discount);
     if (overlapsPackage && !exactPackage) notes.push(L.specialDates);
-    if (ageNeedsConfirmation) notes.push(L.childRate);
     if (dog) notes.push(L.dogRate);
     const total = lines.reduce((sum, line) => sum + line[1], 0);
-    return { validDates, nights, exactPackage, overlapsPackage, hasMissingAges, discount, notes, lines, total };
+    return { validDates, nights, exactPackage, overlapsPackage, hasMissingAges, overCapacity,
+      extraGuests, overnightFee, dayFee, discount, notes, lines, total };
   }
 
   function addText(parent, tag, value) {
@@ -217,7 +229,6 @@
         const tubWhen = [fieldValue('tubDate'), fieldValue('tubTime')].filter(Boolean).join(' ');
         options.push(L.tub + ' × ' + values.tub + (tubWhen ? ' (' + tubWhen + ')' : ''));
       }
-      if (values.dayGuests) options.push(L.dayGuests + ' × ' + values.dayGuests);
       if (values.dog) {
         const dogDetails = fieldValue('dogDetails').trim();
         options.push(L.dog + (dogDetails ? ' — ' + dogDetails : ''));
@@ -232,7 +243,18 @@
       return options;
     }
 
+    function guestCostText(result) {
+      if (result.hasMissingAges) return L.ageMissing;
+      if (result.overCapacity) return L.guestCapacity;
+      if (result.validDates) return rub(result.overnightFee + result.dayFee);
+      const parts = [];
+      if (result.extraGuests) parts.push(rub(result.extraGuests * CFG.extras.guest) + ' ' + L.perNight);
+      if (result.dayFee) parts.push(rub(result.dayFee) + ' ' + L.perVisit);
+      return parts.join(' · ') || rub(0);
+    }
+
     function estimateText(result) {
+      if (result.overCapacity) return L.guestCapacity;
       if (result.hasMissingAges) return L.ageMissing;
       if (result.validDates || result.lines.length) {
         return (result.lines.some(line => line[2]) ? 'от ' : '') + rub(result.total);
@@ -270,9 +292,22 @@
       dateFields.forEach((button, index) => {
         button.querySelector('[data-bk-value]').textContent = dates[button.dataset.bkDate] || initial.dates[index];
       });
-      form.querySelector('[data-bk-open="guests"] [data-bk-value]').textContent = values.children.length
-        ? number.format(values.adults) + ' ' + L.adult + ', ' + number.format(values.children.length) + ' ' + L.children
-        : number.format(values.adults) + (values.adults === 1 ? ' взрослый' : ' взрослых');
+      const guestParts = [];
+      if (values.children.length || values.dayGuests) {
+        guestParts.push(number.format(values.adults) + ' ' + L.adult);
+        if (values.children.length) guestParts.push(number.format(values.children.length) + ' ' + L.children);
+        if (values.dayGuests) guestParts.push('+' + number.format(values.dayGuests) + ' ' + L.dayVisitSummary);
+      } else {
+        guestParts.push(number.format(values.adults) + (values.adults === 1 ? ' взрослый' : ' взрослых'));
+      }
+      form.querySelector('[data-bk-open="guests"] [data-bk-value]').textContent = guestParts.join(' · ');
+      const guestPane = panes.get('guests');
+      if (guestPane) {
+        const guestMessage = guestPane.querySelector('[data-bk-guest-error]');
+        guestMessage.textContent = result.overCapacity ? L.overCapacity : '';
+        guestMessage.hidden = !result.overCapacity;
+        guestPane.querySelector('[data-bk-guest-cost]').textContent = guestCostText(result);
+      }
 
       const options = wishes(values);
       form.querySelector('[data-bk-open="services"] [data-bk-value]').textContent =
@@ -290,11 +325,11 @@
         if (result.validDates && panes.get('contact')?.contains(list)) {
           lines.push([L.deposit + ' (отдельно)', CFG.extras.deposit]);
         }
-        list.hidden = !lines.length || result.hasMissingAges;
+        list.hidden = !lines.length || result.hasMissingAges || result.overCapacity;
         for (const [label, cost, from] of lines) {
           const row = list.appendChild(document.createElement('li'));
           addText(row, 'span', label);
-          addText(row, 'span', (from ? 'от ' : '') + rub(cost));
+          addText(row, 'span', cost === 0 ? L.free : (from ? 'от ' : '') + rub(cost));
         }
       });
       form.querySelectorAll('[data-bk-notes]').forEach(note => {
@@ -441,12 +476,6 @@
     }
 
     function stepBounds() {
-      const adults = field('adults');
-      const children = field('children');
-      if (adults && children) {
-        adults.max = String(CFG.maxGuests - amount('children'));
-        children.max = String(CFG.maxGuests - amount('adults', CFG.includedGuests));
-      }
       for (const input of form.querySelectorAll('.bk-step input')) {
         const step = input.closest('.bk-step');
         const value = amount(input.name);
@@ -560,7 +589,7 @@
         showDates(trigger.dataset.bkDate, trigger);
         return;
       }
-      if (selection.result.hasMissingAges) {
+      if (selection.result.hasMissingAges || selection.result.overCapacity) {
         const guestsButton = form.querySelector('[data-bk-open="guests"]');
         showPane('guests', guestsButton);
         const invalid = panes.get('guests').querySelector('input:invalid');
@@ -589,11 +618,16 @@
       ).join('; ');
       let guests = counted(guestCount, L.guests) + ' · ' + values.adults + ' ' + L.adult;
       if (values.children.length) guests += ', ' + values.children.length + ' ' + L.children + ' (' + children + ')';
+      if (values.dayGuests) guests += ' · ' + L.dayGuests.toLowerCase() + ': ' + values.dayGuests;
       return { dates, guests };
     }
 
     function applyPane() {
       const section = panes.get(activeName);
+      if (activeName === 'guests' && quote(data()).overCapacity) {
+        section.querySelector('[data-bk-guest-error]').scrollIntoView({ block: 'nearest' });
+        return;
+      }
       if (activeName === 'dates' && !quote(data()).validDates) {
         dateError = true;
         calendarInstruction();
@@ -724,10 +758,10 @@
       pane('guests');
       field('adults').value = String(selection.adults);
       field('children').value = String(selection.children);
+      field('dayGuests').value = String(selection.dayGuests);
       stepBounds();
-      if (selection.dayGuests || panes.has('services')) {
-        pane('services');
-        field('dayGuests').value = String(selection.dayGuests);
+      for (const age of form.querySelectorAll('input[name^=childAge]')) {
+        if (age.valueAsNumber >= CFG.freeChildAge) age.value = '';
       }
       showContact(trigger);
     }
@@ -735,7 +769,59 @@
     return { reveal, fromCalculator };
   }
 
+  function mountPreview(preview) {
+    const video = preview.querySelector('video');
+    const actions = preview.querySelector('.bk-preview-controls');
+    const playButton = preview.querySelector('[data-bk-video-play]');
+    const modeButton = preview.querySelector('[data-bk-video-mode]');
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+
+    function updateLabels() {
+      const shown = video.hasAttribute('data-bk-playing');
+      playButton.hidden = !shown;
+      playButton.textContent = video.paused ? L.videoPlay : L.videoPause;
+      modeButton.textContent = shown ? L.videoPhoto : L.videoMode;
+    }
+
+    function showPhoto() {
+      video.removeAttribute('data-bk-playing');
+      video.pause();
+      updateLabels();
+    }
+
+    async function showVideo() {
+      try {
+        await video.play();
+        video.setAttribute('data-bk-playing', '');
+        updateLabels();
+      } catch {
+        showPhoto();
+      }
+    }
+
+    video.addEventListener('loadedmetadata', () => { actions.hidden = false; });
+    video.addEventListener('pause', updateLabels);
+    video.addEventListener('playing', () => { actions.hidden = false; updateLabels(); });
+    video.addEventListener('error', () => { actions.hidden = true; showPhoto(); });
+    playButton.addEventListener('click', () => {
+      if (video.paused) void showVideo();
+      else video.pause();
+    });
+    modeButton.addEventListener('click', () => {
+      if (video.hasAttribute('data-bk-playing')) showPhoto();
+      else void showVideo();
+    });
+    motion.addEventListener('change', () => { if (motion.matches) showPhoto(); });
+    if (video.readyState > 0) actions.hidden = false;
+    updateLabels();
+    if (!motion.matches) void showVideo();
+  }
+
+  const preview = document.querySelector('[data-bk-preview]');
+  if (preview) mountPreview(preview);
+
   const pageForm = document.querySelector('[data-bk]');
   const controls = pageForm ? mount(pageForm) : {};
-  window.houseBooking = { quote, rub, today: () => isoDay(currentDay()), package: CFG.package, ...controls };
+  window.houseBooking = { quote, rub, today: () => isoDay(currentDay()), package: CFG.package,
+    maxPaidGuests: CFG.maxPaidGuests, maxChildren: CFG.maxChildren, ...controls };
 })();

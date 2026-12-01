@@ -11,8 +11,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="web/booking.css?v=3">
-  <script src="web/booking.js?v=2" defer></script>
+  <link rel="stylesheet" href="web/booking.css?v=4">
+  <script src="web/booking.js?v=3" defer></script>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -317,7 +317,7 @@
     <div class="h-20 shrink-0 relative z-10"></div>
 
     <!-- Centered Panorama Glass Lodge Editorial Composition -->
-    <div class="relative z-10 max-w-6xl w-full mx-auto px-5 sm:px-8 text-center text-pure my-auto">
+    <div class="relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-8 text-center text-pure my-auto">
       <p class="micro-label text-pure/90 mb-5 sm:mb-6">
         60 КМ ОТ МОСКВЫ &bull; НОСОВИХИНСКОЕ ШОССЕ &bull; РЕКА СЛОГАВКА
       </p>
@@ -328,7 +328,7 @@
 
       <p class="mt-6 flex flex-col gap-1 text-pure/90 max-w-2xl mx-auto leading-relaxed [word-spacing:0.1rem]">
         <span class="text-[0.8rem] sm:text-lg font-medium [text-wrap:balance]">Снять современный барнхаус посуточно</span>
-        <span class="text-[0.8rem] sm:text-base [text-wrap:balance]">60&nbsp;км от Москвы · участок 15&nbsp;соток · 4&nbsp;гостя</span>
+        <span class="text-[0.8rem] sm:text-base [text-wrap:balance]">60&nbsp;км от Москвы · участок 15&nbsp;соток · 4&nbsp;взрослых</span>
       </p>
 
       <!-- Бронирование на первом экране -->
@@ -380,25 +380,43 @@
         </template>
         <template data-bk-pane="guests">
           <h2>Гости</h2>
-          <p class="bk-note">До 4 гостей с ночёвкой. Для каждого ребёнка укажите возраст и нужно ли отдельное место.</p>
-          <div class="bk-line">
-            <p>Взрослые</p>
-            <span class="bk-step">
-              <button type="button" class="bk-icon bk-minus" data-bk-step="-1" aria-label="Уменьшить — Число взрослых"></button>
-              <input type="number" inputmode="numeric" name="adults" aria-label="Число взрослых" min="1" max="4" value="2" required>
-              <button type="button" class="bk-icon bk-plus" data-bk-step="1" aria-label="Увеличить — Число взрослых"></button>
-            </span>
+          <p class="bk-note">До четырёх гостей по взрослому тарифу. Состав группы подтвердит хозяин.</p>
+          <div class="bk-guests">
+            <section class="bk-guest-group">
+              <h3>С ночёвкой</h3>
+              <div class="bk-line">
+                <p>Взрослые <small>Двое входят в цену. С третьего гостя — по 1 000 ₽ за ночь.</small></p>
+                <span class="bk-step">
+                  <button type="button" class="bk-icon bk-minus" data-bk-step="-1" aria-label="Уменьшить — Число взрослых"></button>
+                  <input type="number" inputmode="numeric" name="adults" aria-label="Число взрослых" min="1" max="4" value="2" required>
+                  <button type="button" class="bk-icon bk-plus" data-bk-step="1" aria-label="Увеличить — Число взрослых"></button>
+                </span>
+              </div>
+              <div class="bk-line">
+                <p>Дети <small>До 12 лет бесплатно. С 12 лет — взрослый тариф.</small></p>
+                <span class="bk-step">
+                  <button type="button" class="bk-icon bk-minus" data-bk-step="-1" aria-label="Уменьшить — Число детей"></button>
+                  <input type="number" inputmode="numeric" name="children" aria-label="Число детей" min="0" max="12" value="0" required>
+                  <button type="button" class="bk-icon bk-plus" data-bk-step="1" aria-label="Увеличить — Число детей"></button>
+                </span>
+              </div>
+              <div class="bk-children" data-bk-children hidden></div>
+            </section>
+            <section class="bk-guest-group">
+              <h3>Без ночёвки</h3>
+              <div class="bk-line">
+                <p>Гости без ночёвки <small>500 ₽ за человека.</small></p>
+                <span class="bk-step">
+                  <button type="button" class="bk-icon bk-minus" data-bk-step="-1" aria-label="Уменьшить — Число гостей без ночёвки"></button>
+                  <input type="number" inputmode="numeric" name="dayGuests" aria-label="Число гостей без ночёвки" min="0" max="6" value="0" required>
+                  <button type="button" class="bk-icon bk-plus" data-bk-step="1" aria-label="Увеличить — Число гостей без ночёвки"></button>
+                </span>
+              </div>
+              <p class="bk-note">Можно добавить к проживающим.</p>
+            </section>
           </div>
-          <div class="bk-line">
-            <p>Дети до 18 лет</p>
-            <span class="bk-step">
-              <button type="button" class="bk-icon bk-minus" data-bk-step="-1" aria-label="Уменьшить — Число детей"></button>
-              <input type="number" inputmode="numeric" name="children" aria-label="Число детей" min="0" max="3" value="0" required>
-              <button type="button" class="bk-icon bk-plus" data-bk-step="1" aria-label="Увеличить — Число детей"></button>
-            </span>
-          </div>
-          <div class="bk-children" data-bk-children hidden></div>
-          <p class="bk-note">Для детей младше 12 лет без отдельного места в расчёте нет доплаты. Условия для 10–11 лет подтвердит хозяин.</p>
+          <p class="bk-error" data-bk-guest-error role="alert" hidden></p>
+          <p class="bk-estimate" role="status"><span>Доплаты за гостей</span><span data-bk-guest-cost>0 ₽</span></p>
           <div class="bk-actions">
             <button type="button" class="bk-primary" data-bk-apply>Готово</button>
           </div>
@@ -419,14 +437,6 @@
               <div class="bk-pair" data-bk-tub-times hidden>
                 <label>День чана<input type="date" name="tubDate" disabled></label>
                 <label>Желаемое время<input type="time" name="tubTime" disabled></label>
-              </div>
-              <div class="bk-line">
-                <p>Гости без ночёвки <small>500 ₽ за человека</small></p>
-                <span class="bk-step">
-                  <button type="button" class="bk-icon bk-minus" data-bk-step="-1" aria-label="Уменьшить — Число гостей без ночёвки"></button>
-                  <input type="number" inputmode="numeric" name="dayGuests" aria-label="Число гостей без ночёвки" min="0" max="6" value="0" required>
-                  <button type="button" class="bk-icon bk-plus" data-bk-step="1" aria-label="Увеличить — Число гостей без ночёвки"></button>
-                </span>
               </div>
               <label class="bk-check">
                 <input type="checkbox" name="dog">
@@ -583,7 +593,7 @@
           <p class="mt-2 micro-label text-muted">Приватный участок</p>
         </div>
         <div class="text-center px-4 lg:border-r lg:border-hairline">
-          <p class="font-serif text-3xl sm:text-4xl text-ink">До 4 гостей</p>
+          <p class="font-serif text-3xl sm:text-4xl text-ink">До 4 взрослых</p>
           <p class="mt-2 micro-label text-muted">Комфортное размещение</p>
         </div>
         <div class="text-center px-4">
@@ -2159,7 +2169,7 @@
         btn.addEventListener('click', () => {
           const field = btn.dataset.calcStep;
           const delta = Number(btn.dataset.delta);
-          const bounds = { adults: [1, 4 - calcState.children], children: [0, 4 - calcState.adults], dayguests: [0, 6] };
+          const bounds = { adults: [1, booking.maxPaidGuests], children: [0, booking.maxChildren], dayguests: [0, 6] };
           const [min, max] = bounds[field];
           calcState[field] = Math.min(max, Math.max(min, calcState[field] + delta));
           const elMap = { adults: 'calcAdultsVal', children: 'calcChildrenVal', dayguests: 'calcDayguestsVal' };

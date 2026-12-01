@@ -11,203 +11,242 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:url" content="https://aigeekgerl.github.io/dom-u-reki/booking.html">
-  <link rel="stylesheet" href="web/booking.css?v=3">
-  <script src="web/booking.js?v=2" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&amp;family=Manrope:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="web/booking.css?v=4">
+  <script src="web/booking.js?v=3" defer></script>
 </head>
 <body>
   <main>
-    <section class="bk-page">
-      <h1>Форма бронирования</h1>
-      <form class="bk bk-standalone" aria-label="Бронирование дома" data-bk>
-        <input class="bk-carrier" type="text" name="checkin" tabindex="-1" aria-hidden="true" readonly>
-        <input class="bk-carrier" type="text" name="checkout" tabindex="-1" aria-hidden="true" readonly>
-        <section class="bk-options" aria-label="Даты, гости и услуги">
-          <button type="button" class="bk-field" data-bk-open="dates" data-bk-date="range" aria-haspopup="dialog">
-            <span>Даты проживания</span><span data-bk-value>Выберите даты</span>
-          </button>
-          <button type="button" class="bk-field" data-bk-open="guests" aria-haspopup="dialog">
-            <span>Гости</span><span data-bk-value>2 взрослых</span>
-          </button>
-          <button type="button" class="bk-field" data-bk-open="services" aria-haspopup="dialog">
-            <span>Услуги и пожелания</span><span data-bk-value>Добавить</span>
-          </button>
-        </section>
-        <section class="bk-side" aria-label="Стоимость проживания">
-          <p class="bk-estimate" role="status">
-            <span data-bk-estimate>Стоимость проживания</span>
-            <span data-bk-amount>от 5 900 ₽ / ночь</span>
-          </p>
-          <ul class="bk-costs" data-bk-costs hidden></ul>
-          <p class="bk-note" data-bk-notes hidden></p>
-          <button type="button" class="bk-primary" data-bk-book>Забронировать</button>
-          <p class="bk-confirm">Даты и итоговую стоимость подтвердит хозяин</p>
-        </section>
-        <template data-bk-pane="dates">
-          <h2>Даты проживания</h2>
-          <div class="bk-calendar" data-bk-calendar>
-            <div class="bk-cal-head">
-              <button type="button" class="bk-icon bk-prev" data-bk-month="-1" aria-label="Предыдущий месяц"></button>
-              <p data-bk-instruction role="status">Выберите дату заезда</p>
-              <button type="button" class="bk-icon bk-next" data-bk-month="1" aria-label="Следующий месяц"></button>
+    <section id="hero" class="bk-preview" data-bk-preview>
+      <img src="8P1A2821.jpg" width="3000" height="2000" alt="">
+      <video muted loop playsinline preload="metadata" poster="8P1A2821.jpg">
+        <source src="hero-video.mp4" type="video/mp4">
+      </video>
+      <div class="bk-preview-content">
+        <div class="bk-preview-copy">
+          <h1>Дом у реки</h1>
+          <p>Снять современный барнхаус посуточно</p>
+          <p>60&nbsp;км от Москвы · участок 15&nbsp;соток · 4&nbsp;взрослых</p>
+        </div>
+        <form class="bk bk-hero bk-standalone" aria-label="Бронирование дома" data-bk>
+          <input class="bk-carrier" type="text" name="checkin" tabindex="-1" aria-hidden="true" readonly>
+          <input class="bk-carrier" type="text" name="checkout" tabindex="-1" aria-hidden="true" readonly>
+          <div class="bk-row">
+            <button type="button" class="bk-field" data-bk-open="dates" data-bk-date="range" aria-haspopup="dialog">
+              <span>Даты проживания</span><span data-bk-value>Выберите даты</span>
+            </button>
+            <button type="button" class="bk-field" data-bk-open="guests" aria-haspopup="dialog">
+              <span>Гости</span><span data-bk-value>2 взрослых</span>
+            </button>
+            <button type="button" class="bk-field" data-bk-open="services" aria-haspopup="dialog">
+              <span>Услуги и пожелания</span><span data-bk-value>Добавить</span>
+            </button>
+          </div>
+          <div class="bk-foot">
+            <div class="bk-summary">
+              <p class="bk-estimate" role="status">
+                <span data-bk-estimate>Стоимость проживания</span>
+                <span data-bk-amount>от 5 900 ₽ / ночь</span>
+              </p>
+              <ul class="bk-costs" data-bk-costs hidden></ul>
+              <p class="bk-note" data-bk-notes hidden></p>
+              <p class="bk-confirm">Даты и итоговую стоимость подтвердит хозяин</p>
             </div>
-            <div class="bk-months" data-bk-months aria-label="Календарь бронирования"></div>
-            <p class="bk-note">Заезд с 16:00 · выезд до 12:00 · минимум 2 ночи</p>
-            <div class="bk-quick">
-              <button type="button" data-bk-quick="today">Сегодня</button>
-              <button type="button" data-bk-quick="tomorrow">Завтра</button>
-              <button type="button" data-bk-quick="weekend">Выходные</button>
-              <button type="button" data-bk-quick="clear">Сбросить</button>
+            <button type="button" class="bk-primary" data-bk-book>Забронировать</button>
+          </div>
+          <template data-bk-pane="dates">
+            <h2>Даты проживания</h2>
+            <div class="bk-calendar" data-bk-calendar>
+              <div class="bk-cal-head">
+                <button type="button" class="bk-icon bk-prev" data-bk-month="-1" aria-label="Предыдущий месяц"></button>
+                <p data-bk-instruction role="status">Выберите дату заезда</p>
+                <button type="button" class="bk-icon bk-next" data-bk-month="1" aria-label="Следующий месяц"></button>
+              </div>
+              <div class="bk-months" data-bk-months aria-label="Календарь бронирования"></div>
+              <p class="bk-note">Заезд с 16:00 · выезд до 12:00 · минимум 2 ночи</p>
+              <div class="bk-quick">
+                <button type="button" data-bk-quick="today">Сегодня</button>
+                <button type="button" data-bk-quick="tomorrow">Завтра</button>
+                <button type="button" data-bk-quick="weekend">Выходные</button>
+                <button type="button" data-bk-quick="clear">Сбросить</button>
+              </div>
             </div>
-          </div>
-          <div class="bk-actions">
-            <button type="button" class="bk-primary" data-bk-apply>Готово</button>
-          </div>
-        </template>
-        <template data-bk-pane="guests">
-          <h2>Гости</h2>
-          <p class="bk-note">До 4 гостей с ночёвкой. Для каждого ребёнка укажите возраст и нужно ли отдельное место.</p>
-          <div class="bk-line">
-            <p>Взрослые</p>
-            <span class="bk-step">
-              <button type="button" class="bk-icon bk-minus" data-bk-step="-1" aria-label="Уменьшить — Число взрослых"></button>
-              <input type="number" inputmode="numeric" name="adults" aria-label="Число взрослых" min="1" max="4" value="2" required>
-              <button type="button" class="bk-icon bk-plus" data-bk-step="1" aria-label="Увеличить — Число взрослых"></button>
-            </span>
-          </div>
-          <div class="bk-line">
-            <p>Дети до 18 лет</p>
-            <span class="bk-step">
-              <button type="button" class="bk-icon bk-minus" data-bk-step="-1" aria-label="Уменьшить — Число детей"></button>
-              <input type="number" inputmode="numeric" name="children" aria-label="Число детей" min="0" max="3" value="0" required>
-              <button type="button" class="bk-icon bk-plus" data-bk-step="1" aria-label="Увеличить — Число детей"></button>
-            </span>
-          </div>
-          <div class="bk-children" data-bk-children hidden></div>
-          <p class="bk-note">Для детей младше 12 лет без отдельного места в расчёте нет доплаты. Условия для 10–11 лет подтвердит хозяин.</p>
-          <div class="bk-actions">
-            <button type="button" class="bk-primary" data-bk-apply>Готово</button>
-          </div>
-        </template>
-        <template data-bk-pane="services">
-          <h2>Услуги и пожелания</h2>
-          <div class="bk-services">
-            <section class="bk-group">
-              <h3>Услуги и доплаты</h3>
-              <div class="bk-line">
-                <p>Банный чан <small>4 500 ₽ за топку на 3–4 часа</small></p>
-                <span class="bk-step">
-                  <button type="button" class="bk-icon bk-minus" data-bk-step="-1" aria-label="Уменьшить — Число топок чана"></button>
-                  <input type="number" inputmode="numeric" name="tub" aria-label="Число топок чана" min="0" max="99" value="0" required>
-                  <button type="button" class="bk-icon bk-plus" data-bk-step="1" aria-label="Увеличить — Число топок чана"></button>
-                </span>
-              </div>
-              <div class="bk-pair" data-bk-tub-times hidden>
-                <label>День чана<input type="date" name="tubDate" disabled></label>
-                <label>Желаемое время<input type="time" name="tubTime" disabled></label>
-              </div>
-              <div class="bk-line">
-                <p>Гости без ночёвки <small>500 ₽ за человека</small></p>
-                <span class="bk-step">
-                  <button type="button" class="bk-icon bk-minus" data-bk-step="-1" aria-label="Уменьшить — Число гостей без ночёвки"></button>
-                  <input type="number" inputmode="numeric" name="dayGuests" aria-label="Число гостей без ночёвки" min="0" max="6" value="0" required>
-                  <button type="button" class="bk-icon bk-plus" data-bk-step="1" aria-label="Увеличить — Число гостей без ночёвки"></button>
-                </span>
-              </div>
-              <label class="bk-check">
-                <input type="checkbox" name="dog">
-                <span>Приедем с маленькой собакой<small>По согласованию, от 1 500 ₽</small></span>
-              </label>
-              <label class="bk-label" data-bk-dog-details hidden>Порода или размер собаки<input type="text" name="dogDetails" maxlength="80" placeholder="Например, шпиц" disabled></label>
-            </section>
-            <section class="bk-group">
-              <h3>Пожелания к заезду</h3>
-              <label class="bk-check">
-                <input type="checkbox" name="selfCheckin">
-                <span>Бесконтактное заселение</span>
-              </label>
-              <label class="bk-check">
-                <input type="checkbox" name="documents">
-                <span>Отчётные документы<small>По согласованию</small></span>
-              </label>
-              <label class="bk-check">
-                <input type="checkbox" name="highChair">
-                <span>Детский стульчик</span>
-              </label>
-              <div class="bk-line">
-                <p>Велосипеды для взрослых</p>
-                <span class="bk-step">
-                  <button type="button" class="bk-icon bk-minus" data-bk-step="-1" aria-label="Уменьшить — Число велосипедов"></button>
-                  <input type="number" inputmode="numeric" name="bikes" aria-label="Число велосипедов" min="0" max="2" value="0" required>
-                  <button type="button" class="bk-icon bk-plus" data-bk-step="1" aria-label="Увеличить — Число велосипедов"></button>
-                </span>
-              </div>
-              <label class="bk-check">
-                <input type="checkbox" name="sup">
-                <span>Уточнить наличие сапбордов</span>
-              </label>
-              <label class="bk-label">Планируемое время приезда<input type="time" name="arrivalTime"></label>
-              <label class="bk-label">Другие пожелания<textarea name="comment" rows="2" maxlength="400" placeholder="Например, нужен ранний заезд"></textarea></label>
-            </section>
-          </div>
-          <p class="bk-note">Хозяин подтвердит выбранное. Мангал, шампуры, уголь и розжиг входят в проживание.</p>
-          <p class="bk-estimate" role="status"><span data-bk-estimate>Стоимость проживания</span><span data-bk-amount>от 5 900 ₽ / ночь</span></p>
-          <div class="bk-actions">
-            <button type="button" class="bk-primary" data-bk-apply>Готово</button>
-          </div>
-        </template>
-        <template data-bk-pane="contact">
-          <h2>Заявка на бронирование</h2>
-          <p class="bk-range" data-bk-request-dates>Даты проживания</p>
-          <p data-bk-request-guests>Состав гостей</p>
-          <ul class="bk-list" data-bk-request-services hidden></ul>
-          <ul class="bk-costs" data-bk-costs hidden></ul>
-          <p class="bk-estimate" role="status">
-            <span data-bk-estimate>Стоимость проживания</span>
-            <span data-bk-amount>от 5 900 ₽ / ночь</span>
-          </p>
-          <p class="bk-note" data-bk-notes hidden></p>
-          <div class="bk-contact">
-            <label class="bk-label">Ваш телефон
-              <input type="tel" name="phone" autocomplete="tel" inputmode="tel" maxlength="20"
-                pattern="\+?[0-9](?:[ \(\)\-]*[0-9]){9,14}[ \)]?" title="Например, +7 915 123-45-67" placeholder="+7 915 123-45-67">
-            </label>
-            <button type="submit" class="bk-primary" data-bk-prepare>Подготовить заявку</button>
-          </div>
-          <div class="bk-ready" hidden>
-            <p role="status">Заявка готова к отправке</p>
-            <a class="bk-primary" data-bk-whatsapp href="https://wa.me/79154575972" title="Открыть заявку в WhatsApp" target="_blank" rel="nofollow noopener">Отправить в WhatsApp</a>
             <div class="bk-actions">
-              <button type="button" data-bk-copy>Скопировать заявку</button>
-              <a href="tel:+79154575972" title="Позвонить хозяину">Позвонить хозяину</a>
+              <button type="button" class="bk-primary" data-bk-apply>Готово</button>
             </div>
-            <p class="bk-note" data-bk-copy-status hidden role="status">Заявка скопирована</p>
-            <pre data-bk-message hidden tabindex="0" aria-label="Текст заявки"></pre>
-            <button type="button" data-bk-edit>Изменить данные</button>
-          </div>
-        </template>
-        <template data-bk-child>
-          <fieldset class="bk-child">
-            <legend>Ребёнок</legend>
-            <label>Возраст
-              <input type="number" inputmode="numeric" min="0" max="17" placeholder="Полных лет" required>
-            </label>
-            <label class="bk-check">
-              <input type="checkbox">
-              <span>Нужно отдельное спальное место</span>
-            </label>
-          </fieldset>
-        </template>
-        <template data-bk-month-template>
-          <section class="bk-month">
-            <h3>Месяц</h3>
-            <div class="bk-week" aria-hidden="true">
-              <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
+          </template>
+          <template data-bk-pane="guests">
+            <h2>Кто приедет</h2>
+            <p class="bk-note">До четырёх гостей по взрослому тарифу. Состав группы подтвердит хозяин.</p>
+            <div class="bk-guests">
+              <section class="bk-guest-group">
+                <h3>Останутся с ночёвкой</h3>
+                <div class="bk-line">
+                  <p>Взрослые <small>Двое входят в цену. С третьего гостя — по 1 000 ₽ за ночь.</small></p>
+                  <span class="bk-step">
+                    <button type="button" class="bk-icon bk-minus" data-bk-step="-1" aria-label="Уменьшить — Число взрослых"></button>
+                    <input type="number" inputmode="numeric" name="adults" aria-label="Число взрослых" min="1" max="4" value="2" required>
+                    <button type="button" class="bk-icon bk-plus" data-bk-step="1" aria-label="Увеличить — Число взрослых"></button>
+                  </span>
+                </div>
+                <div class="bk-line">
+                  <p>Дети <small>До 12 лет бесплатно. С 12 лет — взрослый тариф.</small></p>
+                  <span class="bk-step">
+                    <button type="button" class="bk-icon bk-minus" data-bk-step="-1" aria-label="Уменьшить — Число детей"></button>
+                    <input type="number" inputmode="numeric" name="children" aria-label="Число детей" min="0" max="12" value="0" required>
+                    <button type="button" class="bk-icon bk-plus" data-bk-step="1" aria-label="Увеличить — Число детей"></button>
+                  </span>
+                </div>
+              </section>
+              <section class="bk-guest-group">
+                <h3>Приедут на день</h3>
+                <div class="bk-line">
+                  <p>Гости без ночёвки <small>500 ₽ за человека.</small></p>
+                  <span class="bk-step">
+                    <button type="button" class="bk-icon bk-minus" data-bk-step="-1" aria-label="Уменьшить — Число гостей без ночёвки"></button>
+                    <input type="number" inputmode="numeric" name="dayGuests" aria-label="Число гостей без ночёвки" min="0" max="6" value="0" required>
+                    <button type="button" class="bk-icon bk-plus" data-bk-step="1" aria-label="Увеличить — Число гостей без ночёвки"></button>
+                  </span>
+                </div>
+                <p class="bk-note">Можно добавить к проживающим.</p>
+              </section>
             </div>
-            <div class="bk-days" role="group" aria-label="Дни месяца"></div>
-          </section>
-        </template>
-        <noscript><p>Чтобы уточнить даты, <a href="tel:+79154575972" title="Позвонить хозяину">позвоните хозяину</a>.</p></noscript>
-      </form>
+            <div class="bk-children" data-bk-children hidden></div>
+            <p class="bk-error" data-bk-guest-error role="alert" hidden></p>
+            <p class="bk-estimate" role="status"><span>Доплаты за гостей</span><span data-bk-guest-cost>0 ₽</span></p>
+            <div class="bk-actions">
+              <button type="button" class="bk-primary" data-bk-apply>Подтвердить состав</button>
+            </div>
+          </template>
+          <template data-bk-pane="services">
+            <h2>Услуги и пожелания</h2>
+            <div class="bk-services">
+              <details class="bk-extra" open>
+                <summary>Чан и проживание с собакой</summary>
+                <div class="bk-group">
+                  <div class="bk-line">
+                    <p>Банный чан <small>4 500 ₽ за топку на 3–4 часа</small></p>
+                    <span class="bk-step">
+                      <button type="button" class="bk-icon bk-minus" data-bk-step="-1" aria-label="Уменьшить — Число топок чана"></button>
+                      <input type="number" inputmode="numeric" name="tub" aria-label="Число топок чана" min="0" max="99" value="0" required>
+                      <button type="button" class="bk-icon bk-plus" data-bk-step="1" aria-label="Увеличить — Число топок чана"></button>
+                    </span>
+                  </div>
+                  <div class="bk-pair" data-bk-tub-times hidden>
+                    <label>День чана<input type="date" name="tubDate" disabled></label>
+                    <label>Желаемое время<input type="time" name="tubTime" disabled></label>
+                  </div>
+                  <label class="bk-check">
+                    <input type="checkbox" name="dog">
+                    <span>Приедем с маленькой собакой<small>По согласованию, от 1 500 ₽</small></span>
+                  </label>
+                  <label class="bk-label" data-bk-dog-details hidden>Порода или размер собаки<input type="text" name="dogDetails" maxlength="80" placeholder="Например, шпиц" disabled></label>
+                </div>
+              </details>
+              <details class="bk-extra">
+                <summary>Пожелания к заезду</summary>
+                <div class="bk-group">
+                  <label class="bk-check">
+                    <input type="checkbox" name="selfCheckin">
+                    <span>Бесконтактное заселение</span>
+                  </label>
+                  <label class="bk-check">
+                    <input type="checkbox" name="documents">
+                    <span>Отчётные документы<small>По согласованию</small></span>
+                  </label>
+                  <label class="bk-check">
+                    <input type="checkbox" name="highChair">
+                    <span>Детский стульчик</span>
+                  </label>
+                  <div class="bk-line">
+                    <p>Велосипеды для взрослых</p>
+                    <span class="bk-step">
+                      <button type="button" class="bk-icon bk-minus" data-bk-step="-1" aria-label="Уменьшить — Число велосипедов"></button>
+                      <input type="number" inputmode="numeric" name="bikes" aria-label="Число велосипедов" min="0" max="2" value="0" required>
+                      <button type="button" class="bk-icon bk-plus" data-bk-step="1" aria-label="Увеличить — Число велосипедов"></button>
+                    </span>
+                  </div>
+                  <label class="bk-check">
+                    <input type="checkbox" name="sup">
+                    <span>Уточнить наличие сапбордов</span>
+                  </label>
+                  <label class="bk-label">Планируемое время приезда<input type="time" name="arrivalTime"></label>
+                  <label class="bk-label">Другие пожелания<textarea name="comment" rows="2" maxlength="400" placeholder="Например, нужен ранний заезд"></textarea></label>
+                </div>
+              </details>
+            </div>
+            <p class="bk-note">Хозяин подтвердит выбранное. Мангал, шампуры, уголь и розжиг входят в проживание.</p>
+            <p class="bk-estimate" role="status"><span data-bk-estimate>Стоимость проживания</span><span data-bk-amount>от 5 900 ₽ / ночь</span></p>
+            <div class="bk-actions">
+              <button type="button" class="bk-primary" data-bk-apply>Готово</button>
+            </div>
+          </template>
+          <template data-bk-pane="contact">
+            <h2>Детали поездки</h2>
+            <div class="bk-request">
+              <section aria-label="Период и гости">
+                <p class="bk-range" data-bk-request-dates>Даты проживания</p>
+                <p data-bk-request-guests>Состав гостей</p>
+                <ul class="bk-list" data-bk-request-services hidden></ul>
+              </section>
+              <section aria-label="Расчёт поездки">
+                <ul class="bk-costs" data-bk-costs hidden></ul>
+                <p class="bk-estimate" role="status">
+                  <span data-bk-estimate>Стоимость проживания</span>
+                  <span data-bk-amount>от 5 900 ₽ / ночь</span>
+                </p>
+                <p class="bk-note" data-bk-notes hidden></p>
+              </section>
+            </div>
+            <div class="bk-contact">
+              <label class="bk-label">Ваш телефон
+                <input type="tel" name="phone" autocomplete="tel" inputmode="tel" maxlength="20"
+                  pattern="\+?[0-9](?:[ \(\)\-]*[0-9]){9,14}[ \)]?" title="Например, +7 915 123-45-67" placeholder="+7 915 123-45-67">
+              </label>
+              <button type="submit" class="bk-primary" data-bk-prepare>Подготовить заявку</button>
+            </div>
+            <div class="bk-ready" hidden>
+              <p role="status">Заявка готова к отправке</p>
+              <a class="bk-primary" data-bk-whatsapp href="https://wa.me/79154575972" title="Открыть заявку в WhatsApp" target="_blank" rel="nofollow noopener">Отправить в WhatsApp</a>
+              <div class="bk-actions">
+                <button type="button" data-bk-copy>Скопировать заявку</button>
+                <a href="tel:+79154575972" title="Позвонить хозяину">Позвонить хозяину</a>
+              </div>
+              <p class="bk-note" data-bk-copy-status hidden role="status">Заявка скопирована</p>
+              <pre data-bk-message hidden tabindex="0" aria-label="Текст заявки"></pre>
+              <button type="button" data-bk-edit>Изменить данные</button>
+            </div>
+          </template>
+          <template data-bk-child>
+            <fieldset class="bk-child">
+              <legend>Ребёнок</legend>
+              <label>Возраст
+                <input type="number" inputmode="numeric" min="0" max="17" placeholder="Полных лет" required>
+              </label>
+              <label class="bk-check">
+                <input type="checkbox">
+                <span>Нужно отдельное спальное место</span>
+              </label>
+            </fieldset>
+          </template>
+          <template data-bk-month-template>
+            <section class="bk-month">
+              <h3>Месяц</h3>
+              <div class="bk-week" aria-hidden="true">
+                <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
+              </div>
+              <div class="bk-days" role="group" aria-label="Дни месяца"></div>
+            </section>
+          </template>
+          <noscript><p>Чтобы уточнить даты, <a href="tel:+79154575972" title="Позвонить хозяину">позвоните хозяину</a>.</p></noscript>
+        </form>
+        <div class="bk-preview-controls" hidden>
+          <button type="button" data-bk-video-play>Пауза</button>
+          <button type="button" data-bk-video-mode>Показать фото</button>
+        </div>
+      </div>
     </section>
   </main>
   <!-- Счётчики: код из index-counter.html -->
