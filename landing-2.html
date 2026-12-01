@@ -29,10 +29,10 @@
             hairlineLight: '#EAE4DC',
             ink: '#232220',
             body: '#54504B',
-            muted: '#8B837A',
+            muted: 'var(--muted)',
             taupe: '#8C7A6B',
             taupeHover: '#736255',
-            sandBorder: '#C2B19E',
+            sandBorder: 'var(--sand-border)',
           },
           fontFamily: {
             serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
@@ -50,6 +50,54 @@
   </script>
 
   <style>
+    :root {
+      --marquee-gap: 0.65rem;
+      --marquee-radius: 6px;
+      --marquee-t: 58s;
+      --marquee-zoom-t: 0.7s;
+      --marquee-focus: #736255;
+      --space-gap: 0.65rem;
+      --space-slide-time: 0.3s;
+      --photo-zoom: 1.03;
+      --sand-border: #C2B19E;
+      --muted: #746A60;
+      --pale-accent: #eeecdc;
+      --garden-tint: #F1F4ED;
+      --amenity-on-beige: #ffffff;
+      --amenity-on-white: #f8f6f1;
+      --amenity-ink: #363630;
+      --amenity-radius: 8px;
+      --icon-bag: url('sprite.svg#bag');
+      --icon-camera: url('sprite.svg#camera');
+      --icon-climate: url('sprite.svg#climate');
+      --icon-cooktop: url('sprite.svg#cooktop');
+      --icon-dishes: url('sprite.svg#dishes');
+      --icon-dishwasher: url('sprite.svg#dishwasher');
+      --icon-fence: url('sprite.svg#fence');
+      --icon-fire: url('sprite.svg#fire');
+      --icon-floor: url('sprite.svg#floor');
+      --icon-forest: url('sprite.svg#forest');
+      --icon-fridge: url('sprite.svg#fridge');
+      --icon-furniture: url('sprite.svg#furniture');
+      --icon-games: url('sprite.svg#games');
+      --icon-hair-dryer: url('sprite.svg#hair-dryer');
+      --icon-kettle: url('sprite.svg#kettle');
+      --icon-mattress: url('sprite.svg#mattress');
+      --icon-microwave: url('sprite.svg#microwave');
+      --icon-parking: url('sprite.svg#parking');
+      --icon-robe: url('sprite.svg#robe');
+      --icon-roof: url('sprite.svg#roof');
+      --icon-skewers: url('sprite.svg#skewers');
+      --icon-speaker: url('sprite.svg#speaker');
+      --icon-toiletries: url('sprite.svg#toiletries');
+      --icon-towel: url('sprite.svg#towel');
+      --icon-tv: url('sprite.svg#tv');
+      --icon-wardrobe: url('sprite.svg#wardrobe');
+      --icon-water-heater: url('sprite.svg#water-heater');
+      --icon-wifi: url('sprite.svg#wifi');
+      --icon-window: url('sprite.svg#window');
+    }
+
     html, body {
       background-color: #FFFFFF;
       color: #232220;
@@ -59,6 +107,86 @@
     }
 
     /* Editorial micro-label */
+    /* Поля цветовых полос и боковые направляющие контента. */
+    @media (width < 640px) {
+      :root {
+        --page-gutter: 20px;
+        --section-pad: 2.5rem;
+        --section-gap: 2rem;
+      }
+    }
+
+    @media (640px <= width < 1024px) {
+      :root {
+        --page-gutter: 32px;
+        --section-pad: 3rem;
+        --section-gap: 2.5rem;
+      }
+    }
+
+    @media (width >= 1024px) {
+      :root {
+        --page-gutter: 48px;
+        --section-pad: 4rem;
+        --section-gap: 3rem;
+      }
+    }
+
+    .max-width {
+      inline-size: 100%;
+      max-width: 1356px;
+      margin-inline: auto;
+      padding-inline: var(--page-gutter);
+    }
+
+    /* канон-группа: поля цветовых полос; сторожить: padding-block */
+    .section-band, footer {
+      padding-block: var(--section-pad);
+    }
+
+    .section-flow {
+      display: grid;
+    }
+
+    .section-flow, .section-grid {
+      gap: var(--section-gap);
+    }
+
+    .space-copy {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .space-copy h3::after, #contacts h2::after {
+      content: "";
+      display: block;
+      inline-size: 2.5rem;
+      block-size: 1px;
+      margin-block-start: 1.5rem;
+      background-color: var(--sand-border);
+    }
+
+    .photo-view {
+      flex: 1;
+      min-block-size: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+
+      & > img {
+        min-block-size: 0;
+        max-block-size: 100%;
+        max-inline-size: 100%;
+        object-fit: contain;
+      }
+
+      & > p {
+        flex: none;
+      }
+    }
+
     .micro-label {
       font-size: 11px;
       line-height: 1.4;
@@ -66,6 +194,77 @@
       text-transform: uppercase;
       font-weight: 500;
     }
+
+
+    /* Плашки удобств и инвентаря. */
+    .amenity-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+
+      & > li {
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+        max-inline-size: 100%;
+        padding: 0.4rem 0.55rem;
+        border-radius: var(--amenity-radius);
+        background-color: var(--amenity-surface, var(--amenity-on-beige));
+        color: var(--amenity-ink);
+        font-size: 0.75rem;
+        font-weight: 500;
+        line-height: 1.3;
+        overflow-wrap: anywhere;
+      }
+
+      & > li::before {
+        content: var(--amenity-icon-content, '');
+        flex: 0 0 0.9rem;
+        block-size: 0.9rem;
+        background-image: var(--amenity-icon);
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: contain;
+      }
+    }
+
+    #spaces > .bg-pure .amenity-list {
+      --amenity-surface: var(--amenity-on-white);
+    }
+
+    .amenity-list[data-inventory] {
+      --amenity-icon-content: none;
+    }
+
+    .amenity-list .bag { --amenity-icon: var(--icon-bag); }
+    .amenity-list .camera { --amenity-icon: var(--icon-camera); }
+    .amenity-list .climate { --amenity-icon: var(--icon-climate); }
+    .amenity-list .cooktop { --amenity-icon: var(--icon-cooktop); }
+    .amenity-list .dishes { --amenity-icon: var(--icon-dishes); }
+    .amenity-list .dishwasher { --amenity-icon: var(--icon-dishwasher); }
+    .amenity-list .fence { --amenity-icon: var(--icon-fence); }
+    .amenity-list .fire { --amenity-icon: var(--icon-fire); }
+    .amenity-list .floor { --amenity-icon: var(--icon-floor); }
+    .amenity-list .forest { --amenity-icon: var(--icon-forest); }
+    .amenity-list .fridge { --amenity-icon: var(--icon-fridge); }
+    .amenity-list .furniture { --amenity-icon: var(--icon-furniture); }
+    .amenity-list .games { --amenity-icon: var(--icon-games); }
+    .amenity-list .hair-dryer { --amenity-icon: var(--icon-hair-dryer); }
+    .amenity-list .kettle { --amenity-icon: var(--icon-kettle); }
+    .amenity-list .mattress { --amenity-icon: var(--icon-mattress); }
+    .amenity-list .microwave { --amenity-icon: var(--icon-microwave); }
+    .amenity-list .parking { --amenity-icon: var(--icon-parking); }
+    .amenity-list .robe { --amenity-icon: var(--icon-robe); }
+    .amenity-list .roof { --amenity-icon: var(--icon-roof); }
+    .amenity-list .skewers { --amenity-icon: var(--icon-skewers); }
+    .amenity-list .speaker { --amenity-icon: var(--icon-speaker); }
+    .amenity-list .toiletries { --amenity-icon: var(--icon-toiletries); }
+    .amenity-list .towel { --amenity-icon: var(--icon-towel); }
+    .amenity-list .tv { --amenity-icon: var(--icon-tv); }
+    .amenity-list .wardrobe { --amenity-icon: var(--icon-wardrobe); }
+    .amenity-list .water-heater { --amenity-icon: var(--icon-water-heater); }
+    .amenity-list .wifi { --amenity-icon: var(--icon-wifi); }
+    .amenity-list .window { --amenity-icon: var(--icon-window); }
 
     /* Fluid editorial serif headings */
     .hero-title {
@@ -78,7 +277,7 @@
 
     .editorial-h2 {
       font-size: clamp(2rem, 3.8vw, 3.25rem);
-      line-height: 1.14;
+      line-height: var(--editorial-heading-leading, 1.14);
       font-weight: 400;
     }
 
@@ -133,42 +332,241 @@
     }
 
     /* Gentle photo zoom on hover */
-    .editorial-img {
+    .editorial-img, .space-stage img, #galleryGrid img {
       transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .group:hover .editorial-img {
-      transform: scale(1.03);
+    .group:hover .editorial-img,
+    #galleryGrid .group:hover img,
+    .space-stage:not(.drag):hover img {
+      transform: scale(var(--photo-scale, var(--photo-zoom)));
+    }
+
+    /* Уличная фотолента. Зазор в конце каждого набора совпадает с зазором между карточками. */
+    #marquee:not(:has(.marquee-set > button)) {
+      display: none;
+    }
+
+    #marquee > div {
+      overflow-x: auto;
+      padding-block: var(--marquee-gap);
+    }
+
+    .marquee-track, .marquee-set {
+      display: flex;
+      width: max-content;
+    }
+
+    .marquee-set {
+      flex: none;
+      gap: var(--marquee-gap);
+      padding-inline-end: var(--marquee-gap);
+
+      &[aria-hidden] {
+        display: none;
+      }
+    }
+
+    .marquee-card {
+      position: relative;
+      flex: none;
+      aspect-ratio: 2 / 3;
+      overflow: hidden;
+      border: 3px solid var(--pale-accent);
+      border-radius: var(--marquee-radius);
+      cursor: pointer;
+
+      &:focus-visible {
+        outline: 2px solid var(--marquee-focus);
+        outline-offset: -2px;
+      }
+
+      & img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+
+    @keyframes marquee-run {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      #marquee > .is-running:not(:has(:focus-visible)) {
+        overflow-x: clip;
+
+        & .marquee-track {
+          animation: marquee-run var(--marquee-t) linear infinite;
+        }
+
+        & .marquee-set[aria-hidden] {
+          display: flex;
+        }
+      }
+
+      .marquee-card {
+        & img {
+          transition: transform var(--marquee-zoom-t) ease-out;
+        }
+
+        &:is(:hover, :focus-visible) img {
+          transform: scale(1.05);
+        }
+      }
+    }
+
+    @media (width <= 639px) {
+      .marquee-card { width: 15rem; }
+    }
+
+    @media (width > 639px) {
+      .marquee-card { width: 19rem; }
+    }
+
+    /* Подпись студии в нижней строке подвала */
+    footer .studio {
+      text-align: center;
+
+      & a {
+        margin-inline-start: 0.25rem;
+        font-weight: 600;
+        text-decoration: underline;
+        text-underline-offset: 0.1rem;
+      }
     }
 
     /* Active gallery filter underline */
+    /* Ширина карточек общей галереи рассчитана по свободным ячейкам ряда. */
+    #galleryGrid > figure {
+      & picture, & img {
+        display: block;
+        inline-size: 100%;
+        block-size: 100%;
+      }
+
+      & img {
+        object-fit: cover;
+      }
+
+      & button:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: -2px;
+      }
+    }
+
+    @media (640px <= width < 1024px) {
+      #galleryGrid > figure { grid-column: span var(--gallery-compact, 1); }
+    }
+
+    @media (width >= 1024px) {
+      #territory h2 {
+        text-box: trim-start cap alphabetic;
+      }
+
+      #galleryGrid > figure { grid-column: span var(--gallery-wide, 1); }
+    }
+
     .filter-tab {
       position: relative;
       padding-bottom: 6px;
-      color: #8B837A;
+      color: var(--muted);
       transition: color 0.25s ease;
+
+      &:hover, &:focus-visible, &.is-active {
+        color: inherit;
+      }
+
+      &.is-active::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 1px;
+        background-color: currentColor;
+      }
     }
 
-    .filter-tab:hover {
-      color: #232220;
+    /* Комнатные галереи: неподвижное окно и две независимые ленты. */
+    .space-stage {
+      touch-action: pan-y pinch-zoom;
+      user-select: none;
     }
 
-    .filter-tab.is-active {
-      color: #232220;
-    }
-
-    .filter-tab.is-active::after {
-      content: '';
+    .space-track {
       position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 1px;
-      background-color: #232220;
+      inset: 0;
+      display: flex;
+      /* Жест принадлежит кнопке, а не сменяемым изображениям внутри неё. */
+      pointer-events: none;
+      transform: translateX(var(--space-offset, 0%));
     }
 
-    /* Active space thumb border */
+    .space-track > picture {
+      display: block;
+      flex: 0 0 100%;
+      overflow: hidden;
+    }
+
+    .space-thumb > picture {
+      display: block;
+      block-size: 100%;
+    }
+
+    .space-stage img, .space-thumb img {
+      display: block;
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: var(--space-photo-fit, cover);
+    }
+
+    [data-photo-fit="contain"] {
+      --space-photo-fit: contain;
+      --photo-scale: 1;
+    }
+
+    .space-thumbs {
+      display: grid;
+      grid-auto-flow: column;
+      /* Из ширины ряда вычитаются зазоры между видимыми ячейками. */
+      grid-auto-columns: calc((100% - (var(--space-visible) - 1) * var(--space-gap)) / var(--space-visible));
+      gap: var(--space-gap);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .space-thumbs[data-visible="3"] { --space-visible: 3; }
+    .space-thumbs[data-visible="5"] { --space-visible: 5; }
+
+    .space-thumbs::-webkit-scrollbar { display: none; }
+    .space-thumbs:not(.drag) { scroll-snap-type: x mandatory; }
+
+    .space-stage.grab:not(.drag),
+    .space-thumbs.grab:not(.drag) .space-thumb {
+      cursor: grab;
+    }
+
+    .space-stage.drag,
+    .space-thumbs.drag,
+    .space-thumbs.drag .space-thumb {
+      cursor: grabbing;
+      user-select: none;
+    }
+
+    .space-stage:focus-visible, .space-thumb:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: -2px;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .space-stage:not(.drag) .space-track { transition: transform var(--space-slide-time) ease-out; }
+    }
+
+    /* Рамка выбранной миниатюры. */
     .space-thumb {
+      scroll-snap-align: start;
       border: 1px solid #E6E0D6;
       opacity: 0.72;
       transition: opacity 0.25s ease, border-color 0.25s ease;
@@ -199,8 +597,8 @@
   <!-- ======================================================================= -->
   <!-- 1. MINIMALIST HEADER NAVIGATION (Transparent -> Crisp White on Scroll)  -->
   <!-- ======================================================================= -->
-  <header id="siteHeader" class="fixed top-0 left-0 right-0 z-40 py-5 px-5 sm:px-8 lg:px-12">
-    <div class="max-w-[1320px] mx-auto flex items-center justify-between gap-4">
+  <header id="siteHeader" class="fixed top-0 left-0 right-0 z-40 py-5">
+    <div class="max-width flex items-center justify-between gap-4">
       <!-- Serif Brand Wordmark -->
       <a href="#hero" class="font-serif text-xl sm:text-2xl tracking-[0.22em] uppercase leading-none whitespace-nowrap">
         ДОМ У РЕКИ
@@ -537,8 +935,8 @@
   <!-- ======================================================================= -->
   <!-- 3. EDITORIAL INTRO STORY SECTION (Pure White #FFFFFF)                   -->
   <!-- ======================================================================= -->
-  <section id="about" class="scroll-mt-20 bg-pure py-24 sm:py-28 lg:py-32 px-5 sm:px-8">
-    <div class="max-w-[1140px] mx-auto">
+  <section id="about" class="section-band scroll-mt-20 bg-pure">
+    <div class="max-width section-flow">
       <!-- Centered Editorial Manifesto -->
       <div class="max-w-[780px] mx-auto text-center reveal">
         <div class="w-[1px] h-12 bg-sandBorder mx-auto mb-8"></div>
@@ -552,12 +950,12 @@
         </h2>
 
         <p class="mt-8 text-sm sm:text-base text-body font-light leading-[1.9]">
-          Сдаётся дом у реки общей площадью 65,9&nbsp;м² на участке 15&nbsp;соток. Современный дом с панорамными окнами в популярном стиле барнхаус находится в 60&nbsp;км от Москвы по Носовихинскому шоссе. Продуманная планировка позволит комфортно разместиться в доме 4&nbsp;гостям. Дом 2023&nbsp;года постройки с новой мебелью и техникой расположен в уединённом месте, на живописном берегу реки Слогавка. Красота этого незабываемого места позволит отдохнуть от городской суеты и получить истинное наслаждение от единения с природой. Мы позаботились и наполнили дом всем необходимым для идеального отдыха.
+          Сдаётся дом у реки общей площадью 65,9&nbsp;м² на участке 15&nbsp;соток. Современный дом с панорамными окнами в популярном стиле барнхаус находится в 60&nbsp;км от Москвы по Носовихинскому шоссе. Дорога из Москвы занимает около часа. Продуманная планировка позволит комфортно разместиться в доме 4&nbsp;гостям. Дом 2023&nbsp;года постройки с новой мебелью и техникой расположен в уединённом месте, на живописном берегу реки Слогавка. Красота этого незабываемого места позволит отдохнуть от городской суеты и получить истинное наслаждение от единения с природой. Мы позаботились и наполнили дом всем необходимым для идеального отдыха.
         </p>
       </div>
 
       <!-- 4-Column Minimalist Key Metrics Bar -->
-      <div class="mt-16 sm:mt-20 pt-10 border-t border-hairline grid grid-cols-2 lg:grid-cols-4 gap-y-8 reveal reveal-delay-1">
+      <div class="pt-8 border-t border-hairline grid grid-cols-2 lg:grid-cols-4 gap-y-8 reveal reveal-delay-1">
         <div class="text-center px-4 lg:border-r lg:border-hairline">
           <p class="font-serif text-3xl sm:text-4xl text-ink">65,9 м²</p>
           <p class="mt-2 micro-label text-muted">Площадь дома</p>
@@ -582,103 +980,233 @@
   <!-- 4. EDITORIAL 50/50 SPLIT SHOWCASE — «ПРОСТРАНСТВА ДОМА»                 -->
   <!-- ======================================================================= -->
   <section id="spaces" class="scroll-mt-20">
-    <!-- Section Header Strip on Warm Alabaster -->
-    <div class="bg-alabaster pt-24 sm:pt-28 pb-12 px-5 sm:px-8 border-t border-hairlineLight">
-      <div class="max-w-[1260px] mx-auto text-center reveal">
+    <!-- Заголовок и первый ряд образуют одну цветовую полосу. -->
+    <div class="section-band section-flow bg-alabaster border-t border-hairlineLight">
+      <div class="max-width text-center reveal">
         <p class="micro-label text-muted mb-4">В ВАШЕМ РАСПОРЯЖЕНИИ</p>
         <h2 class="font-serif editorial-h2 text-ink">Пространства дома</h2>
       </div>
-    </div>
 
-    <!-- SPREAD 1: Кухня-гостиная 26,5 м² (#F8F6F1) -->
-    <div class="bg-alabaster pb-24 sm:pb-28 px-5 sm:px-8 lg:px-12">
-      <div class="max-w-[1260px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+      <!-- SPREAD 1: Кухня-гостиная 26,5 м² (#F8F6F1) -->
+      <div class="max-width section-grid grid grid-cols-1 lg:grid-cols-12 items-center">
         <!-- Photo Side -->
-        <div class="lg:col-span-7 space-y-3 reveal" data-spread="living">
-          <div class="group relative overflow-hidden rounded-nordic border border-hairline aspect-[16/10] bg-stone cursor-pointer" data-spread-main>
-            <img
-              src="8P1A2921.jpg"
-              data-photo-key="8P1A2921"
-              alt="Панорамные окна, гостиная и обеденная зона"
-              loading="lazy"
-              class="editorial-img w-full h-full object-cover"
-            />
-          </div>
-          <!-- Accent thumbnails (clickable to swap main photo or open lightbox) -->
-          <div class="grid grid-cols-5 gap-2.5">
-            <button type="button" data-thumb-key="8P1A2921" class="space-thumb is-active overflow-hidden rounded-nordic aspect-[4/3] bg-stone">
-              <img src="8P1A2921.jpg" data-photo-key="8P1A2921" alt="Панорамные окна и обеденная зона" loading="lazy" class="w-full h-full object-cover" />
+        <div class="lg:col-span-7 min-w-0 space-y-3 reveal" data-spread="living">
+          <button type="button" class="space-stage group relative block w-full overflow-hidden rounded-nordic border border-hairline aspect-[16/10] bg-stone"
+            data-spread-main aria-label="Открыть фотографии кухни-гостиной" aria-haspopup="dialog">
+            <span class="space-track">
+              <picture>
+                <img src="8P1A2921.jpg" data-photo-key="8P1A2921" width="3000" height="2000"
+                  alt="Панорамные окна и обеденная зона" title="Панорамные окна и обеденная зона" loading="lazy" decoding="async" draggable="false" />
+              </picture>
+              <picture>
+                <img src="8P1A2900.jpg" data-photo-key="8P1A2900" width="3000" height="2000"
+                  alt="Зона отдыха с двумя мягкими диванами" title="Зона отдыха с двумя мягкими диванами" loading="lazy" decoding="async" draggable="false" />
+              </picture>
+              <picture>
+                <img src="8P1A2905.jpg" data-photo-key="8P1A2905" width="3000" height="2000"
+                  alt="Просторная кухня-гостиная 26,5 м²" title="Просторная кухня-гостиная 26,5 м²" loading="lazy" decoding="async" draggable="false" />
+              </picture>
+              <picture>
+                <img src="8P1A2928 copy.jpg" data-photo-key="8P1A2928" width="3000" height="2000"
+                  alt="Кухня и Яндекс ТВ 55 дюймов с эффектом камина" title="Кухня и Яндекс ТВ 55 дюймов с эффектом камина" loading="lazy" decoding="async" draggable="false" />
+              </picture>
+              <picture>
+                <img src="8P1A2903.jpg" data-photo-key="8P1A2903" width="3000" height="2000"
+                  alt="Обеденный стол и гостиная" title="Обеденный стол и гостиная" loading="lazy" decoding="async" draggable="false" />
+              </picture>
+              <picture>
+                <img src="web/img/servirovka-stola-na-kuhne.webp" data-photo-key="servirovka-stola-na-kuhne" width="576" height="768"
+                  alt="Сервированный стол на кухне-гостиной" title="Сервированный стол на кухне-гостиной" loading="lazy" decoding="async" draggable="false" />
+              </picture>
+              <picture>
+                <img src="web/img/kuhnya-gostinaya-s-servirovkoy.webp" data-photo-key="kuhnya-gostinaya-s-servirovkoy" width="1024" height="768"
+                  alt="Кухонный гарнитур и сервированный стол в гостиной" title="Кухонный гарнитур и сервированный стол в гостиной" loading="lazy" decoding="async" draggable="false" />
+              </picture>
+              <picture>
+                <img src="web/img/stol-u-panoramnyh-okon.webp" data-photo-key="stol-u-panoramnyh-okon" width="1024" height="768"
+                  alt="Сервировка у панорамных окон гостиной" title="Сервировка у панорамных окон гостиной" loading="lazy" decoding="async" draggable="false" />
+              </picture>
+              <picture>
+                <img src="web/img/gostinaya-s-dvumya-divanami.webp" data-photo-key="gostinaya-s-dvumya-divanami" width="576" height="768"
+                  alt="Два дивана в кухне-гостиной" title="Два дивана в кухне-гостиной" loading="lazy" decoding="async" draggable="false" />
+              </picture>
+            </span>
+          </button>
+          <div class="space-thumbs" data-drag-scroll data-visible="5" role="group" aria-label="Миниатюры кухни-гостиной">
+            <button type="button" data-thumb-key="8P1A2921" aria-pressed="true"
+              class="space-thumb is-active overflow-hidden rounded-nordic aspect-[4/3] bg-stone">
+              <picture>
+                <img src="8P1A2921.jpg" data-photo-key="8P1A2921" width="3000" height="2000"
+                  alt="Панорамные окна и обеденная зона" title="Панорамные окна и обеденная зона" loading="lazy" decoding="async" draggable="false" />
+              </picture>
             </button>
-            <button type="button" data-thumb-key="8P1A2900" class="space-thumb overflow-hidden rounded-nordic aspect-[4/3] bg-stone">
-              <img src="8P1A2900.jpg" data-photo-key="8P1A2900" alt="Зона отдыха с двумя мягкими диванами" loading="lazy" class="w-full h-full object-cover" />
+            <button type="button" data-thumb-key="8P1A2900" aria-pressed="false"
+              class="space-thumb overflow-hidden rounded-nordic aspect-[4/3] bg-stone">
+              <picture>
+                <img src="8P1A2900.jpg" data-photo-key="8P1A2900" width="3000" height="2000"
+                  alt="Зона отдыха с двумя мягкими диванами" title="Зона отдыха с двумя мягкими диванами" loading="lazy" decoding="async" draggable="false" />
+              </picture>
             </button>
-            <button type="button" data-thumb-key="8P1A2905" class="space-thumb overflow-hidden rounded-nordic aspect-[4/3] bg-stone">
-              <img src="8P1A2905.jpg" data-photo-key="8P1A2905" alt="Просторная кухня-гостиная 26,5 м²" loading="lazy" class="w-full h-full object-cover" />
+            <button type="button" data-thumb-key="8P1A2905" aria-pressed="false"
+              class="space-thumb overflow-hidden rounded-nordic aspect-[4/3] bg-stone">
+              <picture>
+                <img src="8P1A2905.jpg" data-photo-key="8P1A2905" width="3000" height="2000"
+                  alt="Просторная кухня-гостиная 26,5 м²" title="Просторная кухня-гостиная 26,5 м²" loading="lazy" decoding="async" draggable="false" />
+              </picture>
             </button>
-            <button type="button" data-thumb-key="8P1A2928" class="space-thumb overflow-hidden rounded-nordic aspect-[4/3] bg-stone">
-              <img src="8P1A2928 copy.jpg" data-photo-key="8P1A2928" alt="Кухня и Яндекс ТВ 55 дюймов с эффектом камина" loading="lazy" class="w-full h-full object-cover" />
+            <button type="button" data-thumb-key="8P1A2928" aria-pressed="false"
+              class="space-thumb overflow-hidden rounded-nordic aspect-[4/3] bg-stone">
+              <picture>
+                <img src="8P1A2928 copy.jpg" data-photo-key="8P1A2928" width="3000" height="2000"
+                  alt="Кухня и Яндекс ТВ 55 дюймов с эффектом камина" title="Кухня и Яндекс ТВ 55 дюймов с эффектом камина" loading="lazy" decoding="async" draggable="false" />
+              </picture>
             </button>
-            <button type="button" data-thumb-key="8P1A2903" class="space-thumb overflow-hidden rounded-nordic aspect-[4/3] bg-stone">
-              <img src="8P1A2903.jpg" data-photo-key="8P1A2903" alt="Обеденный стол и гостиная" loading="lazy" class="w-full h-full object-cover" />
+            <button type="button" data-thumb-key="8P1A2903" aria-pressed="false"
+              class="space-thumb overflow-hidden rounded-nordic aspect-[4/3] bg-stone">
+              <picture>
+                <img src="8P1A2903.jpg" data-photo-key="8P1A2903" width="3000" height="2000"
+                  alt="Обеденный стол и гостиная" title="Обеденный стол и гостиная" loading="lazy" decoding="async" draggable="false" />
+              </picture>
+            </button>
+            <button type="button" data-thumb-key="servirovka-stola-na-kuhne" aria-pressed="false"
+              class="space-thumb overflow-hidden rounded-nordic aspect-[4/3] bg-stone">
+              <picture>
+                <img src="web/img/servirovka-stola-na-kuhne.webp" data-photo-key="servirovka-stola-na-kuhne" width="576" height="768"
+                  alt="Сервированный стол на кухне-гостиной" title="Сервированный стол на кухне-гостиной" loading="lazy" decoding="async" draggable="false" />
+              </picture>
+            </button>
+            <button type="button" data-thumb-key="kuhnya-gostinaya-s-servirovkoy" aria-pressed="false"
+              class="space-thumb overflow-hidden rounded-nordic aspect-[4/3] bg-stone">
+              <picture>
+                <img src="web/img/kuhnya-gostinaya-s-servirovkoy.webp" data-photo-key="kuhnya-gostinaya-s-servirovkoy" width="1024" height="768"
+                  alt="Кухонный гарнитур и сервированный стол в гостиной" title="Кухонный гарнитур и сервированный стол в гостиной" loading="lazy" decoding="async" draggable="false" />
+              </picture>
+            </button>
+            <button type="button" data-thumb-key="stol-u-panoramnyh-okon" aria-pressed="false"
+              class="space-thumb overflow-hidden rounded-nordic aspect-[4/3] bg-stone">
+              <picture>
+                <img src="web/img/stol-u-panoramnyh-okon.webp" data-photo-key="stol-u-panoramnyh-okon" width="1024" height="768"
+                  alt="Сервировка у панорамных окон гостиной" title="Сервировка у панорамных окон гостиной" loading="lazy" decoding="async" draggable="false" />
+              </picture>
+            </button>
+            <button type="button" data-thumb-key="gostinaya-s-dvumya-divanami" aria-pressed="false"
+              class="space-thumb overflow-hidden rounded-nordic aspect-[4/3] bg-stone">
+              <picture>
+                <img src="web/img/gostinaya-s-dvumya-divanami.webp" data-photo-key="gostinaya-s-dvumya-divanami" width="576" height="768"
+                  alt="Два дивана в кухне-гостиной" title="Два дивана в кухне-гостиной" loading="lazy" decoding="async" draggable="false" />
+              </picture>
             </button>
           </div>
         </div>
 
         <!-- Text Side -->
-        <div class="lg:col-span-5 lg:pl-4 space-y-6 reveal reveal-delay-1">
+        <div class="space-copy lg:col-span-5 reveal reveal-delay-1">
           <p class="micro-label text-muted">01 &mdash; 26,5 М²</p>
           <h3 class="font-serif editorial-h3 text-ink">Просторная кухня-гостиная</h3>
-          <div class="w-10 h-[1px] bg-sandBorder"></div>
-          <p class="text-sm sm:text-base text-body font-light leading-[1.85]">
-            Просторная кухня-гостиная 26,5&nbsp;м² с панорамным остеклением, двумя удобными диванами, обеденной зоной, Яндекс телевизором 55" и колонкой с Алисой. Светлые деревянные стены, высокий потолок и вид на заснеженный участок создают ощущение воздуха и спокойствия.
-          </p>
-          <ul class="pt-2 space-y-2.5 text-sm text-body font-light border-t border-hairline">
-            <li class="pt-3 flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-taupe shrink-0"></span>Два просторных мягких дивана и журнальный столик</li>
-            <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-taupe shrink-0"></span>Круглый обеденный стол и современная кухня</li>
-            <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-taupe shrink-0"></span>Яндекс ТВ 55" и умная колонка с Алисой</li>
+          <ul id="amenities" class="amenity-list scroll-mt-24" aria-label="Оснащение кухни-гостиной" role="list">
+            <li class="cooktop">Индукция, 2 конфорки</li>
+            <li class="microwave">Микроволновка</li>
+            <li class="kettle">Электрочайник</li>
+            <li class="dishwasher">Посудомойка</li>
+            <li class="fridge">Холодильник с морозилкой</li>
+            <li class="kettle">Вода в бутылках</li>
+            <li class="kettle">Чай и кофе</li>
+            <li class="climate">Кондиционер</li>
+            <li class="tv">Яндекс ТВ 55″ и платные каналы</li>
+            <li class="speaker">Колонка с Алисой</li>
+            <li class="games">Настольные игры</li>
+            <li class="furniture">Стульчик для кормления</li>
+            <li class="bag">Доставка «ВкусВилл» и «Пятёрочка»</li>
           </ul>
+          <p class="text-sm sm:text-base text-body font-light leading-[1.85]">
+            Светлое дерево и высокий потолок делают общую комнату просторной. Здесь удобно собраться всем вместе после прогулки. Есть посуда для четырёх гостей, а для готовки — масло, уксус, соль, сахар и специи. Можно заказать доставку пиццы.
+          </p>
         </div>
       </div>
     </div>
 
     <!-- SPREAD 2: Две уютные спальни по 6,1 м² (#FFFFFF) -->
-    <div id="idlink-bedrooms" class="scroll-mt-[5.25rem] bg-pure py-24 sm:py-28 px-5 sm:px-8 lg:px-12 border-t border-hairlineLight">
-      <div class="max-w-[1260px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+    <div id="idlink-bedrooms" class="scroll-mt-[5.25rem] section-band bg-pure border-t border-hairlineLight">
+      <div class="max-width section-grid grid grid-cols-1 lg:grid-cols-12 items-center">
         <!-- Text Side (Left on Desktop) -->
-        <div class="lg:col-span-5 lg:pr-4 order-2 lg:order-1 space-y-6 reveal">
+        <div class="space-copy lg:col-span-5 order-2 lg:order-1 reveal">
           <p class="micro-label text-muted">02 &mdash; ДВЕ СПАЛЬНИ ПО 6,1 М²</p>
           <h3 class="font-serif editorial-h3 text-ink">Две уютные спальни</h3>
-          <div class="w-10 h-[1px] bg-sandBorder"></div>
-          <p class="text-sm sm:text-base text-body font-light leading-[1.85]">
-            Две изолированные уютные спальни по 6,1&nbsp;м² с кроватями и ортопедическими матрасами 140×200&nbsp;см — тишина, светлое дерево, рулонные шторы для спокойного утреннего сна и глубокий загородный отдых для четырёх гостей.
-          </p>
-          <ul class="pt-2 space-y-2.5 text-sm text-body font-light border-t border-hairline">
-            <li class="pt-3 flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-taupe shrink-0"></span>Две отдельные спальни по 6,1&nbsp;м²</li>
-            <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-taupe shrink-0"></span>Ортопедические матрасы 140×200&nbsp;см</li>
-            <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-taupe shrink-0"></span>Свежий хвойный воздух и мягкое вечернее освещение</li>
+          <ul class="amenity-list" aria-label="Удобства спален" role="list">
+            <li class="mattress">Ортопедические матрасы 140×200 см</li>
+            <li class="towel">Постельное бельё</li>
+            <li class="window">Москитная сетка</li>
+            <li class="wardrobe">Шкаф и вешалки</li>
+            <li class="wifi">Wi-Fi</li>
+            <li class="climate">Обогреватель</li>
           </ul>
+          <p class="text-sm sm:text-base text-body font-light leading-[1.85]">
+            Изолированные комнаты дают возможность отдыхать в своём ритме. Светлое дерево и мягкое вечернее освещение создают спокойную обстановку.
+          </p>
         </div>
 
         <!-- Photo Side (Right on Desktop) -->
-        <div class="lg:col-span-7 order-1 lg:order-2 space-y-3 reveal reveal-delay-1" data-spread="bedrooms">
-          <div class="group relative overflow-hidden rounded-nordic border border-hairline aspect-[16/10] bg-stone cursor-pointer" data-spread-main>
-            <img
-              src="8P1A2943.jpg"
-              data-photo-key="8P1A2943"
-              alt="Первая спальня 6,1 м² при дневном свете"
-              loading="lazy"
-              class="editorial-img w-full h-full object-cover"
-            />
-          </div>
-          <div class="grid grid-cols-3 gap-2.5">
-            <button type="button" data-thumb-key="8P1A2943" class="space-thumb is-active overflow-hidden rounded-nordic aspect-[4/3] bg-stone">
-              <img src="8P1A2943.jpg" data-photo-key="8P1A2943" alt="Первая спальня 6,1 м²" loading="lazy" class="w-full h-full object-cover" />
+        <div class="lg:col-span-7 order-1 lg:order-2 min-w-0 space-y-3 reveal reveal-delay-1" data-spread="bedrooms">
+          <button type="button" class="space-stage group relative block w-full overflow-hidden rounded-nordic border border-hairline aspect-[16/10] bg-stone"
+            data-spread-main aria-label="Открыть фотографии спален" aria-haspopup="dialog">
+            <span class="space-track">
+              <picture>
+                <img src="8P1A2943.jpg" data-photo-key="8P1A2943" width="3000" height="2000"
+                  alt="Первая спальня 6,1 м²" title="Первая спальня 6,1 м²" loading="lazy" decoding="async" draggable="false" />
+              </picture>
+              <picture>
+                <img src="8P1A3008.jpg" data-photo-key="8P1A3008" width="3000" height="2000"
+                  alt="Вторая спальня 6,1 м² с ортопедическим матрасом 140×200" title="Вторая спальня 6,1 м² с ортопедическим матрасом 140×200" loading="lazy" decoding="async" draggable="false" />
+              </picture>
+              <picture>
+                <img src="8P1A2872.jpg" data-photo-key="8P1A2872" width="3000" height="4000"
+                  alt="Уютные детали интерьера спальни" title="Уютные детали интерьера спальни" loading="lazy" decoding="async" draggable="false" />
+              </picture>
+              <picture>
+                <img src="web/img/spalnya-s-biryuzovymi-podushkami.webp" data-photo-key="spalnya-s-biryuzovymi-podushkami" width="576" height="768"
+                  alt="Спальня с бирюзовыми подушками и пледом" title="Спальня с бирюзовыми подушками и пледом" loading="lazy" decoding="async" draggable="false" />
+              </picture>
+              <picture>
+                <img src="web/img/spalnya-so-svetlym-tekstilem.webp" data-photo-key="spalnya-so-svetlym-tekstilem" width="1024" height="768"
+                  alt="Кровать со светлым покрывалом у окна" title="Кровать со светлым покрывалом у окна" loading="lazy" decoding="async" draggable="false" />
+              </picture>
+            </span>
+          </button>
+          <div class="space-thumbs" data-drag-scroll data-visible="3" role="group" aria-label="Миниатюры спален">
+            <button type="button" data-thumb-key="8P1A2943" aria-pressed="true"
+              class="space-thumb is-active overflow-hidden rounded-nordic aspect-[4/3] bg-stone">
+              <picture>
+                <img src="8P1A2943.jpg" data-photo-key="8P1A2943" width="3000" height="2000"
+                  alt="Первая спальня 6,1 м²" title="Первая спальня 6,1 м²" loading="lazy" decoding="async" draggable="false" />
+              </picture>
             </button>
-            <button type="button" data-thumb-key="8P1A3008" class="space-thumb overflow-hidden rounded-nordic aspect-[4/3] bg-stone">
-              <img src="8P1A3008.jpg" data-photo-key="8P1A3008" alt="Вторая спальня 6,1 м² с ортопедическим матрасом 140×200" loading="lazy" class="w-full h-full object-cover" />
+            <button type="button" data-thumb-key="8P1A3008" aria-pressed="false"
+              class="space-thumb overflow-hidden rounded-nordic aspect-[4/3] bg-stone">
+              <picture>
+                <img src="8P1A3008.jpg" data-photo-key="8P1A3008" width="3000" height="2000"
+                  alt="Вторая спальня 6,1 м² с ортопедическим матрасом 140×200" title="Вторая спальня 6,1 м² с ортопедическим матрасом 140×200" loading="lazy" decoding="async" draggable="false" />
+              </picture>
             </button>
-            <button type="button" data-thumb-key="8P1A2872" class="space-thumb overflow-hidden rounded-nordic aspect-[4/3] bg-stone">
-              <img src="8P1A2872.jpg" data-photo-key="8P1A2872" alt="Уютные детали интерьера спальни" loading="lazy" class="w-full h-full object-cover" />
+            <button type="button" data-thumb-key="8P1A2872" aria-pressed="false"
+              class="space-thumb overflow-hidden rounded-nordic aspect-[4/3] bg-stone">
+              <picture>
+                <img src="8P1A2872.jpg" data-photo-key="8P1A2872" width="3000" height="4000"
+                  alt="Уютные детали интерьера спальни" title="Уютные детали интерьера спальни" loading="lazy" decoding="async" draggable="false" />
+              </picture>
+            </button>
+            <button type="button" data-thumb-key="spalnya-s-biryuzovymi-podushkami" aria-pressed="false"
+              class="space-thumb overflow-hidden rounded-nordic aspect-[4/3] bg-stone">
+              <picture>
+                <img src="web/img/spalnya-s-biryuzovymi-podushkami.webp" data-photo-key="spalnya-s-biryuzovymi-podushkami" width="576" height="768"
+                  alt="Спальня с бирюзовыми подушками и пледом" title="Спальня с бирюзовыми подушками и пледом" loading="lazy" decoding="async" draggable="false" />
+              </picture>
+            </button>
+            <button type="button" data-thumb-key="spalnya-so-svetlym-tekstilem" aria-pressed="false"
+              class="space-thumb overflow-hidden rounded-nordic aspect-[4/3] bg-stone">
+              <picture>
+                <img src="web/img/spalnya-so-svetlym-tekstilem.webp" data-photo-key="spalnya-so-svetlym-tekstilem" width="1024" height="768"
+                  alt="Кровать со светлым покрывалом у окна" title="Кровать со светлым покрывалом у окна" loading="lazy" decoding="async" draggable="false" />
+              </picture>
             </button>
           </div>
         </div>
@@ -686,59 +1214,118 @@
     </div>
 
     <!-- SPREAD 3: Санузел 4,1 м² (#F8F6F1) -->
-    <div class="bg-alabaster py-24 sm:py-28 px-5 sm:px-8 lg:px-12 border-t border-hairlineLight">
-      <div class="max-w-[1260px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+    <div class="section-band bg-alabaster border-t border-hairlineLight">
+      <div class="max-width section-grid grid grid-cols-1 lg:grid-cols-12 items-center">
         <!-- Photo Side -->
-        <div class="lg:col-span-7 space-y-3 reveal" data-spread="bath">
-          <div class="group relative overflow-hidden rounded-nordic border border-hairline aspect-[16/10] bg-stone cursor-pointer" data-spread-main>
-            <img
-              src="8P1A2837.jpg"
-              data-photo-key="8P1A2837"
-              alt="Санузел 4,1 м² с душевой зоной и феном"
-              loading="lazy"
-              class="editorial-img w-full h-full object-cover"
-            />
-          </div>
-          <div class="grid grid-cols-3 gap-2.5">
-            <button type="button" data-thumb-key="8P1A2837" class="space-thumb is-active overflow-hidden rounded-nordic aspect-[4/3] bg-stone">
-              <img src="8P1A2837.jpg" data-photo-key="8P1A2837" alt="Санузел 4,1 м²" loading="lazy" class="w-full h-full object-cover" />
+        <div class="lg:col-span-7 min-w-0 space-y-3 reveal" data-spread="bath">
+          <button type="button" class="space-stage group relative block w-full overflow-hidden rounded-nordic border border-hairline aspect-[16/10] bg-stone"
+            data-spread-main aria-label="Открыть фотографии санузла" aria-haspopup="dialog">
+            <span class="space-track">
+              <picture>
+                <img src="8P1A2837.jpg" data-photo-key="8P1A2837" width="3000" height="2000"
+                  alt="Санузел 4,1 м²" title="Санузел 4,1 м²" loading="lazy" decoding="async" draggable="false" />
+              </picture>
+              <picture>
+                <img src="8P1A2841.jpg" data-photo-key="8P1A2841" width="3000" height="2000"
+                  alt="Умывальник и ванные принадлежности" title="Умывальник и ванные принадлежности" loading="lazy" decoding="async" draggable="false" />
+              </picture>
+              <picture>
+                <img src="8P1A2843.jpg" data-photo-key="8P1A2843" width="3000" height="4000"
+                  alt="Подвесной туалет с гигиеническим душем" title="Подвесной туалет с гигиеническим душем" loading="lazy" decoding="async" draggable="false" />
+              </picture>
+              <picture>
+                <img src="web/img/sanuzel-s-vidom-na-okno.webp" data-photo-key="sanuzel-s-vidom-na-okno" width="576" height="768"
+                  alt="Санузел с окном, раковиной и водонагревателем" title="Санузел с окном, раковиной и водонагревателем" loading="lazy" decoding="async" draggable="false" />
+              </picture>
+              <picture>
+                <img src="web/img/dushevaya-so-steklyannoy-peregorodkoy.webp" data-photo-key="dushevaya-so-steklyannoy-peregorodkoy" width="576" height="768"
+                  alt="Душевая со стеклянной перегородкой и туалет" title="Душевая со стеклянной перегородкой и туалет" loading="lazy" decoding="async" draggable="false" />
+              </picture>
+            </span>
+          </button>
+          <div class="space-thumbs" data-drag-scroll data-visible="3" role="group" aria-label="Миниатюры санузла">
+            <button type="button" data-thumb-key="8P1A2837" aria-pressed="true"
+              class="space-thumb is-active overflow-hidden rounded-nordic aspect-[4/3] bg-stone">
+              <picture>
+                <img src="8P1A2837.jpg" data-photo-key="8P1A2837" width="3000" height="2000"
+                  alt="Санузел 4,1 м²" title="Санузел 4,1 м²" loading="lazy" decoding="async" draggable="false" />
+              </picture>
             </button>
-            <button type="button" data-thumb-key="8P1A2841" class="space-thumb overflow-hidden rounded-nordic aspect-[4/3] bg-stone">
-              <img src="8P1A2841.jpg" data-photo-key="8P1A2841" alt="Умывальник и ванные принадлежности" loading="lazy" class="w-full h-full object-cover" />
+            <button type="button" data-thumb-key="8P1A2841" aria-pressed="false"
+              class="space-thumb overflow-hidden rounded-nordic aspect-[4/3] bg-stone">
+              <picture>
+                <img src="8P1A2841.jpg" data-photo-key="8P1A2841" width="3000" height="2000"
+                  alt="Умывальник и ванные принадлежности" title="Умывальник и ванные принадлежности" loading="lazy" decoding="async" draggable="false" />
+              </picture>
             </button>
-            <button type="button" data-thumb-key="8P1A2843" class="space-thumb overflow-hidden rounded-nordic aspect-[4/3] bg-stone">
-              <img src="8P1A2843.jpg" data-photo-key="8P1A2843" alt="Подвесной туалет с гигиеническим душем" loading="lazy" class="w-full h-full object-cover" />
+            <button type="button" data-thumb-key="8P1A2843" aria-pressed="false"
+              class="space-thumb overflow-hidden rounded-nordic aspect-[4/3] bg-stone">
+              <picture>
+                <img src="8P1A2843.jpg" data-photo-key="8P1A2843" width="3000" height="4000"
+                  alt="Подвесной туалет с гигиеническим душем" title="Подвесной туалет с гигиеническим душем" loading="lazy" decoding="async" draggable="false" />
+              </picture>
+            </button>
+            <button type="button" data-thumb-key="sanuzel-s-vidom-na-okno" aria-pressed="false"
+              class="space-thumb overflow-hidden rounded-nordic aspect-[4/3] bg-stone">
+              <picture>
+                <img src="web/img/sanuzel-s-vidom-na-okno.webp" data-photo-key="sanuzel-s-vidom-na-okno" width="576" height="768"
+                  alt="Санузел с окном, раковиной и водонагревателем" title="Санузел с окном, раковиной и водонагревателем" loading="lazy" decoding="async" draggable="false" />
+              </picture>
+            </button>
+            <button type="button" data-thumb-key="dushevaya-so-steklyannoy-peregorodkoy" aria-pressed="false"
+              class="space-thumb overflow-hidden rounded-nordic aspect-[4/3] bg-stone">
+              <picture>
+                <img src="web/img/dushevaya-so-steklyannoy-peregorodkoy.webp" data-photo-key="dushevaya-so-steklyannoy-peregorodkoy" width="576" height="768"
+                  alt="Душевая со стеклянной перегородкой и туалет" title="Душевая со стеклянной перегородкой и туалет" loading="lazy" decoding="async" draggable="false" />
+              </picture>
             </button>
           </div>
         </div>
 
         <!-- Text Side -->
-        <div class="lg:col-span-5 lg:pl-4 space-y-6 reveal reveal-delay-1">
+        <div class="space-copy lg:col-span-5 reveal reveal-delay-1">
           <p class="micro-label text-muted">03 &mdash; 4,1 М²</p>
           <h3 class="font-serif editorial-h3 text-ink">Современный санузел</h3>
-          <div class="w-10 h-[1px] bg-sandBorder"></div>
-          <p class="text-sm sm:text-base text-body font-light leading-[1.85]">
-            Санузел 4,1&nbsp;м² оснащён просторной душевой зоной и туалетом с гигиеническим душем, гостиничным феном, набором полотенец, халатами и резиновыми тапочками. Все необходимые средства ухода уже ждут вас.
-          </p>
-          <ul class="pt-2 space-y-2.5 text-sm text-body font-light border-t border-hairline">
-            <li class="pt-3 flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-taupe shrink-0"></span>Душевая зона со стеклянной перегородкой</li>
-            <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-taupe shrink-0"></span>Туалет с гигиеническим душем и гостиничный фен</li>
-            <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-taupe shrink-0"></span>Халаты, полотенца, тапочки и уходовая косметика</li>
+          <ul class="amenity-list" aria-label="Оснащение санузла" role="list">
+            <li class="water-heater">Водонагреватель</li>
+            <li class="hair-dryer">Гостиничный фен</li>
+            <li class="towel">Полотенца</li>
+            <li class="robe">Халаты и тапочки</li>
+            <li class="toiletries">Гель, шампунь и кондиционер для волос</li>
+            <li class="toiletries">Мицеллярная вода</li>
+            <li class="toiletries">Ватные диски и палочки</li>
+            <li class="toiletries">Детский крем</li>
+            <li class="towel">Сушилка для белья</li>
+            <li class="toiletries">Чистящие средства</li>
           </ul>
+          <p class="text-sm sm:text-base text-body font-light leading-[1.85]">
+            В ванной есть окно с естественным светом. После прогулки здесь удобно привести себя в порядок.
+          </p>
         </div>
       </div>
     </div>
 
     <!-- SPREAD 4: Открытая терраса 23,5 м² (#FFFFFF) -->
-    <div class="bg-pure py-24 sm:py-28 px-5 sm:px-8 lg:px-12 border-t border-hairlineLight">
-      <div class="max-w-[1260px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+    <div class="section-band bg-pure border-t border-hairlineLight">
+      <div class="max-width section-grid grid grid-cols-1 lg:grid-cols-12 items-center">
         <!-- Text Side -->
-        <div class="lg:col-span-5 lg:pr-4 order-2 lg:order-1 space-y-6 reveal">
+        <div class="space-copy lg:col-span-5 order-2 lg:order-1 reveal">
           <p class="micro-label text-muted">04 &mdash; 23,5 М²</p>
           <h3 class="font-serif editorial-h3 text-ink">Открытая терраса</h3>
-          <div class="w-10 h-[1px] bg-sandBorder"></div>
+          <ul class="amenity-list" aria-label="Удобства на террасе и участке" role="list">
+            <li class="roof">Терраса под навесом</li>
+            <li class="furniture">Уличная мебель</li>
+            <li class="fire">Крытая мангальная зона</li>
+            <li class="skewers">Шампуры в комплекте</li>
+            <li class="fire">Уголь и розжиг включены</li>
+            <li class="parking">Парковка на 3 автомобиля</li>
+            <li class="parking">Открытая парковка</li>
+            <li class="fence">Огороженная территория</li>
+            <li class="camera">Видеонаблюдение</li>
+            <li class="forest">Выход в лес и к реке</li>
+          </ul>
           <p class="text-sm sm:text-base text-body font-light leading-[1.85]">
-            Просторная открытая терраса 23,5&nbsp;м² под навесом барнхауса с комплектом уличной мебели — для неспешного утреннего кофе на свежем воздухе, разговоров после прогулки у реки и тихих вечеров в тёплом свете гирлянд.
+            На террасе приятно завтракать на свежем воздухе и проводить тихие вечера в свете гирлянд.
           </p>
           <div class="pt-2">
             <button
@@ -752,142 +1339,130 @@
         </div>
 
         <!-- Photo Side -->
-        <div class="lg:col-span-7 order-1 lg:order-2 space-y-3 reveal reveal-delay-1" data-spread="terrace">
-          <div class="group relative overflow-hidden rounded-nordic border border-hairline aspect-[16/10] bg-stone cursor-pointer" data-spread-main>
-            <img
-              src="8P1A2954.jpg"
-              data-photo-key="8P1A2954"
-              alt="Открытая терраса 23,5 м² с уличной мебелью"
-              loading="lazy"
-              class="editorial-img w-full h-full object-cover"
-            />
-          </div>
-          <div class="grid grid-cols-2 gap-2.5">
-            <button type="button" data-thumb-key="8P1A2954" class="space-thumb is-active overflow-hidden rounded-nordic aspect-[16/9] bg-stone">
-              <img src="8P1A2954.jpg" data-photo-key="8P1A2954" alt="Открытая терраса 23,5 м² с уличной мебелью" loading="lazy" class="w-full h-full object-cover" />
+        <div class="lg:col-span-7 order-1 lg:order-2 min-w-0 space-y-3 reveal reveal-delay-1" data-spread="terrace">
+          <button type="button" class="space-stage group relative block w-full overflow-hidden rounded-nordic border border-hairline aspect-[16/10] bg-stone"
+            data-spread-main aria-label="Открыть фотографии террасы" aria-haspopup="dialog">
+            <span class="space-track">
+              <picture>
+                <img src="8P1A2954.jpg" data-photo-key="8P1A2954" width="3000" height="2000"
+                  alt="Открытая терраса 23,5 м² с уличной мебелью" title="Открытая терраса 23,5 м² с уличной мебелью" loading="lazy" decoding="async" draggable="false" />
+              </picture>
+              <picture>
+                <img src="8P1A2821.jpg" data-photo-key="8P1A2821" width="3000" height="2000"
+                  alt="Вечерний фасад дома и терраса в огнях гирлянд" title="Вечерний фасад дома и терраса в огнях гирлянд" loading="lazy" decoding="async" draggable="false" />
+              </picture>
+              <picture>
+                <img src="web/img/otkrytaya-terrasa-letom.webp" data-photo-key="otkrytaya-terrasa-letom" width="576" height="768"
+                  alt="Открытая терраса летом со столом и креслами" title="Открытая терраса летом со столом и креслами" loading="lazy" decoding="async" draggable="false" />
+              </picture>
+              <picture>
+                <img src="web/img/vecherniy-fasad-s-girlyandami.webp" data-photo-key="vecherniy-fasad-s-girlyandami" width="1024" height="768"
+                  alt="Терраса и вход в дом в вечернем свете гирлянд" title="Терраса и вход в дом в вечернем свете гирлянд" loading="lazy" decoding="async" draggable="false" />
+              </picture>
+            </span>
+          </button>
+          <div class="space-thumbs" data-drag-scroll data-visible="3" role="group" aria-label="Миниатюры террасы">
+            <button type="button" data-thumb-key="8P1A2954" aria-pressed="true"
+              class="space-thumb is-active overflow-hidden rounded-nordic aspect-[4/3] bg-stone">
+              <picture>
+                <img src="8P1A2954.jpg" data-photo-key="8P1A2954" width="3000" height="2000"
+                  alt="Открытая терраса 23,5 м² с уличной мебелью" title="Открытая терраса 23,5 м² с уличной мебелью" loading="lazy" decoding="async" draggable="false" />
+              </picture>
             </button>
-            <button type="button" data-thumb-key="8P1A2821" class="space-thumb overflow-hidden rounded-nordic aspect-[16/9] bg-stone">
-              <img src="8P1A2821.jpg" data-photo-key="8P1A2821" alt="Вечерний фасад дома и терраса в огнях гирлянд" loading="lazy" class="w-full h-full object-cover" />
+            <button type="button" data-thumb-key="8P1A2821" aria-pressed="false"
+              class="space-thumb overflow-hidden rounded-nordic aspect-[4/3] bg-stone">
+              <picture>
+                <img src="8P1A2821.jpg" data-photo-key="8P1A2821" width="3000" height="2000"
+                  alt="Вечерний фасад дома и терраса в огнях гирлянд" title="Вечерний фасад дома и терраса в огнях гирлянд" loading="lazy" decoding="async" draggable="false" />
+              </picture>
+            </button>
+            <button type="button" data-thumb-key="otkrytaya-terrasa-letom" aria-pressed="false"
+              class="space-thumb overflow-hidden rounded-nordic aspect-[4/3] bg-stone">
+              <picture>
+                <img src="web/img/otkrytaya-terrasa-letom.webp" data-photo-key="otkrytaya-terrasa-letom" width="576" height="768"
+                  alt="Открытая терраса летом со столом и креслами" title="Открытая терраса летом со столом и креслами" loading="lazy" decoding="async" draggable="false" />
+              </picture>
+            </button>
+            <button type="button" data-thumb-key="vecherniy-fasad-s-girlyandami" aria-pressed="false"
+              class="space-thumb overflow-hidden rounded-nordic aspect-[4/3] bg-stone">
+              <picture>
+                <img src="web/img/vecherniy-fasad-s-girlyandami.webp" data-photo-key="vecherniy-fasad-s-girlyandami" width="1024" height="768"
+                  alt="Терраса и вход в дом в вечернем свете гирлянд" title="Терраса и вход в дом в вечернем свете гирлянд" loading="lazy" decoding="async" draggable="false" />
+              </picture>
             </button>
           </div>
         </div>
       </div>
     </div>
-  </section>
 
-  <!-- ======================================================================= -->
-  <!-- 5. COMPLETE AMENITIES & HOSPITALITY DETAILS (#F8F6F1)                   -->
-  <!-- ======================================================================= -->
-  <section id="amenities" class="scroll-mt-20 bg-alabaster py-24 sm:py-28 lg:py-32 px-5 sm:px-8 lg:px-12 border-t border-hairlineLight">
-    <div class="max-w-[1260px] mx-auto">
-      <div class="max-w-2xl mx-auto text-center mb-16 reveal">
-        <p class="micro-label text-muted mb-4">ПРОДУМАНО ДО МЕЛОЧЕЙ</p>
-        <h2 class="font-serif editorial-h2 text-ink">Всё для идеального отдыха</h2>
-        <p class="mt-4 text-sm sm:text-base text-body font-light leading-relaxed">
-          Дом полностью укомплектован новой техникой, посудой, текстилем и приятными мелочами — приезжайте налегке.
-        </p>
-      </div>
-
-      <!-- 3 Ultra-Clean White Editorial Cards -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-        <!-- Card 1: Все 10 пунктов оснащения дома -->
-        <div class="lg:col-span-6 bg-pure border border-hairlineLight rounded-nordic p-8 sm:p-10 flex flex-col justify-between reveal">
-          <div>
-            <div class="flex items-center justify-between pb-5 mb-6 border-b border-hairlineLight">
-              <div>
-                <p class="micro-label text-muted mb-1.5">В ДОМЕ ИМЕЮТСЯ</p>
-                <h3 class="font-serif text-2xl sm:text-3xl text-ink">Техника и оснащение дома</h3>
-              </div>
-              <span class="font-serif text-3xl text-taupe">10</span>
-            </div>
-
-            <ol class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3.5 text-sm text-body font-light">
-              <li class="flex items-start gap-3">
-                <span class="font-serif text-base text-taupe shrink-0">01</span>
-                <span>Яндекс телевизор 55"</span>
-              </li>
-              <li class="flex items-start gap-3">
-                <span class="font-serif text-base text-taupe shrink-0">02</span>
-                <span>Яндекс колонка с Алисой</span>
-              </li>
-              <li class="flex items-start gap-3">
-                <span class="font-serif text-base text-taupe shrink-0">03</span>
-                <span>Холодильник с морозильной камерой</span>
-              </li>
-              <li class="flex items-start gap-3">
-                <span class="font-serif text-base text-taupe shrink-0">04</span>
-                <span>Микроволновая печь</span>
-              </li>
-              <li class="flex items-start gap-3">
-                <span class="font-serif text-base text-taupe shrink-0">05</span>
-                <span>Варочная панель индукционная стеклокерамика на 2&nbsp;конфорки</span>
-              </li>
-              <li class="flex items-start gap-3">
-                <span class="font-serif text-base text-taupe shrink-0">06</span>
-                <span>Посудомоечная машина</span>
-              </li>
-              <li class="flex items-start gap-3">
-                <span class="font-serif text-base text-taupe shrink-0">07</span>
-                <span>Вся необходимая кухонная посуда на 6&nbsp;персон</span>
-              </li>
-              <li class="flex items-start gap-3">
-                <span class="font-serif text-base text-taupe shrink-0">08</span>
-                <span>Гостиничный фен</span>
-              </li>
-              <li class="flex items-start gap-3">
-                <span class="font-serif text-base text-taupe shrink-0">09</span>
-                <span>Набор полотенец</span>
-              </li>
-              <li class="flex items-start gap-3">
-                <span class="font-serif text-base text-taupe shrink-0">10</span>
-                <span>Халаты и резиновые тапочки</span>
-              </li>
-            </ol>
+    <!-- Банный чан и отдых на участке -->
+    <div class="section-band bg-[var(--garden-tint)] border-t border-hairlineLight">
+      <div class="max-width section-grid grid grid-cols-1 lg:grid-cols-12 items-center">
+        <div class="lg:col-span-7 min-w-0 space-y-3 reveal" data-spread="outdoor-leisure">
+          <button type="button" class="space-stage group relative block w-full overflow-hidden rounded-nordic border border-hairline aspect-[16/10] bg-stone"
+            data-spread-main aria-label="Открыть фотографии отдыха на участке" aria-haspopup="dialog">
+            <span class="space-track">
+              <picture>
+                <img src="web/img/bannyy-chan-s-podsvetkoy.webp" data-photo-key="bannyy-chan-s-podsvetkoy" width="1024" height="768"
+                  alt="Банный чан с синей подсветкой вечером" title="Банный чан с синей подсветкой вечером" loading="lazy" decoding="async" draggable="false" />
+              </picture>
+              <picture data-photo-fit="contain">
+                <img src="web/img/velosipedy-na-uchastke.webp" data-photo-key="velosipedy-na-uchastke" width="576" height="768"
+                  alt="Два взрослых велосипеда на участке" title="Два взрослых велосипеда на участке" loading="lazy" decoding="async" draggable="false" />
+              </picture>
+              <picture data-photo-fit="contain">
+                <img src="web/img/sapbordy-u-doma.webp" data-photo-key="sapbordy-u-doma" width="576" height="768"
+                  alt="Два оранжевых сапборда у дома" title="Два оранжевых сапборда у дома" loading="lazy" decoding="async" draggable="false" />
+              </picture>
+              <picture>
+                <img src="web/img/kresla-u-kostrishcha-vecherom.webp" data-photo-key="kresla-u-kostrishcha-vecherom" width="1024" height="768"
+                  alt="Кресла у костровой чаши во дворе вечером" title="Кресла у костровой чаши во дворе вечером" loading="lazy" decoding="async" draggable="false" />
+              </picture>
+            </span>
+          </button>
+          <div class="space-thumbs" data-drag-scroll data-visible="3" role="group" aria-label="Миниатюры фотографий отдыха на участке">
+            <button type="button" data-thumb-key="bannyy-chan-s-podsvetkoy" aria-pressed="true"
+              class="space-thumb is-active overflow-hidden rounded-nordic aspect-[4/3] bg-stone">
+              <picture>
+                <img src="web/img/bannyy-chan-s-podsvetkoy.webp" data-photo-key="bannyy-chan-s-podsvetkoy" width="1024" height="768"
+                  alt="Банный чан с синей подсветкой вечером" title="Банный чан с синей подсветкой вечером" loading="lazy" decoding="async" draggable="false" />
+              </picture>
+            </button>
+            <button type="button" data-thumb-key="velosipedy-na-uchastke" aria-pressed="false"
+              class="space-thumb overflow-hidden rounded-nordic aspect-[4/3] bg-stone">
+              <picture data-photo-fit="contain">
+                <img src="web/img/velosipedy-na-uchastke.webp" data-photo-key="velosipedy-na-uchastke" width="576" height="768"
+                  alt="Два взрослых велосипеда на участке" title="Два взрослых велосипеда на участке" loading="lazy" decoding="async" draggable="false" />
+              </picture>
+            </button>
+            <button type="button" data-thumb-key="sapbordy-u-doma" aria-pressed="false"
+              class="space-thumb overflow-hidden rounded-nordic aspect-[4/3] bg-stone">
+              <picture data-photo-fit="contain">
+                <img src="web/img/sapbordy-u-doma.webp" data-photo-key="sapbordy-u-doma" width="576" height="768"
+                  alt="Два оранжевых сапборда у дома" title="Два оранжевых сапборда у дома" loading="lazy" decoding="async" draggable="false" />
+              </picture>
+            </button>
+            <button type="button" data-thumb-key="kresla-u-kostrishcha-vecherom" aria-pressed="false"
+              class="space-thumb overflow-hidden rounded-nordic aspect-[4/3] bg-stone">
+              <picture>
+                <img src="web/img/kresla-u-kostrishcha-vecherom.webp" data-photo-key="kresla-u-kostrishcha-vecherom" width="1024" height="768"
+                  alt="Кресла у костровой чаши во дворе вечером" title="Кресла у костровой чаши во дворе вечером" loading="lazy" decoding="async" draggable="false" />
+              </picture>
+            </button>
           </div>
         </div>
 
-        <!-- Card 2: Дополнительно (забота в мелочах) -->
-        <div class="lg:col-span-3 bg-pure border border-hairlineLight rounded-nordic p-8 sm:p-9 flex flex-col justify-between reveal reveal-delay-1">
-          <div>
-            <p class="micro-label text-muted mb-1.5">ДОПОЛНИТЕЛЬНО</p>
-            <h3 class="font-serif text-2xl sm:text-3xl text-ink pb-5 mb-6 border-b border-hairlineLight">
-              Забота в мелочах
-            </h3>
-
-            <div class="space-y-6 text-sm text-body font-light leading-relaxed">
-              <div>
-                <p class="text-xs uppercase tracking-[0.14em] text-ink font-medium mb-1.5">На кухне</p>
-                <p>Чай, кофе, соль, сахар, специи, уксус, мука, масло.</p>
-              </div>
-              <div>
-                <p class="text-xs uppercase tracking-[0.14em] text-ink font-medium mb-1.5">Ванные принадлежности</p>
-                <p>Гель для душа, шампунь, кондиционер, мицеллярная вода, ватные диски, ватные палочки, детский крем.</p>
-              </div>
-              <div>
-                <p class="text-xs uppercase tracking-[0.14em] text-ink font-medium mb-1.5">Для уютных вечеров</p>
-                <p>Настольные игры для компании и спокойного семейного досуга.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 3: Доставка продуктов -->
-        <div class="lg:col-span-3 bg-pure border border-hairlineLight rounded-nordic p-8 sm:p-9 flex flex-col justify-between reveal reveal-delay-2">
-          <div>
-            <p class="micro-label text-muted mb-1.5">СЕРВИС К ПОРОГУ</p>
-            <h3 class="font-serif text-2xl sm:text-3xl text-ink pb-5 mb-6 border-b border-hairlineLight">
-              Удобная доставка
-            </h3>
-
-            <p class="text-sm text-body font-light leading-[1.85]">
-              К дому работает доставка еды и свежих продуктов из <strong class="text-ink font-medium">«ВкусВилл»</strong> и <strong class="text-ink font-medium">«Пятёрочки»</strong> — можно ехать налегке и не тратить время отдыха на походы по магазинам.
-            </p>
-          </div>
-
-          <div class="mt-8 pt-5 border-t border-hairlineLight flex items-center gap-3">
-            <span class="px-3 py-1.5 bg-alabaster border border-hairline text-xs text-ink rounded-nordic">ВкусВилл</span>
-            <span class="px-3 py-1.5 bg-alabaster border border-hairline text-xs text-ink rounded-nordic">Пятёрочка</span>
-          </div>
+        <div class="space-copy lg:col-span-5 reveal reveal-delay-1">
+          <h3 class="font-serif editorial-h3 text-ink">Банный чан и отдых на участке</h3>
+          <ul class="amenity-list" data-inventory aria-label="Инвентарь для отдыха на участке" role="list">
+            <li>Дровяной чан</li>
+            <li>Два взрослых велосипеда</li>
+            <li>Сапборды</li>
+            <li>Кресла у костра</li>
+          </ul>
+          <p class="text-sm sm:text-base text-body font-light leading-[1.85]">
+            В чане «Аквабеседка» есть гидромассаж и подсветка. Растопка на 3–4 часа парения стоит 4 500 рублей.
+          </p>
         </div>
       </div>
     </div>
@@ -896,102 +1471,200 @@
   <!-- ======================================================================= -->
   <!-- 6. TERRITORY & OUTDOOR LIVING — «НА УЧАСТКЕ 15 СОТОК» (#FFFFFF)         -->
   <!-- ======================================================================= -->
-  <section id="territory" class="scroll-mt-20 bg-pure py-24 sm:py-28 lg:py-32 px-5 sm:px-8 lg:px-12 border-t border-hairlineLight">
-    <div class="max-w-[1260px] mx-auto">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-        <!-- Left Column: Copy & 3 Territory Features -->
-        <div class="lg:col-span-5 space-y-8 reveal">
-          <div>
-            <p class="micro-label text-muted mb-4">ПРИВАТНАЯ ТЕРРИТОРИЯ</p>
-            <h2 class="font-serif editorial-h2 text-ink">На участке 15&nbsp;соток</h2>
-            <p class="mt-4 text-sm sm:text-base text-body font-light leading-relaxed">
-              Собственная просторная территория, окружённая деревьями, — ничего лишнего между вами, лесом и рекой Слогавкой.
-            </p>
+  <section id="territory" class="section-band scroll-mt-20 bg-pure border-t border-hairlineLight">
+    <div class="max-width section-grid grid grid-cols-1 lg:grid-cols-2">
+      <div class="flex flex-col justify-start lg:[--editorial-heading-leading:1] reveal">
+        <h2 class="font-serif editorial-h2 text-ink">На участке 15&nbsp;соток</h2>
+        <p class="micro-label text-muted mt-4">ПРИВАТНАЯ ТЕРРИТОРИЯ</p>
+        <p class="mt-4 text-sm sm:text-base text-body font-light leading-relaxed">
+          Собственная просторная территория, окружённая деревьями, — ничего лишнего между вами, лесом и рекой Слогавкой.
+        </p>
+        <p class="mt-4 text-sm sm:text-base text-body font-light leading-relaxed">
+          Утром можно позавтракать на террасе, а после прогулки вернуться в тёплый дом.
+        </p>
+        <p class="mt-4 text-sm sm:text-base text-body font-light leading-relaxed">
+          В тёплые дни во дворе есть место для подвижных игр и семейного пикника. Под деревьями можно устроиться с книгой, а вечером остаться на свежем воздухе и посмотреть, как темнеет над лесом.
+        </p>
+      </div>
+
+      <div class="space-y-6 reveal reveal-delay-1">
+        <!-- Парковка -->
+        <div class="pb-6 border-b border-hairlineLight flex items-start gap-4">
+          <div class="w-9 h-9 rounded-nordic bg-alabaster border border-hairline flex items-center justify-center text-taupe shrink-0 mt-0.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12" />
+            </svg>
           </div>
-
-          <div class="space-y-6 pt-2">
-            <!-- Feature 1 -->
-            <div class="pb-6 border-b border-hairlineLight flex items-start gap-4">
-              <div class="w-9 h-9 rounded-nordic bg-alabaster border border-hairline flex items-center justify-center text-taupe shrink-0 mt-0.5">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12" />
-                </svg>
-              </div>
-              <div>
-                <h3 class="font-serif text-2xl text-ink">Парковка на 3&nbsp;автомобиля</h3>
-                <p class="mt-1.5 text-sm text-body font-light leading-relaxed">
-                  Удобный въезд и просторная парковка на закрытой территории участка.
-                </p>
-              </div>
-            </div>
-
-            <!-- Feature 2 -->
-            <div class="pb-6 border-b border-hairlineLight flex items-start gap-4">
-              <div class="w-9 h-9 rounded-nordic bg-alabaster border border-hairline flex items-center justify-center text-taupe shrink-0 mt-0.5">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.048 8.287 8.287 0 009 9.6a8.983 8.983 0 013.361-6.867 8.21 8.21 0 003 2.48z" />
-                </svg>
-              </div>
-              <div>
-                <h3 class="font-serif text-2xl text-ink">Крытая мангальная зона</h3>
-                <p class="mt-1.5 text-sm text-body font-light leading-relaxed">
-                  <strong class="text-ink font-medium">Шампуры, упаковка угля и жидкость для розжига уже входят в стоимость.</strong>
-                </p>
-                <p class="mt-3 text-xs text-body bg-alabaster border-l-2 border-sandBorder px-3.5 py-2.5 leading-relaxed">
-                  Дорогие гости, решётку для гриля предлагаем привезти с собой.
-                </p>
-              </div>
-            </div>
-
-            <!-- Feature 3 -->
-            <div class="flex items-start gap-4">
-              <div class="w-9 h-9 rounded-nordic bg-alabaster border border-hairline flex items-center justify-center text-taupe shrink-0 mt-0.5">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m0-18l-5 6h3.5L6 15h12l-4.5-6H17l-5-6z" />
-                </svg>
-              </div>
-              <div>
-                <h3 class="font-serif text-2xl text-ink">Отдельный выход в лес и к реке Слогавка</h3>
-                <p class="mt-1.5 text-sm text-body font-light leading-relaxed">
-                  Прямой выход с участка к живописному берегу реки и лесным тропам — для тихих прогулок в любое время года.
-                </p>
-              </div>
-            </div>
+          <div>
+            <h3 class="font-serif text-2xl text-ink">Въезд на участок</h3>
+            <p class="mt-1.5 text-sm text-body font-light leading-relaxed">
+              Вещи удобно перенести в дом сразу после приезда.
+            </p>
           </div>
         </div>
 
-        <!-- Right Column: Editorial 3-Photo Composition (8P1A2981, 8P1A2972, 8P1A2963) -->
-        <div class="lg:col-span-7 space-y-4 reveal reveal-delay-1">
-          <figure class="group relative overflow-hidden rounded-nordic border border-hairline aspect-[16/10] bg-stone cursor-pointer" data-lightbox-key="8P1A2981">
-            <img
-              src="8P1A2981.jpg"
-              data-photo-key="8P1A2981"
-              alt="Дневной вид на барнхаус со стороны мангальной зоны"
-              loading="lazy"
-              class="editorial-img w-full h-full object-cover"
-            />
-          </figure>
-
-          <div class="grid grid-cols-1 sm:grid-cols-12 gap-4">
-            <figure class="sm:col-span-7 group relative overflow-hidden rounded-nordic border border-hairline aspect-[4/3] bg-stone cursor-pointer" data-lightbox-key="8P1A2963">
-              <img
-                src="8P1A2963.jpg"
-                data-photo-key="8P1A2963"
-                alt="Шампуры, уголь и розжиг включены в стоимость"
-                loading="lazy"
-                class="editorial-img w-full h-full object-cover"
-              />
-            </figure>
-            <figure class="sm:col-span-5 group relative overflow-hidden rounded-nordic border border-hairline aspect-[4/3] sm:aspect-auto bg-stone cursor-pointer" data-lightbox-key="8P1A2972">
-              <img
-                src="8P1A2972.jpg"
-                data-photo-key="8P1A2972"
-                alt="Крытая мангальная зона среди сосен и берёз"
-                loading="lazy"
-                class="editorial-img w-full h-full object-cover"
-              />
-            </figure>
+        <!-- Мангальная зона -->
+        <div class="pb-6 border-b border-hairlineLight flex items-start gap-4">
+          <div class="w-9 h-9 rounded-nordic bg-alabaster border border-hairline flex items-center justify-center text-taupe shrink-0 mt-0.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.048 8.287 8.287 0 009 9.6a8.983 8.983 0 013.361-6.867 8.21 8.21 0 003 2.48z" />
+            </svg>
           </div>
+          <div>
+            <h3 class="font-serif text-2xl text-ink">Шашлык на свежем воздухе</h3>
+            <p class="mt-1.5 text-sm text-body font-light leading-relaxed">
+              Решётку для гриля нужно привезти с собой.
+            </p>
+          </div>
+        </div>
+
+        <!-- Выход в лес и к реке -->
+        <div class="flex items-start gap-4">
+          <div class="w-9 h-9 rounded-nordic bg-alabaster border border-hairline flex items-center justify-center text-taupe shrink-0 mt-0.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m0-18l-5 6h3.5L6 15h12l-4.5-6H17l-5-6z" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-serif text-2xl text-ink">Прогулки у Слогавки</h3>
+            <p class="mt-1.5 text-sm text-body font-light leading-relaxed">
+              Река Слогавка примерно в 100 м от дома. Поблизости можно порыбачить и посетить музей истории русского платка и шали.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Уличная фотолента под блоком об участке -->
+  <section id="marquee" class="bg-stone" aria-label="Уличная фотолента">
+    <div>
+      <div class="marquee-track">
+        <div class="marquee-set">
+          <button type="button" class="marquee-card group" data-marquee-key="8P1A2981">
+            <picture>
+              <!--
+              <source type="image/avif" srcset="web/img/dom-v-snegu-i-mangal.avif 1x, web/img/dom-v-snegu-i-mangal-2x.avif 2x">
+              <source type="image/webp" srcset="web/img/dom-v-snegu-i-mangal.webp 1x, web/img/dom-v-snegu-i-mangal-2x.webp 2x">
+              -->
+              <img src="web/img/dom-v-snegu-i-mangal.webp" width="720" height="1080" loading="lazy"
+                alt="Дом, крыльцо и мангал после снегопада" title="Дом, крыльцо и мангал после снегопада"
+              />
+            </picture>
+            <span aria-hidden="true" class="absolute inset-x-0 bottom-0 pointer-events-none px-3 py-3 bg-gradient-to-t from-ink/70 to-transparent opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300 text-xs text-pure">
+              Дом, крыльцо и мангал после снегопада
+            </span>
+          </button>
+          <button type="button" class="marquee-card group" data-marquee-key="uchastok-s-kvadrokoptera">
+            <picture>
+              <img src="web/img/uchastok-s-kvadrokoptera.webp" width="720" height="1080" loading="lazy"
+                alt="Границы участка и крыша дома, вид с квадрокоптера сверху" title="Границы участка и крыша дома, вид с квадрокоптера сверху"
+              />
+            </picture>
+            <span aria-hidden="true" class="absolute inset-x-0 bottom-0 pointer-events-none px-3 py-3 bg-gradient-to-t from-ink/70 to-transparent opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300 text-xs text-pure">
+              Границы участка и крыша дома, вид с квадрокоптера сверху
+            </span>
+          </button>
+          <button type="button" class="marquee-card group" data-marquee-key="zasnezhennye-eli-vo-dvore">
+            <picture>
+              <img src="web/img/zasnezhennye-eli-vo-dvore.webp" width="720" height="1080" loading="lazy"
+                alt="Заснеженная ель и дом в глубине двора" title="Заснеженная ель и дом в глубине двора"
+              />
+            </picture>
+            <span aria-hidden="true" class="absolute inset-x-0 bottom-0 pointer-events-none px-3 py-3 bg-gradient-to-t from-ink/70 to-transparent opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300 text-xs text-pure">
+              Заснеженная ель и дом в глубине двора
+            </span>
+          </button>
+          <button type="button" class="marquee-card group" data-marquee-key="8P1A2963">
+            <picture>
+              <img src="web/img/shashlyk-na-mangale.webp" width="720" height="1080" loading="lazy"
+                alt="Шашлык на мангале в заснеженном дворе" title="Шашлык на мангале в заснеженном дворе"
+              />
+            </picture>
+            <span aria-hidden="true" class="absolute inset-x-0 bottom-0 pointer-events-none px-3 py-3 bg-gradient-to-t from-ink/70 to-transparent opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300 text-xs text-pure">
+              Шашлык на мангале в заснеженном дворе
+            </span>
+          </button>
+          <button type="button" class="marquee-card group" data-marquee-key="8P1A2821">
+            <picture>
+              <img src="web/img/zimnij-dom-vecherom.webp" width="720" height="1080" loading="lazy"
+                alt="Подсвеченный фасад дома зимним вечером" title="Подсвеченный фасад дома зимним вечером"
+              />
+            </picture>
+            <span aria-hidden="true" class="absolute inset-x-0 bottom-0 pointer-events-none px-3 py-3 bg-gradient-to-t from-ink/70 to-transparent opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300 text-xs text-pure">
+              Подсвеченный фасад дома зимним вечером
+            </span>
+          </button>
+          <button type="button" class="marquee-card group" data-marquee-key="8P1A2972">
+            <picture>
+              <img src="web/img/krytaya-mangalnaya-zona.webp" width="720" height="1080" loading="lazy"
+                alt="Крытая мангальная зона на участке зимой" title="Крытая мангальная зона на участке зимой"
+              />
+            </picture>
+            <span aria-hidden="true" class="absolute inset-x-0 bottom-0 pointer-events-none px-3 py-3 bg-gradient-to-t from-ink/70 to-transparent opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300 text-xs text-pure">
+              Крытая мангальная зона на участке зимой
+            </span>
+          </button>
+          <button type="button" class="marquee-card group" data-marquee-key="barnhaus-vid-so-dvora">
+            <picture>
+              <img src="web/img/barnhaus-vid-so-dvora.webp" width="720" height="1080" loading="lazy"
+                alt="Общий вид дома и крытого мангала со двора" title="Общий вид дома и крытого мангала со двора"
+              />
+            </picture>
+            <span aria-hidden="true" class="absolute inset-x-0 bottom-0 pointer-events-none px-3 py-3 bg-gradient-to-t from-ink/70 to-transparent opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300 text-xs text-pure">
+              Общий вид дома и крытого мангала со двора
+            </span>
+          </button>
+          <button type="button" class="marquee-card group" data-marquee-key="dom-u-lesa-s-vysoty">
+            <picture>
+              <img src="web/img/dom-u-lesa-s-vysoty.webp" width="720" height="1080" loading="lazy"
+                alt="Дом, заснеженный участок и лес с высоты" title="Дом, заснеженный участок и лес с высоты"
+              />
+            </picture>
+            <span aria-hidden="true" class="absolute inset-x-0 bottom-0 pointer-events-none px-3 py-3 bg-gradient-to-t from-ink/70 to-transparent opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300 text-xs text-pure">
+              Дом, заснеженный участок и лес с высоты
+            </span>
+          </button>
+          <button type="button" class="marquee-card group" data-marquee-key="vhod-na-terrasu-zimoj">
+            <picture>
+              <img src="web/img/vhod-na-terrasu-zimoj.webp" width="720" height="1080" loading="lazy"
+                alt="Вход на террасу со стороны заснеженного двора" title="Вход на террасу со стороны заснеженного двора"
+              />
+            </picture>
+            <span aria-hidden="true" class="absolute inset-x-0 bottom-0 pointer-events-none px-3 py-3 bg-gradient-to-t from-ink/70 to-transparent opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300 text-xs text-pure">
+              Вход на террасу со стороны заснеженного двора
+            </span>
+          </button>
+          <button type="button" class="marquee-card group" data-marquee-key="fasad-i-krylco-zimoj">
+            <picture>
+              <img src="web/img/fasad-i-krylco-zimoj.webp" width="720" height="1080" loading="lazy"
+                alt="Панорамный фасад и заснеженное крыльцо дома" title="Панорамный фасад и заснеженное крыльцо дома"
+              />
+            </picture>
+            <span aria-hidden="true" class="absolute inset-x-0 bottom-0 pointer-events-none px-3 py-3 bg-gradient-to-t from-ink/70 to-transparent opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300 text-xs text-pure">
+              Панорамный фасад и заснеженное крыльцо дома
+            </span>
+          </button>
+          <button type="button" class="marquee-card group" data-marquee-key="8P1A2954">
+            <picture>
+              <img src="web/img/parkovka-za-terrasoj.webp" width="720" height="1080" loading="lazy"
+                alt="Припаркованные машины за террасой" title="Припаркованные машины за террасой"
+              />
+            </picture>
+            <span aria-hidden="true" class="absolute inset-x-0 bottom-0 pointer-events-none px-3 py-3 bg-gradient-to-t from-ink/70 to-transparent opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300 text-xs text-pure">
+              Припаркованные машины за террасой
+            </span>
+          </button>
+          <button type="button" class="marquee-card group" data-marquee-key="uchastok-celikom-s-drona">
+            <picture>
+              <img src="web/img/uchastok-celikom-s-drona-vertikal.webp" width="720" height="1080" loading="lazy"
+                alt="Заснеженный участок целиком с высоты" title="Заснеженный участок целиком с высоты"
+              />
+            </picture>
+            <span aria-hidden="true" class="absolute inset-x-0 bottom-0 pointer-events-none px-3 py-3 bg-gradient-to-t from-ink/70 to-transparent opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300 text-xs text-pure">
+              Заснеженный участок целиком с высоты
+            </span>
+          </button>
         </div>
       </div>
     </div>
@@ -1000,17 +1673,17 @@
   <!-- ======================================================================= -->
   <!-- 7. RATES, NEW YEAR SPECIAL & INTERACTIVE CALCULATOR (#F4F1EC)           -->
   <!-- ======================================================================= -->
-  <section id="rates" class="scroll-mt-20 bg-linen py-24 sm:py-28 lg:py-32 px-5 sm:px-8 lg:px-12 border-t border-hairline">
-    <div class="max-w-[1260px] mx-auto">
-      <div class="max-w-2xl mx-auto text-center mb-14 reveal">
+  <section id="rates" class="section-band scroll-mt-20 bg-linen border-t border-hairline">
+    <div class="max-width section-flow">
+      <div class="max-w-2xl mx-auto text-center reveal">
         <p class="micro-label text-muted mb-4">ПРОЗРАЧНЫЕ УСЛОВИЯ</p>
         <h2 class="font-serif editorial-h2 text-ink">Стоимость и бронирование</h2>
       </div>
 
       <!-- Editorial New Year Special Banner Card (Crisp White + Warm Sand Accent Border) -->
-      <div class="mb-8 bg-pure border border-sandBorder rounded-nordic p-7 sm:p-9 flex flex-col md:flex-row md:items-center justify-between gap-6 reveal">
+      <div class="bg-pure border border-sandBorder rounded-nordic p-7 sm:p-9 flex flex-col md:flex-row md:items-center justify-between gap-6 reveal">
         <div class="space-y-1.5">
-          <p class="micro-label text-taupe">НОВОГОДНЕЕ ПРЕДЛОЖЕНИЕ</p>
+          <p class="micro-label text-muted">НОВОГОДНЕЕ ПРЕДЛОЖЕНИЕ</p>
           <h3 class="font-serif text-2xl sm:text-3xl text-ink">
             С 31&nbsp;декабря по 3&nbsp;января &mdash; <span class="italic">55&nbsp;000&nbsp;₽</span> для 4&nbsp;гостей
           </h3>
@@ -1029,7 +1702,7 @@
       </div>
 
       <!-- Two-Column Pricing Sheet & Interactive Calculator -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
         <!-- Left Column: Crisp White Pricing & Conditions Sheet -->
         <div class="lg:col-span-6 bg-pure border border-hairlineLight rounded-nordic p-7 sm:p-10 space-y-7 reveal">
           <div>
@@ -1067,6 +1740,10 @@
             </div>
           </div>
 
+          <p class="mt-4 text-xs text-body font-light leading-relaxed">
+            Свободные даты и цены при бронировании через Суточно.ру указаны в календаре площадки. Возвратный депозит составляет 5 000 ₽.
+          </p>
+
           <!-- 5+ Nights Discount Note -->
           <div class="p-4 bg-alabaster border border-hairline rounded-nordic text-sm text-ink font-normal">
             Дополнительная скидка при заказе на <strong class="font-semibold">5 и более суток</strong>!
@@ -1090,7 +1767,7 @@
         </div>
 
         <!-- Right Column: Clean Interactive Booking Cost Calculator -->
-        <div class="lg:col-span-6 bg-pure border border-hairlineLight rounded-nordic p-7 sm:p-10 reveal reveal-delay-1">
+        <div class="lg:col-span-6 bg-pure border border-hairlineLight rounded-nordic p-7 sm:p-10 flex flex-col reveal reveal-delay-1">
           <div class="pb-5 mb-6 border-b border-hairlineLight flex items-baseline justify-between gap-3">
             <div>
               <p class="micro-label text-muted mb-1">ОНЛАЙН-РАСЧЁТ</p>
@@ -1163,7 +1840,7 @@
           </div>
 
           <!-- Day-by-Day Calculation Breakdown -->
-          <div class="p-6 bg-alabaster border border-hairline rounded-nordic space-y-4">
+          <div class="mt-auto p-6 bg-alabaster border border-hairline rounded-nordic space-y-4">
             <div id="calcBreakdown" class="space-y-2 text-xs sm:text-sm text-body font-light"></div>
 
             <div id="calcDiscountNote" class="hidden px-3.5 py-2.5 bg-pure border border-sandBorder rounded-nordic text-xs text-ink">
@@ -1192,6 +1869,10 @@
             <p class="text-[11px] text-muted font-light">
               * В праздничные дни тариф 9&nbsp;900&nbsp;₽ за ночь включает до четырёх гостей.
             </p>
+
+            <p class="text-xs text-body font-light">
+              Дети до 12 лет проживают бесплатно. Гости от 12 лет учитываются по взрослому тарифу.
+            </p>
           </div>
         </div>
       </div>
@@ -1201,24 +1882,24 @@
   <!-- ======================================================================= -->
   <!-- 8. FULL PHOTO GALLERY WITH FILTER & LIGHTBOX (Pure White #FFFFFF)       -->
   <!-- ======================================================================= -->
-  <section id="gallery" class="scroll-mt-20 bg-pure py-24 sm:py-28 lg:py-32 px-5 sm:px-8 lg:px-12 border-t border-hairlineLight">
-    <div class="max-w-[1260px] mx-auto">
-      <div class="text-center mb-12 reveal">
+  <section id="gallery" class="section-band scroll-mt-20 bg-pure border-t border-hairlineLight">
+    <div class="max-width section-flow">
+      <div class="text-center reveal">
         <p class="micro-label text-muted mb-4">ФОТОГРАФИИ</p>
         <h2 class="font-serif editorial-h2 text-ink">Атмосфера дома</h2>
 
         <!-- Minimalist Underlined Text Filter Tabs -->
-        <div id="galleryFilters" class="mt-8 flex flex-wrap items-center justify-center gap-x-7 gap-y-3 text-xs tracking-[0.14em] uppercase" role="tablist" aria-label="Категории галереи">
-          <button type="button" data-gallery-filter="all" class="filter-tab is-active">Все фото (16)</button>
-          <button type="button" data-gallery-filter="exterior" class="filter-tab">Экстерьер и терраса</button>
-          <button type="button" data-gallery-filter="living" class="filter-tab">Кухня-гостиная</button>
-          <button type="button" data-gallery-filter="bedrooms" class="filter-tab">Спальни</button>
-          <button type="button" data-gallery-filter="bath" class="filter-tab">Санузел</button>
-          <button type="button" data-gallery-filter="territory" class="filter-tab">Мангал и участок</button>
+        <div id="galleryFilters" class="mt-8 flex flex-wrap items-center justify-center gap-x-7 gap-y-3 text-xs tracking-[0.14em] uppercase" role="group" aria-label="Категории галереи">
+          <button type="button" data-gallery-filter="all" aria-pressed="true" class="filter-tab is-active">Все фото <span data-gallery-total></span></button>
+          <button type="button" data-gallery-filter="exterior" aria-pressed="false" class="filter-tab">Экстерьер и терраса</button>
+          <button type="button" data-gallery-filter="living" aria-pressed="false" class="filter-tab">Кухня-гостиная</button>
+          <button type="button" data-gallery-filter="bedrooms" aria-pressed="false" class="filter-tab">Спальни</button>
+          <button type="button" data-gallery-filter="bath" aria-pressed="false" class="filter-tab">Санузел</button>
+          <button type="button" data-gallery-filter="territory" aria-pressed="false" class="filter-tab">Мангал и участок</button>
         </div>
       </div>
 
-      <!-- Responsive Editorial Photo Grid (All 16 Unique Photos) -->
+      <!-- Общая сетка всех фотографий дома, комнат и участка -->
       <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 auto-rows-[240px] sm:auto-rows-[255px]"></div>
     </div>
   </section>
@@ -1227,35 +1908,35 @@
   <!-- 9. HOUSE RULES (#F8F6F1) + LOCATION & CONTACTS (#FFFFFF)                -->
   <!-- ======================================================================= -->
   <!-- Polite Understated House Rules Block -->
-  <section id="rules" class="bg-alabaster py-20 sm:py-24 px-5 sm:px-8 lg:px-12 border-t border-hairlineLight">
-    <div class="max-w-[1100px] mx-auto reveal">
-      <div class="text-center mb-12">
-        <p class="micro-label text-muted mb-3">УВАЖЕНИЕ К ТИШИНЕ</p>
-        <h2 class="font-serif editorial-h3 text-ink">Правила проживания</h2>
+  <section id="rules" class="section-band bg-alabaster border-t border-hairlineLight">
+    <div class="max-width section-flow reveal">
+      <div class="text-center">
+        <p class="micro-label text-muted mb-4">УВАЖЕНИЕ К ТИШИНЕ</p>
+        <h2 class="font-serif editorial-h2 text-ink">Правила проживания</h2>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div class="bg-pure border border-hairlineLight rounded-nordic p-7 text-center">
-          <p class="micro-label text-taupe mb-3">ФОРМАТ ОТДЫХА</p>
+          <p class="micro-label text-muted mb-3">ФОРМАТ ОТДЫХА</p>
           <p class="font-serif text-2xl text-ink mb-2">Тихий загородный отдых</p>
           <p class="text-sm text-body font-light leading-relaxed">
-            Дом не подходит для вечеринок и шумных компаний — мы бережём атмосферу покоя на берегу реки.
+            Вечеринки и шумные компании запрещены. Проживание с небольшим питомцем согласуйте заранее. Доплата составляет от 1 500 ₽.
           </p>
         </div>
 
         <div class="bg-pure border border-hairlineLight rounded-nordic p-7 text-center">
-          <p class="micro-label text-taupe mb-3">БЕЗОПАСНОСТЬ</p>
+          <p class="micro-label text-muted mb-3">БЕЗОПАСНОСТЬ</p>
           <p class="font-serif text-2xl text-ink mb-2">Чистый воздух и покой</p>
           <p class="text-sm text-body font-light leading-relaxed">
-            Курение в доме и фейерверки на территории запрещены.
+            В доме запрещены сигареты, вейпы и кальян. Штраф за курение — 5 000 ₽. На участке нельзя запускать фейерверки и использовать пиротехнику. При грубом нарушении порядка владелец может прекратить проживание досрочно без возврата оплаты и внесённого депозита.
           </p>
         </div>
 
         <div class="bg-pure border border-hairlineLight rounded-nordic p-7 text-center">
-          <p class="micro-label text-taupe mb-3">ВРЕМЯ И СРОК</p>
+          <p class="micro-label text-muted mb-3">ВРЕМЯ И СРОК</p>
           <p class="font-serif text-2xl text-ink mb-2">От 2-х суток</p>
           <p class="text-sm text-body font-light leading-relaxed">
-            Заезд с 16:00 &bull; Выезд до 12:00 &bull; Бронирование от 2-х суток.
+            Заезд с 16:00, выезд до 12:00. Возможно бесконтактное заселение. При бронировании укажите количество детей.
           </p>
         </div>
       </div>
@@ -1263,14 +1944,13 @@
   </section>
 
   <!-- Location & Contacts Split Section (Pure White #FFFFFF) -->
-  <section id="contacts" class="scroll-mt-20 bg-pure py-24 sm:py-28 lg:py-32 px-5 sm:px-8 lg:px-12 border-t border-hairlineLight">
-    <div class="max-w-[1260px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-stretch">
+  <section id="contacts" class="section-band scroll-mt-20 bg-pure border-t border-hairlineLight">
+    <div class="max-width section-grid grid grid-cols-1 lg:grid-cols-12 items-stretch">
       <!-- Left: Contacts & Address -->
       <div class="lg:col-span-5 flex flex-col justify-between space-y-8 reveal">
         <div class="space-y-6">
           <p class="micro-label text-muted">КАК ДОБРАТЬСЯ И СВЯЗАТЬСЯ</p>
           <h2 class="font-serif editorial-h2 text-ink">Контакты и расположение</h2>
-          <div class="w-10 h-[1px] bg-sandBorder"></div>
 
           <div class="space-y-5 pt-2">
             <!-- Phone -->
@@ -1363,8 +2043,8 @@
   <!-- ======================================================================= -->
   <!-- 10. CLEAN LIGHT FOOTER (#F4F1EC — STRICTLY LIGHT ALABASTER)             -->
   <!-- ======================================================================= -->
-  <footer class="bg-linen text-body border-t border-[#E5DFD5] py-16 px-5 sm:px-8 lg:px-12">
-    <div class="max-w-[1260px] mx-auto">
+  <footer class="bg-linen text-body border-t border-hairlineLight">
+    <div class="max-width">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8 pb-10 border-b border-[#E5DFD5]">
         <div>
           <a href="#hero" class="font-serif text-2xl tracking-[0.22em] uppercase text-ink hover:text-taupe transition-colors">
@@ -1375,25 +2055,18 @@
           </p>
         </div>
 
-        <nav class="flex flex-wrap gap-x-6 gap-y-2.5 text-[11px] tracking-[0.16em] uppercase text-body">
-          <a href="#about" class="hover:text-ink transition-colors">О доме</a>
-          <a href="#spaces" class="hover:text-ink transition-colors">Пространства</a>
-          <a href="#idlink-bedrooms" class="hover:text-ink transition-colors">Удобства</a>
-          <a href="#territory" class="hover:text-ink transition-colors">Участок</a>
-          <a href="#rates" class="hover:text-ink transition-colors">Тарифы</a>
-          <a href="#gallery" class="hover:text-ink transition-colors">Галерея</a>
-          <a href="#contacts" class="hover:text-ink transition-colors">Контакты</a>
-        </nav>
-
         <div class="flex flex-col lg:items-end gap-1 text-xs">
           <a href="tel:+79154575972" class="text-ink font-medium hover:text-taupe transition-colors">+7 (915) 457-59-72</a>
           <a href="mailto:domyreki@inbox.ru" class="text-muted hover:text-ink transition-colors">domyreki@inbox.ru</a>
         </div>
       </div>
 
-      <div class="pt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-muted font-light">
+      <div class="pt-8 grid grid-cols-1 md:grid-cols-3 md:items-center gap-3 text-xs text-muted font-light">
         <p>Дом построен зимой 2023 года компанией FL - Haus, проект FL 43.2 -1</p>
-        <p>&copy; 2026 Дом у реки. Все права защищены.</p>
+        <p class="studio text-body">
+          Разработано в студии <a href="https://itpalm.ru/" title="Студия IT Palm">IT Palm</a>
+        </p>
+        <p class="md:text-right">&copy; 2026 Дом у реки. Все права защищены.</p>
       </div>
     </div>
   </footer>
@@ -1401,36 +2074,34 @@
   <!-- ======================================================================= -->
   <!-- CRISP LIGHT FULLSCREEN LIGHTBOX (NO BLACK BACKGROUND)                   -->
   <!-- ======================================================================= -->
-  <div id="lightbox" class="fixed inset-0 z-[60] hidden items-center justify-center bg-[#FAF9F6]/[0.97] backdrop-blur-md p-5 sm:p-10" role="dialog" aria-modal="true" aria-label="Просмотр фотографии">
-    <!-- Top bar -->
-    <div class="absolute top-5 left-5 right-5 sm:top-7 sm:left-10 sm:right-10 flex items-center justify-between">
+  <div id="lightbox" class="fixed inset-0 z-[60] hidden flex-col gap-5 bg-[#FAF9F6]/[0.97] backdrop-blur-md p-5 sm:p-8 lg:p-10" role="dialog" aria-modal="true" aria-label="Просмотр фотографии">
+    <div class="flex shrink-0 items-center justify-between gap-3">
       <span id="lightboxCounter" class="micro-label text-muted">1 / 16</span>
-      <button id="lightboxClose" type="button" aria-label="Закрыть просмотр" class="p-2.5 rounded-nordic bg-pure border border-hairline text-ink hover:border-ink transition-colors">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-        </svg>
-      </button>
+      <div class="flex items-center gap-3">
+        <div class="flex items-center gap-2" role="group" aria-label="Листание фотографий">
+          <button id="lightboxPrev" type="button" aria-label="Предыдущее фото" class="inline-grid place-items-center size-11 shrink-0 rounded-nordic bg-pure border border-hairline text-ink hover:border-ink transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+            </svg>
+          </button>
+          <button id="lightboxNext" type="button" aria-label="Следующее фото" class="inline-grid place-items-center size-11 shrink-0 rounded-nordic bg-pure border border-hairline text-ink hover:border-ink transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+            </svg>
+          </button>
+        </div>
+        <button id="lightboxClose" type="button" aria-label="Закрыть просмотр" class="inline-grid place-items-center size-11 shrink-0 rounded-nordic bg-pure border border-hairline text-ink hover:border-ink transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
     </div>
 
-    <!-- Prev button -->
-    <button id="lightboxPrev" type="button" aria-label="Предыдущее фото" class="absolute left-3 sm:left-8 top-1/2 -translate-y-1/2 z-10 p-3 rounded-nordic bg-pure border border-hairline text-ink hover:border-ink transition-colors">
-      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
-      </svg>
-    </button>
-
-    <!-- Image & Caption -->
-    <div class="max-w-5xl w-full flex flex-col items-center justify-center px-8 sm:px-14">
-      <img id="lightboxImg" src="" alt="" class="max-h-[76vh] max-w-full w-auto h-auto object-contain rounded-nordic border border-hairline bg-stone" />
-      <p id="lightboxCaption" class="mt-5 text-center font-serif text-xl sm:text-2xl text-ink"></p>
+    <div class="photo-view max-w-5xl w-full mx-auto">
+      <img id="lightboxImg" src="" alt="" class="rounded-nordic border border-hairline bg-stone" />
+      <p id="lightboxCaption" class="text-center font-serif text-xl sm:text-2xl text-ink"></p>
     </div>
-
-    <!-- Next button -->
-    <button id="lightboxNext" type="button" aria-label="Следующее фото" class="absolute right-3 sm:right-8 top-1/2 -translate-y-1/2 z-10 p-3 rounded-nordic bg-pure border border-hairline text-ink hover:border-ink transition-colors">
-      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
-      </svg>
-    </button>
   </div>
 
   <!-- ======================================================================= -->
@@ -1469,7 +2140,7 @@
       <p class="micro-label text-muted">ЛОКАЛЬНЫЕ ФОТО И ВИДЕО</p>
       <h3 id="mediaModalTitle" class="font-serif text-3xl text-ink mt-1">Подключить ваши файлы в превью</h3>
       <p class="mt-2 text-xs sm:text-sm text-body font-light leading-relaxed">
-        Выберите все ваши фотографии и видео <code class="px-1.5 py-0.5 bg-alabaster border border-hairline text-xs">hero-video.mp4</code> — они мгновенно подставятся в нужные секции и галерею (дубли спален 8P1A2867, 8P1A2882 и скриншот пропускаются автоматически).
+        Выберите все ваши фотографии и видео <code class="px-1.5 py-0.5 bg-alabaster border border-hairline text-xs">hero-video.mp4</code> — они мгновенно подставятся в нужные секции и галерею (служебный скриншот пропускается автоматически).
       </p>
 
       <!-- Dropzone -->
@@ -1520,7 +2191,7 @@
     <div class="max-w-lg w-full border border-dashed border-sandBorder bg-alabaster rounded-nordic p-10 text-center">
       <p class="micro-label text-taupe mb-2">ДОМ У РЕКИ</p>
       <p class="font-serif text-3xl text-ink">Отпустите ваши фото и hero-video.mp4</p>
-      <p class="mt-2 text-xs text-body">Все 16 кадров и видео в Hero подключатся автоматически</p>
+      <p class="mt-2 text-xs text-body">Фотографии и видео для первого экрана подключатся автоматически</p>
     </div>
   </div>
 
@@ -1532,14 +2203,17 @@
   <!-- ======================================================================= -->
   <script>
     /**
-     * All 16 unique photos (strictly excluding 8P1A2867, 8P1A2882, image_4094a8)
-     * Each entry has exact local filename + curated bright, airy Scandinavian Unsplash fallback
+     * Общая галерея. Фотографии дома и участка, дополненные кадрами из видео.
      */
+    const CFG = { spaceSwipe: { startPx: 8, maxPx: 70, part: 0.18 } };
+
     const PHOTO_CATALOG = [
       {
         key: '8P1A2821',
         filename: '8P1A2821.jpg',
         caption: 'Вечерний фасад дома в огнях гирлянд',
+        width: 3000,
+        height: 2000,
         category: 'exterior',
         span: 'lg:col-span-2 lg:row-span-2',
         fallback: 'https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1600&q=80'
@@ -1548,6 +2222,8 @@
         key: '8P1A2981',
         filename: '8P1A2981.jpg',
         caption: 'Дневной вид на барнхаус со стороны мангальной зоны',
+        width: 3000,
+        height: 2000,
         category: 'exterior',
         span: 'lg:col-span-2',
         fallback: 'https://images.unsplash.com/photo-1542718610-a1d656d1884c?auto=format&fit=crop&w=1400&q=80'
@@ -1556,14 +2232,20 @@
         key: '8P1A2954',
         filename: '8P1A2954.jpg',
         caption: 'Открытая терраса 23,5 м² с уличной мебелью',
+        width: 3000,
+        height: 2000,
         category: 'exterior',
         span: 'lg:col-span-2',
         fallback: 'https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&w=1400&q=80'
       },
+      { key: "otkrytaya-terrasa-letom", filename: "web/img/otkrytaya-terrasa-letom.webp", category: "exterior", caption: "Открытая терраса летом со столом и креслами", width: 576, height: 768 },
+      { key: "vecherniy-fasad-s-girlyandami", filename: "web/img/vecherniy-fasad-s-girlyandami.webp", category: "exterior", caption: "Терраса и вход в дом в вечернем свете гирлянд", width: 1024, height: 768 },
       {
         key: '8P1A2921',
         filename: '8P1A2921.jpg',
         caption: 'Панорамные окна, гостиная и обеденная зона',
+        width: 3000,
+        height: 2000,
         category: 'living',
         span: 'lg:col-span-2',
         fallback: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=80'
@@ -1572,6 +2254,8 @@
         key: '8P1A2900',
         filename: '8P1A2900.jpg',
         caption: 'Зона отдыха с двумя мягкими диванами',
+        width: 3000,
+        height: 2000,
         category: 'living',
         span: '',
         fallback: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80'
@@ -1580,6 +2264,8 @@
         key: '8P1A2905',
         filename: '8P1A2905.jpg',
         caption: 'Просторная кухня-гостиная 26,5 м²',
+        width: 3000,
+        height: 2000,
         category: 'living',
         span: '',
         fallback: 'https://images.unsplash.com/photo-1556912172-45b7abe8b7e1?auto=format&fit=crop&w=1200&q=80'
@@ -1588,6 +2274,8 @@
         key: '8P1A2928',
         filename: '8P1A2928 copy.jpg',
         caption: 'Кухня и Яндекс ТВ 55" с эффектом камина',
+        width: 3000,
+        height: 2000,
         category: 'living',
         span: '',
         fallback: 'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1200&q=80'
@@ -1596,14 +2284,32 @@
         key: '8P1A2903',
         filename: '8P1A2903.jpg',
         caption: 'Обеденный стол и гостиная',
+        width: 3000,
+        height: 2000,
         category: 'living',
         span: '',
         fallback: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80'
       },
       {
+        key: '8P1A2914',
+        filename: 'web/img/obedennaya-zona.webp',
+        caption: 'Обеденная зона и гостиная, вид из кухни',
+        width: 3000,
+        height: 2000,
+        category: 'living',
+        span: '',
+        fallback: '8P1A2914.jpg'
+      },
+      { key: "servirovka-stola-na-kuhne", filename: "web/img/servirovka-stola-na-kuhne.webp", category: "living", caption: "Сервированный стол на кухне-гостиной", width: 576, height: 768 },
+      { key: "kuhnya-gostinaya-s-servirovkoy", filename: "web/img/kuhnya-gostinaya-s-servirovkoy.webp", category: "living", caption: "Кухонный гарнитур и сервированный стол в гостиной", width: 1024, height: 768 },
+      { key: "stol-u-panoramnyh-okon", filename: "web/img/stol-u-panoramnyh-okon.webp", category: "living", caption: "Сервировка у панорамных окон гостиной", width: 1024, height: 768 },
+      { key: "gostinaya-s-dvumya-divanami", filename: "web/img/gostinaya-s-dvumya-divanami.webp", category: "living", caption: "Два дивана в кухне-гостиной", width: 576, height: 768 },
+      {
         key: '8P1A2943',
         filename: '8P1A2943.jpg',
         caption: 'Первая спальня 6,1 м² при дневном свете',
+        width: 3000,
+        height: 2000,
         category: 'bedrooms',
         span: 'lg:col-span-2',
         fallback: 'https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1400&q=80'
@@ -1612,6 +2318,8 @@
         key: '8P1A3008',
         filename: '8P1A3008.jpg',
         caption: 'Вторая спальня 6,1 м² с ортопедическим матрасом 140×200',
+        width: 3000,
+        height: 2000,
         category: 'bedrooms',
         span: '',
         fallback: 'https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=1200&q=80'
@@ -1620,14 +2328,38 @@
         key: '8P1A2872',
         filename: '8P1A2872.jpg',
         caption: 'Уютные детали интерьера спальни',
+        width: 3000,
+        height: 4000,
         category: 'bedrooms',
         span: '',
         fallback: 'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=1200&q=80'
       },
       {
+        key: 'spalnya-s-derevyannoy-stenoy',
+        filename: 'web/img/spalnya-s-derevyannoy-stenoy.webp',
+        caption: 'Кровать у деревянной стены в спальне',
+        width: 1920,
+        height: 1080,
+        category: 'bedrooms',
+        span: ''
+      },
+      {
+        key: '8P1A2882',
+        filename: 'web/img/tekstil.webp',
+        caption: 'Спальня вечером, вид на кровать и окно',
+        width: 3000,
+        height: 2000,
+        category: 'bedrooms',
+        span: ''
+      },
+      { key: "spalnya-s-biryuzovymi-podushkami", filename: "web/img/spalnya-s-biryuzovymi-podushkami.webp", category: "bedrooms", caption: "Спальня с бирюзовыми подушками и пледом", width: 576, height: 768 },
+      { key: "spalnya-so-svetlym-tekstilem", filename: "web/img/spalnya-so-svetlym-tekstilem.webp", category: "bedrooms", caption: "Кровать со светлым покрывалом у окна", width: 1024, height: 768 },
+      {
         key: '8P1A2837',
         filename: '8P1A2837.jpg',
         caption: 'Санузел 4,1 м² с душевой зоной и феном',
+        width: 3000,
+        height: 2000,
         category: 'bath',
         span: '',
         fallback: 'https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=1200&q=80'
@@ -1636,6 +2368,8 @@
         key: '8P1A2841',
         filename: '8P1A2841.jpg',
         caption: 'Умывальник и ванные принадлежности',
+        width: 3000,
+        height: 2000,
         category: 'bath',
         span: '',
         fallback: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1200&q=80'
@@ -1644,14 +2378,20 @@
         key: '8P1A2843',
         filename: '8P1A2843.jpg',
         caption: 'Подвесной туалет с гигиеническим душем',
+        width: 3000,
+        height: 4000,
         category: 'bath',
         span: '',
         fallback: 'https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=1200&q=80'
       },
+      { key: "sanuzel-s-vidom-na-okno", filename: "web/img/sanuzel-s-vidom-na-okno.webp", category: "bath", caption: "Санузел с окном, раковиной и водонагревателем", width: 576, height: 768 },
+      { key: "dushevaya-so-steklyannoy-peregorodkoy", filename: "web/img/dushevaya-so-steklyannoy-peregorodkoy.webp", category: "bath", caption: "Душевая со стеклянной перегородкой и туалет", width: 576, height: 768 },
       {
         key: '8P1A2972',
         filename: '8P1A2972.jpg',
         caption: 'Крытая мангальная зона среди сосен и берёз',
+        width: 3000,
+        height: 3999,
         category: 'territory',
         span: '',
         fallback: 'https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1200&q=80'
@@ -1660,14 +2400,134 @@
         key: '8P1A2963',
         filename: '8P1A2963.jpg',
         caption: 'Шампуры, уголь и розжиг включены в стоимость',
+        width: 3000,
+        height: 2000,
         category: 'territory',
         span: '',
         fallback: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1200&q=80'
+      },
+      {
+        key: 'uchastok-s-kvadrokoptera',
+        filename: 'web/img/uchastok-s-kvadrokoptera.webp',
+        caption: 'Границы участка и крыша дома, вид с квадрокоптера сверху',
+        width: 720,
+        height: 1080,
+        category: 'territory',
+        span: ''
+      },
+      {
+        key: 'zasnezhennye-eli-vo-dvore',
+        filename: 'web/img/zasnezhennye-eli-vo-dvore.webp',
+        caption: 'Заснеженная ель и дом в глубине двора',
+        width: 720,
+        height: 1080,
+        category: 'territory',
+        span: ''
+      },
+      {
+        key: 'barnhaus-vid-so-dvora',
+        filename: 'web/img/barnhaus-vid-so-dvora.webp',
+        caption: 'Общий вид дома и крытого мангала со двора',
+        width: 720,
+        height: 1080,
+        category: 'exterior',
+        span: ''
+      },
+      {
+        key: 'dom-u-lesa-s-vysoty',
+        filename: 'web/img/dom-u-lesa-s-vysoty.webp',
+        caption: 'Дом, заснеженный участок и лес с высоты',
+        width: 720,
+        height: 1080,
+        category: 'territory',
+        span: ''
+      },
+      {
+        key: 'vhod-na-terrasu-zimoj',
+        filename: 'web/img/vhod-na-terrasu-zimoj.webp',
+        caption: 'Вход на террасу со стороны заснеженного двора',
+        width: 720,
+        height: 1080,
+        category: 'exterior',
+        span: ''
+      },
+      {
+        key: 'fasad-i-krylco-zimoj',
+        filename: 'web/img/fasad-i-krylco-zimoj.webp',
+        caption: 'Панорамный фасад и заснеженное крыльцо дома',
+        width: 720,
+        height: 1080,
+        category: 'exterior',
+        span: ''
+      },
+      {
+        key: 'uchastok-celikom-s-drona',
+        filename: 'web/img/uchastok-celikom-s-drona.webp',
+        caption: 'Заснеженный участок целиком с высоты',
+        width: 1920,
+        height: 1080,
+        category: 'territory',
+        span: ''
+      },
+      {
+        key: 'bannyy-chan-na-uchastke-dnem',
+        filename: 'web/img/bannyy-chan-na-uchastke-dnem.webp',
+        caption: 'Дровяной банный чан на участке летом',
+        width: 1024,
+        height: 768,
+        category: 'territory',
+        span: ''
+      },
+      {
+        key: 'bannyy-chan-s-podsvetkoy',
+        filename: 'web/img/bannyy-chan-s-podsvetkoy.webp',
+        caption: 'Банный чан с синей подсветкой вечером',
+        width: 1024,
+        height: 768,
+        category: 'territory',
+        span: ''
+      },
+      {
+        key: 'sapbordy-u-doma',
+        filename: 'web/img/sapbordy-u-doma.webp',
+        caption: 'Два оранжевых сапборда у дома',
+        width: 576,
+        height: 768,
+        category: 'territory',
+        span: ''
+      },
+      {
+        key: 'velosipedy-na-uchastke',
+        filename: 'web/img/velosipedy-na-uchastke.webp',
+        caption: 'Два взрослых велосипеда на участке',
+        width: 576,
+        height: 768,
+        category: 'territory',
+        span: ''
+      },
+      {
+        key: 'shezlongi-na-gazone',
+        filename: 'web/img/shezlongi-na-gazone.webp',
+        caption: 'Шезлонги на газоне у дома',
+        width: 576,
+        height: 768,
+        category: 'territory',
+        span: ''
+      },
+      {
+        key: 'kresla-u-kostrishcha-vecherom',
+        filename: 'web/img/kresla-u-kostrishcha-vecherom.webp',
+        caption: 'Кресла у костровой чаши во дворе вечером',
+        width: 1024,
+        height: 768,
+        category: 'territory',
+        span: ''
       }
     ];
 
-    const PHOTO_BY_KEY = {};
-    PHOTO_CATALOG.forEach((p) => { PHOTO_BY_KEY[p.key] = p; });
+    const PHOTO_BY_KEY = Object.fromEntries(
+      PHOTO_CATALOG.map((photo) => [photo.key, photo])
+    );
 
     /* Runtime state for user-loaded local photos/video or embedded exports */
     const mediaStore = {
@@ -1728,10 +2588,10 @@
       imgEl.dataset.fallbackStage = '0';
       imgEl.onerror = () => {
         const stage = Number(imgEl.dataset.fallbackStage || '0');
-        if (stage === 0) {
+        if (stage === 0 && meta.fallback) {
           imgEl.dataset.fallbackStage = '1';
           imgEl.src = meta.fallback;
-        } else if (stage === 1) {
+        } else if (stage < 2) {
           imgEl.dataset.fallbackStage = '2';
           imgEl.src = `https://placehold.co/1200x800/EFECE6/54504B?text=${encodeURIComponent(meta.filename)}`;
         }
@@ -1766,6 +2626,7 @@
       initSpaceSpreads();
       initGallery();
       initLightbox();
+      initOutdoorMarquee();
       initCalculator();
       initBookingLinks();
       initMediaLoader();
@@ -1894,38 +2755,124 @@
       if (modeBtn) modeBtn.textContent = 'Показать фото';
     }
 
-    /* -----------------------------------------------------------------------
-     * 3. 50/50 Space Spreads Thumbnail Swap & Lightbox Click
-     * ----------------------------------------------------------------------- */
+    /* 3. Четыре независимые галереи пространств */
     function initSpaceSpreads() {
       document.querySelectorAll('[data-spread]').forEach((spread) => {
-        const mainWrap = spread.querySelector('[data-spread-main]');
-        const mainImg = mainWrap ? mainWrap.querySelector('img') : null;
-        const thumbs = spread.querySelectorAll('[data-thumb-key]');
+        const stage = spread.querySelector('[data-spread-main]');
+        const track = stage?.querySelector('.space-track');
+        if (!track) return;
 
-        if (mainWrap && mainImg) {
-          mainWrap.addEventListener('click', () => {
-            openLightboxByKey(mainImg.dataset.photoKey);
-          });
+        const keys = Array.from(track.querySelectorAll('img[data-photo-key]'), (img) => img.dataset.photoKey);
+        if (!keys.length) return;
+
+        const row = spread.querySelector('[data-drag-scroll]');
+        const thumbs = row ? Array.from(row.querySelectorAll('[data-thumb-key]')) : [];
+        let index = 0;
+        let gesture = null;
+        let skipClick = false;
+
+        function moveTrack(shift = 0) {
+          const width = stage.clientWidth;
+          const offset = shift && width ? shift / width * 100 : 0;
+          const position = Math.max((1 - keys.length) * 100, Math.min(0, -index * 100 + offset));
+          track.style.setProperty('--space-offset', position + '%');
         }
 
-        thumbs.forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const key = btn.dataset.thumbKey;
-            const meta = PHOTO_BY_KEY[key];
-            if (!meta || !mainImg) return;
+        function selectPhoto(nextIndex) {
+          index = Math.max(0, Math.min(nextIndex, keys.length - 1));
+          moveTrack();
+          const key = keys[index];
+          const selected = thumbs.find((button) => button.dataset.thumbKey === key);
 
-            thumbs.forEach((t) => t.classList.remove('is-active'));
-            btn.classList.add('is-active');
-
-            mainImg.dataset.photoKey = key;
-            mainImg.alt = meta.caption;
-            attachImageFallback(mainImg);
+          thumbs.forEach((button) => {
+            const active = button === selected;
+            button.classList.toggle('is-active', active);
+            button.setAttribute('aria-pressed', String(active));
           });
+
+          if (!selected) return;
+
+          const view = row.getBoundingClientRect();
+          const item = selected.getBoundingClientRect();
+          const shift = item.left < view.left ? item.left - view.left : item.right - view.right;
+          if (item.left < view.left || item.right > view.right) row.scrollLeft += shift;
+        }
+
+        thumbs.forEach((button) => {
+          button.addEventListener('click', () => selectPhoto(keys.indexOf(button.dataset.thumbKey)));
         });
+
+        stage.addEventListener('click', (event) => {
+          if (skipClick && event.detail !== 0) return;
+          openLightboxByKey(keys[index], keys);
+        });
+
+        if (keys.length <= 1) return;
+
+        stage.classList.add('grab');
+        stage.addEventListener('keydown', (event) => {
+          const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+          if (!step) return;
+          event.preventDefault();
+          selectPhoto(index + step);
+        });
+
+        stage.addEventListener('pointerdown', (event) => {
+          if (!event.isPrimary || event.button !== 0 || gesture) return;
+          skipClick = false;
+          gesture = { id: event.pointerId, x: event.clientX, y: event.clientY, shift: 0, dragging: false };
+        });
+
+        stage.addEventListener('pointermove', (event) => {
+          if (event.pointerId !== gesture?.id) return;
+          const dx = event.clientX - gesture.x;
+          const dy = event.clientY - gesture.y;
+
+          if (!gesture.dragging) {
+            if (Math.max(Math.abs(dx), Math.abs(dy)) < CFG.spaceSwipe.startPx) return;
+            skipClick = true;
+            if (Math.abs(dx) <= Math.abs(dy)) {
+              gesture = null;
+              return;
+            }
+            gesture.dragging = true;
+            stage.setPointerCapture(event.pointerId);
+            stage.classList.add('drag');
+          }
+
+          gesture.shift = dx;
+          moveTrack(dx);
+        });
+
+        function finishSwipe(event) {
+          if (event.pointerId !== gesture?.id) return;
+          const { dragging, shift } = gesture;
+          gesture = null;
+          if (!dragging) return;
+
+          stage.classList.remove('drag');
+          const distance = Math.min(CFG.spaceSwipe.maxPx, stage.clientWidth * CFG.spaceSwipe.part);
+          const step = event.type === 'pointerup' && Math.abs(shift) >= distance ? Math.sign(-shift) : 0;
+          selectPhoto(index + step);
+        }
+
+        stage.addEventListener('pointerleave', (event) => {
+          if (event.pointerId === gesture?.id && !gesture.dragging) gesture = null;
+        });
+        stage.addEventListener('pointerup', finishSwipe);
+        stage.addEventListener('pointercancel', finishSwipe);
+        stage.addEventListener('lostpointercapture', finishSwipe);
+        stage.addEventListener('dragstart', (event) => event.preventDefault());
+
+        new ResizeObserver(() => {
+          if (!gesture?.dragging) return;
+          const { id } = gesture;
+          finishSwipe({ pointerId: id, type: 'pointercancel' });
+          if (stage.hasPointerCapture(id)) stage.releasePointerCapture(id);
+        }).observe(stage);
       });
 
-      // Territory section lightbox triggers
+      // Остальные исходные точки входа используют свой прежний список.
       document.querySelectorAll('[data-lightbox-key]').forEach((el) => {
         el.addEventListener('click', () => {
           openLightboxByKey(el.dataset.lightboxKey);
@@ -1934,59 +2881,115 @@
     }
 
     /* -----------------------------------------------------------------------
-     * 4. Full Photo Gallery (16 Photos) & Minimalist Filters
+     * 4. Общая фотогалерея с фильтрами
      * ----------------------------------------------------------------------- */
-    let activeGalleryFilter = 'all';
+    function gallerySpans(list, columns, featured = false) {
+      let remaining = columns;
+      return list.map((item, index) => {
+        if (featured && index < 3) return 2;
+
+        const preferred = featured && item.span?.includes('lg:col-span-2') ? 2 : 1;
+        const span = index === list.length - 1 ? remaining : Math.min(preferred, remaining);
+        remaining = span === remaining ? columns : remaining - span;
+        return span;
+      });
+    }
 
     function renderGallery(filter) {
-      activeGalleryFilter = filter;
       const grid = document.getElementById('galleryGrid');
       if (!grid) return;
 
       const list = filter === 'all'
         ? PHOTO_CATALOG
-        : PHOTO_CATALOG.filter((p) => p.category === filter);
+        : PHOTO_CATALOG.filter((photo) => photo.category === filter);
 
-      grid.innerHTML = '';
-      list.forEach((item) => {
-        const spanClass = filter === 'all' ? item.span : '';
+      const featured = filter === 'all' && list.length >= 3;
+      const compact = gallerySpans(list, 2);
+      const wide = gallerySpans(list, 4, featured);
+      const keys = list.map((photo) => photo.key);
+      const tiles = document.createDocumentFragment();
+
+      list.forEach((item, index) => {
         const fig = document.createElement('figure');
-        fig.className = `group relative overflow-hidden rounded-nordic border border-hairlineLight bg-stone cursor-pointer ${spanClass}`;
+        fig.className = 'group relative overflow-hidden rounded-nordic border border-hairlineLight bg-stone';
+        if (featured && index === 0) fig.classList.add('lg:row-span-2');
+        fig.style.setProperty('--gallery-compact', compact[index]);
+        fig.style.setProperty('--gallery-wide', wide[index]);
 
-        fig.innerHTML = `
-          <img
-            src="${resolvePhotoSrc(item.key)}"
-            data-photo-key="${item.key}"
-            alt="${item.caption}"
-            loading="lazy"
-            class="editorial-img w-full h-full object-cover"
-          />
-          <figcaption class="absolute inset-x-0 bottom-0 px-4 py-3 bg-gradient-to-t from-ink/55 via-ink/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-xs text-pure font-light">
-            ${item.caption}
-          </figcaption>
-        `;
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'absolute inset-0 w-full cursor-pointer';
+        button.setAttribute('aria-label', 'Открыть фото «' + item.caption + '»');
+        button.setAttribute('aria-haspopup', 'dialog');
+        button.addEventListener('click', () => openLightboxByKey(item.key, keys));
 
-        const img = fig.querySelector('img');
+        const img = document.createElement('img');
+        img.dataset.photoKey = item.key;
+        img.alt = item.caption;
+        img.title = item.caption;
+        img.width = item.width;
+        img.height = item.height;
+        img.loading = 'lazy';
+        img.decoding = 'async';
         attachImageFallback(img);
 
-        fig.addEventListener('click', () => {
-          openLightboxByKey(item.key, list.map((x) => x.key));
-        });
+        const picture = document.createElement('picture');
+        picture.append(img);
+        button.append(picture);
 
-        grid.appendChild(fig);
+        const caption = document.createElement('figcaption');
+        caption.className = 'pointer-events-none absolute inset-x-0 bottom-0 px-4 py-3 bg-gradient-to-t from-ink/55 via-ink/20 to-transparent opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-300 text-xs text-pure font-light';
+        caption.textContent = item.caption;
+        fig.append(button, caption);
+        tiles.append(fig);
       });
+
+      grid.replaceChildren(tiles);
     }
 
     function initGallery() {
       const tabs = document.querySelectorAll('[data-gallery-filter]');
+      const total = document.querySelector('[data-gallery-total]');
+      if (total) total.textContent = '(' + PHOTO_CATALOG.length + ')';
+
       tabs.forEach((tab) => {
         tab.addEventListener('click', () => {
-          tabs.forEach((t) => t.classList.remove('is-active'));
-          tab.classList.add('is-active');
+          tabs.forEach((item) => {
+            item.classList.toggle('is-active', item === tab);
+            item.setAttribute('aria-pressed', String(item === tab));
+          });
           renderGallery(tab.dataset.galleryFilter);
         });
       });
       renderGallery('all');
+    }
+
+    // Уличная лента открывает выбранный кадр в общем окне просмотра.
+    function initOutdoorMarquee() {
+      const viewport = document.querySelector('#marquee > div');
+      const track = viewport?.firstElementChild;
+      const set = track?.firstElementChild;
+      if (!set?.childElementCount) return;
+
+      const buttons = Array.from(set.querySelectorAll('button[data-marquee-key]'));
+      const keys = buttons.map((button) => button.dataset.marqueeKey);
+
+      // Второй набор продолжает движение за краем окна и исключён из порядка Tab.
+      const duplicate = set.cloneNode(true);
+      duplicate.setAttribute('aria-hidden', 'true');
+      duplicate.querySelectorAll('button').forEach((button) => { button.tabIndex = -1; });
+      track.append(duplicate);
+
+      const observer = new ResizeObserver(() => {
+        viewport.classList.toggle('is-running', set.offsetWidth >= viewport.clientWidth);
+      });
+      observer.observe(viewport);
+      observer.observe(set);
+
+      viewport.addEventListener('click', (event) => {
+        const button = event.target.closest('button[data-marquee-key]');
+        if (button) openLightboxByKey(button.dataset.marqueeKey, keys);
+      });
     }
 
     /* -----------------------------------------------------------------------
@@ -2248,13 +3251,14 @@
           return;
         }
 
-        // Skip duplicate bedroom photos and screenshot
-        if (lower.includes('8p1a2867') || lower.includes('8p1a2882') || lower.includes('image_4094a8')) {
+        // Служебный скриншот не относится к фотогалерее.
+        if (lower.includes('image_4094a8')) {
           skipped++;
           return;
         }
 
-        const matched = PHOTO_CATALOG.find((p) => lower.includes(p.key.toLowerCase()));
+        const matched = PHOTO_CATALOG.find((p) => lower.includes(p.key.toLowerCase()) ||
+          lower === p.filename.toLowerCase().split('/').at(-1));
         if (matched) {
           bindUploadedPhoto(matched.key, file);
           matchedPhotos++;
@@ -2339,6 +3343,8 @@
     }
 
     function cleanCloneForExport(clone) {
+      clone.querySelector('#marquee .marquee-set[aria-hidden]')?.remove();
+      clone.querySelector('#marquee > div')?.classList.remove('is-running');
       ['#mediaLoaderPillWrap', '#mediaModal', '#pageDropOverlay', '#embeddedBootScript'].forEach((sel) => {
         const el = clone.querySelector(sel);
         if (el) el.remove();
@@ -2520,6 +3526,96 @@
       );
       nodes.forEach((n) => obs.observe(n));
     }
+  </script>
+  <script>
+    (() => {
+      // Ряд с прокруткой [data-drag-scroll]: пальцем его двигает сам браузер, мышью — этот код.
+      // Полосы прокрутки у ряда нет, колесо мыши двигает страницу вниз, поэтому без перетаскивания
+      // посетитель с мышью до хвоста ряда не доберётся.
+      const CFG = {
+        dragScroll: {
+          startPx: 5,   // сдвиг мыши с нажатой кнопкой, после которого это перетаскивание, а не клик, px
+          edgePx: 1     // допуск округления: ряд уже окна больше чем на столько — ему есть куда ехать, px
+        }
+      };
+
+      function init() {
+        const updateCursor = row => {
+          const overflow = row.scrollWidth - row.clientWidth > CFG.dragScroll.edgePx;
+          row.classList.toggle('grab', overflow);
+          return overflow;
+        };
+        const resize = new ResizeObserver(entries => entries.forEach(entry => updateCursor(entry.target)));
+        document.querySelectorAll('[data-drag-scroll]').forEach((row) => {
+          let pressed = false;   // кнопка мыши нажата над рядом
+          let dragged = false;   // нажатие стало перетаскиванием — клик по ссылке отменяется
+          let startX = 0;
+          let startScroll = 0;
+
+          // Пересчитать при изменении ширины, даже если мышь остаётся над рядом.
+          resize.observe(row);
+
+          // При входе мыши повторно учитывается изменившееся содержимое.
+          row.addEventListener('pointerenter', (event) => {
+            if (event.pointerType !== 'mouse') return;
+            updateCursor(row);
+          });
+
+          row.addEventListener('pointerdown', (event) => {
+            if (event.pointerType !== 'mouse' || event.button !== 0 || !updateCursor(row)) return;
+            pressed = true;
+            dragged = false;
+            startX = event.clientX;
+            startScroll = row.scrollLeft;
+          });
+
+          row.addEventListener('pointermove', (event) => {
+            if (!pressed) return;
+            // кнопку отпустили за пределами ряда до начала перетаскивания — нажатие закончилось
+            if (!(event.buttons & 1)) {
+              release();
+              return;
+            }
+            const shift = event.clientX - startX;
+            if (!dragged) {
+              if (Math.abs(shift) < CFG.dragScroll.startPx) return;
+              dragged = true;
+              // захват после порога: обычный клик по ссылке остаётся у ссылки
+              row.setPointerCapture(event.pointerId);
+              row.classList.add('drag');
+              window.getSelection().removeAllRanges();
+            }
+            row.scrollLeft = startScroll - shift;
+          });
+
+          function release() {
+            if (!pressed) return;
+            pressed = false;
+            row.classList.remove('drag');
+            // клик после отпускания приходит в той же задаче; потом признак сбрасывается,
+            // чтобы следующий клик с клавиатуры не потерялся
+            setTimeout(() => { dragged = false; });
+          }
+
+          row.addEventListener('pointerup', release);
+          row.addEventListener('pointercancel', release);
+          row.addEventListener('lostpointercapture', release);
+
+          // Отпущенная после перетаскивания кнопка не открывает ссылку под курсором
+          row.addEventListener('click', (event) => {
+            if (!dragged) return;
+            event.preventDefault();
+            event.stopPropagation();
+          }, true);
+
+          // Родное перетаскивание ссылок и картинок мешает тянуть ряд
+          row.addEventListener('dragstart', (event) => event.preventDefault());
+        });
+      }
+
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
+      else init();
+    })();
   </script>
 </body>
 </html>
