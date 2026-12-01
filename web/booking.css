@@ -17,13 +17,17 @@
   --bk-sand-stripe: #e3c9a7;
   --bk-sand-picked: #d7b994;
   --bk-hatched-range: repeating-linear-gradient(135deg, var(--bk-range) 0 0.25rem, var(--bk-sand-stripe) 0.25rem 0.35rem);
-  --bk-gold-edge: #c89555;
-  --bk-gold-middle: #e9c681;
-  --bk-gold-light: #f3d9a1;
-  --bk-gold-ink: #32200f;
-  --bk-gold-sheen: rgb(255 249 228 / 0.65);
-  --bk-gold-time: 0.75s;
-  --bk-gold-gradient: linear-gradient(112deg, var(--bk-gold-edge), var(--bk-gold-light) 38%, var(--bk-gold-middle) 58%, var(--bk-gold-edge));
+  --bk-gold-edge: #77512f;
+  --bk-gold-warm: #63442f;
+  --bk-gold-brown: #4b3326;
+  --bk-gold-deep: #35221b;
+  --bk-gold-ink: #fff8ef;
+  --bk-gold-focus: #9b7444;
+  --bk-gold-sheen-soft: rgb(191 132 66 / 0.1);
+  --bk-gold-sheen: rgb(220 174 99 / 0.25);
+  --bk-gold-time: 7.5s;
+  --bk-gold-gradient: linear-gradient(90deg, var(--bk-gold-edge), var(--bk-gold-warm) 16%, var(--bk-gold-brown) 42%, var(--bk-gold-deep));
+  --bk-gold-reflection: linear-gradient(90deg, transparent, var(--bk-gold-sheen-soft) 26%, var(--bk-gold-sheen) 52%, var(--bk-gold-sheen-soft) 76%, transparent);
   --bk-alert: #8b3426;
   --bk-green-alert: #ffd1b8;
   --bk-overlay: rgb(26 21 16 / 0.6);
@@ -215,7 +219,7 @@ body:has(.bk-page) {
   pointer-events: none;
 }
 
-/* Единая позолота для основных кнопок на сайте и в формах. */
+/* Тёмно-коричневый фон с золотым отражением для основных кнопок. */
 .gold-action,
 .bk .bk-primary {
   position: relative;
@@ -231,16 +235,17 @@ body:has(.bk-page) {
   &::after {
     content: '';
     position: absolute;
-    inset: 0;
+    inset: 0 auto 0 0;
+    width: 40%;
+    z-index: -1;
     pointer-events: none;
     opacity: 0;
-    background: linear-gradient(105deg, transparent 30%, var(--bk-gold-sheen) 50%, transparent 70%);
-    background-size: 250% 100%;
+    background: var(--bk-gold-reflection);
   }
 }
 
 .gold-action:focus-visible {
-  outline: 2px solid currentColor;
+  outline: 2px solid var(--bk-gold-focus);
   outline-offset: 2px;
 }
 
@@ -261,15 +266,15 @@ body:has(.bk-page) {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  :is(.gold-action, .bk-primary):is(:hover, :focus-visible)::after {
-    animation: bk-gold-shine var(--bk-gold-time) ease-out both;
+  :is(.gold-action, .bk-primary):not(:disabled)::after {
+    animation: bk-gold-shine var(--bk-gold-time) ease-in-out infinite;
   }
 }
 
 @keyframes bk-gold-shine {
-  0% { opacity: 0; background-position: 100% 0; }
-  25%, 75% { opacity: 1; }
-  100% { opacity: 0; background-position: 0 0; }
+  0% { opacity: 0; transform: translateX(-100%); }
+  10%, 30% { opacity: 1; }
+  46%, 100% { opacity: 0; transform: translateX(250%); }
 }
 
 .bk-foot, .bk-estimate, .bk-actions, .bk-quick {
