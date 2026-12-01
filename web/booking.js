@@ -34,6 +34,11 @@
     free: 'Бесплатно',
     overCapacity: 'Уменьшите число дополнительных гостей с ночёвкой.',
     guestCapacity: 'Проверьте состав гостей',
+    adultsLabel: { one: 'взрослый', few: 'взрослых', many: 'взрослых', other: 'взрослых' },
+    kidsLabel: { one: 'ребёнок', few: 'ребёнка', many: 'детей', other: 'детей' },
+    childrenAge: 'до 12 лет',
+    ofWhom: 'из них',
+    headcount: 'Всего',
     perNight: 'за ночь',
     perVisit: 'за визит',
     dayVisitSummary: 'без ночёвки',
@@ -44,7 +49,6 @@
     tub: 'Банный чан',
     dog: 'Маленькая собака',
     bikes: 'Велосипеды для взрослых',
-    arrivalTime: 'Планируемое время приезда',
     wishes: 'Пожелания',
     deposit: 'Возвратный залог по объявлению Суточно.ру',
     discount: 'Хозяин уточнит скидку от 5 ночей.',
@@ -133,7 +137,7 @@
     ]);
   }
 
-  function quote({ checkin, checkout, adults, children = 0, dayGuests = 0, tub = 0, dog = false }) {
+  function quote({ checkin, checkout, adults, children = 0, dayGuests = 0, tub = 0, dog = false, tubWhen = '' }) {
     const start = parseDay(checkin);
     const end = parseDay(checkout);
     const nights = start === null || end === null ? 0 : end - start;
@@ -147,14 +151,20 @@
     const overnightFee = validDates ? extraGuests * nights * CFG.extras.guest : 0;
     const dayFee = dayGuests * CFG.extras.day;
     const lodging = exactPackage ? [[L.package, CFG.package.amount]] : validDates ? lodgingLines(start, end) : [];
-    const lines = [...lodging];
+    const stayLines = [...lodging];
     if (overnightFee) {
-      lines.push([L.addGuest + ' (' + extraGuests + ' × ' + nights + ')', overnightFee]);
+      stayLines.push([L.addGuest + ' (' + extraGuests + ' × ' + nights + ')', overnightFee]);
     }
-    if (validDates && children) lines.push([L.freeChildren + ' × ' + children, 0]);
-    if (dayFee) lines.push([L.dayGuests + ' × ' + dayGuests, dayFee]);
-    if (tub) lines.push([L.tub + ' × ' + tub, tub * CFG.extras.tub]);
-    if (dog) lines.push([L.dog, CFG.extras.dog, true]);
+    if (validDates && children) stayLines.push([L.freeChildren + ' × ' + children, 0]);
+    if (dayFee) stayLines.push([L.dayGuests + ' × ' + dayGuests, dayFee]);
+
+    const serviceLines = [];
+    if (tub) {
+      const label = L.tub + ' × ' + tub + (tubWhen ? ' (' + tubWhen + ')' : '');
+      serviceLines.push([label, tub * CFG.extras.tub]);
+    }
+    if (dog) serviceLines.push([L.dog, CFG.extras.dog, true]);
+    const lines = [...stayLines, ...serviceLines];
 
     const discount = validDates && !exactPackage && nights >= CFG.discountNights;
     const notes = [];
@@ -163,13 +173,23 @@
     if (dog) notes.push(L.dogRate);
     const total = lines.reduce((sum, line) => sum + line[1], 0);
     return { validDates, nights, exactPackage, overlapsPackage, overCapacity,
-      extraGuests, overnightFee, dayFee, discount, notes, lodging, lines, total };
+      extraGuests, overnightFee, dayFee, discount, notes, lodging, stayLines, serviceLines, lines, total };
   }
 
   function addText(parent, tag, value) {
     const node = document.createElement(tag);
     node.textContent = value;
     return parent.appendChild(node);
+  }
+
+  function showCostLines(list, lines) {
+    list.replaceChildren();
+    list.hidden = !lines.length;
+    for (const [label, cost, from] of lines) {
+      const row = list.appendChild(document.createElement('li'));
+      addText(row, 'span', label);
+      if (cost !== undefined) addText(row, 'span', cost === 0 ? L.free : (from ? 'от ' : '') + rub(cost));
+    }
   }
 
   function mount(form) {
@@ -203,31 +223,24 @@
     let prepared = '';
 
     function data() {
+      const tub = amount('tub');
       return {
         checkin: fieldValue('checkin'), checkout: fieldValue('checkout'),
         adults: amount('adults', CFG.defaultAdults) + amount('extraGuests'),
         children: flag('childrenUnder12') ? amount('children') : 0,
-        dayGuests: amount('dayGuests'), tub: amount('tub'), dog: flag('dog')
+        dayGuests: amount('dayGuests'), tub, dog: flag('dog'),
+        tubWhen: tub ? [fieldValue('tubDate'), fieldValue('tubTime')].filter(Boolean).join(' ') : ''
       };
     }
 
-    function wishes(values) {
-      const options = [];
-      if (values.tub) {
-        const tubWhen = [fieldValue('tubDate'), fieldValue('tubTime')].filter(Boolean).join(' ');
-        options.push(L.tub + ' × ' + values.tub + (tubWhen ? ' (' + tubWhen + ')' : ''));
-      }
-      if (values.dog) {
-        const dogDetails = fieldValue('dogDetails').trim();
-        options.push(L.dog + (dogDetails ? ' — ' + dogDetails : ''));
-      }
+    function wishes(serviceLines) {
+      const options = [...serviceLines];
       for (const name of ['selfCheckin', 'documents', 'sup']) {
         const input = field(name);
-        if (input?.checked) options.push(input.labels[0].querySelector('span').firstChild.textContent.trim());
+        if (input?.checked) options.push([input.labels[0].querySelector('span').firstChild.textContent.trim()]);
       }
-      if (amount('bikes')) options.push(L.bikes + ' × ' + amount('bikes'));
-      if (fieldValue('arrivalTime')) options.push(L.arrivalTime + ' — ' + fieldValue('arrivalTime'));
-      if (fieldValue('comment').trim()) options.push(L.wishes + ' — ' + fieldValue('comment').trim());
+      if (amount('bikes')) options.push([L.bikes + ' × ' + amount('bikes')]);
+      if (fieldValue('comment').trim()) options.push([L.wishes + ' — ' + fieldValue('comment').trim()]);
       return options;
     }
 
@@ -252,13 +265,10 @@
       const services = panes.get('services');
       if (!services) return;
       const tubTimes = services.querySelector('[data-bk-tub-times]');
-      const dogDetails = services.querySelector('[data-bk-dog-details]');
       const tubDate = field('tubDate');
       tubTimes.hidden = !amount('tub');
-      dogDetails.hidden = !flag('dog');
       tubDate.disabled = tubTimes.hidden;
       field('tubTime').disabled = tubTimes.hidden;
-      field('dogDetails').disabled = dogDetails.hidden;
       const stayStart = fieldValue('checkin');
       const stayEnd = fieldValue('checkout');
       tubDate.min = stayStart || isoDay(currentDay());
@@ -292,14 +302,13 @@
         guestPane.querySelector('[data-bk-guest-cost]').textContent = guestCostText(result);
       }
 
-      const options = wishes(values);
+      const options = wishes(result.serviceLines);
       form.querySelector('[data-bk-open="services"] [data-bk-value]').textContent =
         options.length ? counted(options.length, L.options) : initial.services;
 
-      heroBreakdown.hidden = !result.validDates;
-      heroBreakdown.textContent = result.validDates
-        ? [counted(result.nights, L.nights), ...result.lodging.map(([label]) => label)].join(' · ')
-        : '';
+      const nightsText = result.validDates ? counted(result.nights, L.nights) : null;
+      const rateText = result.lodging.length === 1 ? result.lodging[0][0] : null;
+      heroBreakdown.textContent = [nightsText, rateText].filter(Boolean).join(' · ');
       form.querySelectorAll('[data-bk-estimate]').forEach(label => {
         if (result.validDates) {
           label.textContent = label === heroEstimate ? initial.estimate : L.estimate;
@@ -310,19 +319,13 @@
       form.querySelectorAll('[data-bk-amount]').forEach(output => {
         output.textContent = estimateText(result);
       });
-      form.querySelectorAll('[data-bk-costs]').forEach(list => {
-        list.replaceChildren();
-        const lines = result.lines.slice();
-        if (result.validDates && panes.get('contact')?.contains(list)) {
-          lines.push([L.deposit + ' (отдельно)', CFG.extras.deposit]);
-        }
-        list.hidden = !lines.length || result.overCapacity;
-        for (const [label, cost, from] of lines) {
-          const row = list.appendChild(document.createElement('li'));
-          addText(row, 'span', label);
-          addText(row, 'span', cost === 0 ? L.free : (from ? 'от ' : '') + rub(cost));
-        }
-      });
+      const contact = panes.get('contact');
+      if (contact) {
+        const rates = result.overCapacity ? [] : [...result.stayLines];
+        if (result.validDates && !result.overCapacity) rates.push([L.deposit + ' (отдельно)', CFG.extras.deposit]);
+        showCostLines(contact.querySelector('[data-bk-costs]'), rates);
+        showCostLines(contact.querySelector('[data-bk-request-services]'), result.overCapacity ? [] : options);
+      }
       form.querySelectorAll('[data-bk-notes]').forEach(note => {
         note.textContent = result.notes.join(' ');
         note.hidden = !result.notes.length;
@@ -574,11 +577,9 @@
       stayLength.textContent = info.nights;
       stayLength.hidden = !info.nights;
       contact.querySelector('[data-bk-date-action]').hidden = Boolean(info.nights);
-      contact.querySelector('[data-bk-request-guests]').textContent = info.guests;
-      const list = contact.querySelector('[data-bk-request-services]');
-      list.replaceChildren();
-      selection.options.forEach(option => addText(list, 'li', option));
-      list.hidden = selection.options.length === 0;
+      const guestList = contact.querySelector('[data-bk-request-guests]');
+      guestList.replaceChildren();
+      info.guests.forEach(guest => addText(guestList, 'li', guest));
       contact.querySelector('.bk-contact').hidden = false;
       contact.querySelector('.bk-ready').hidden = true;
       showPane('contact', trigger);
@@ -592,11 +593,13 @@
         ? fullFormat.format(dayDate(start)) + ' — ' + fullFormat.format(dayDate(end))
         : L.datesMissing;
       const nights = hasRange ? counted(result.nights, L.nights) : '';
-      const guestCount = values.adults + values.children;
-      let guests = counted(guestCount, L.guests) + ' · ' + values.adults + ' ' + L.adult;
-      if (result.extraGuests) guests += ' · ' + L.addGuest.toLowerCase() + ': ' + result.extraGuests;
-      if (values.children) guests += ' · ' + L.freeChildren.toLowerCase() + ': ' + values.children + ' (' + L.free.toLowerCase() + ')';
-      if (values.dayGuests) guests += ' · ' + L.dayGuests.toLowerCase() + ': ' + values.dayGuests;
+      const adultCount = values.adults + values.dayGuests;
+      const dayGuests = values.dayGuests ? ', ' + L.ofWhom + ' ' + number.format(values.dayGuests) + ' ' + L.dayVisitSummary : '';
+      const guests = [counted(adultCount, L.adultsLabel) + dayGuests];
+      if (values.children) {
+        guests.push(counted(values.children, L.kidsLabel) + ' ' + L.childrenAge + ' ' + L.free.toLowerCase());
+        guests.push(L.headcount + ' ' + counted(adultCount + values.children, L.guests));
+      }
       return { dates, guests, nights };
     }
 
@@ -635,9 +638,9 @@
         L.greeting,
         L.phone + ': ' + phone.value.trim(),
         L.dates + ': ' + info.dates + (info.nights ? ' · ' + info.nights + ' (с 16:00 / до 12:00)' : ''),
-        L.guestsLabel + ': ' + info.guests
+        L.guestsLabel + ': ' + info.guests.join(' · ')
       ];
-      if (options.length) lines.push(L.servicesLabel + ':\n• ' + options.join('\n• '));
+      if (options.length) lines.push(L.servicesLabel + ':\n• ' + options.map(([label]) => label).join('\n• '));
       lines.push(L.estimate + ': ' + estimateText(result));
       if (result.notes.length) lines.push(result.notes.join(' '));
       prepared = lines.join('\n');

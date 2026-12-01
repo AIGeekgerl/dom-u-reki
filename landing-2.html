@@ -11,8 +11,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Forum&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="web/booking.css?v=6">
-  <script src="web/booking.js?v=5" defer></script>
+  <link rel="stylesheet" href="web/booking.css?v=7">
+  <script src="web/booking.js?v=6" defer></script>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -210,7 +210,7 @@
       <nav aria-label="Основная навигация" class="hidden xl:flex items-center gap-7 text-[11px] tracking-[0.18em] uppercase font-normal">
         <a href="#about" class="hover:opacity-65 transition-opacity py-1">О доме</a>
         <a href="#spaces" class="hover:opacity-65 transition-opacity py-1">Пространства</a>
-        <a href="#amenities" class="hover:opacity-65 transition-opacity py-1">Удобства</a>
+        <a href="#idlink-bedrooms" class="hover:opacity-65 transition-opacity py-1">Удобства</a>
         <a href="#territory" class="hover:opacity-65 transition-opacity py-1">Участок</a>
         <a href="#rates" class="hover:opacity-65 transition-opacity py-1">Тарифы</a>
         <a href="#gallery" class="hover:opacity-65 transition-opacity py-1">Галерея</a>
@@ -259,7 +259,7 @@
         <nav class="mt-6 flex flex-col">
           <a href="#about" class="mobile-nav-link py-3.5 text-xs tracking-[0.18em] uppercase text-body hover:text-ink border-b border-hairlineLight transition-colors">О доме</a>
           <a href="#spaces" class="mobile-nav-link py-3.5 text-xs tracking-[0.18em] uppercase text-body hover:text-ink border-b border-hairlineLight transition-colors">Пространства</a>
-          <a href="#amenities" class="mobile-nav-link py-3.5 text-xs tracking-[0.18em] uppercase text-body hover:text-ink border-b border-hairlineLight transition-colors">Удобства</a>
+          <a href="#idlink-bedrooms" class="mobile-nav-link py-3.5 text-xs tracking-[0.18em] uppercase text-body hover:text-ink border-b border-hairlineLight transition-colors">Удобства</a>
           <a href="#territory" class="mobile-nav-link py-3.5 text-xs tracking-[0.18em] uppercase text-body hover:text-ink border-b border-hairlineLight transition-colors">Участок</a>
           <a href="#rates" class="mobile-nav-link py-3.5 text-xs tracking-[0.18em] uppercase text-body hover:text-ink border-b border-hairlineLight transition-colors">Тарифы</a>
           <a href="#gallery" class="mobile-nav-link py-3.5 text-xs tracking-[0.18em] uppercase text-body hover:text-ink border-b border-hairlineLight transition-colors">Галерея</a>
@@ -322,7 +322,6 @@
     <div class="relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-8 text-center text-pure my-auto">
       <h1 class="font-serif hero-title text-pure">Дом у реки</h1>
       <p class="bk-hero-lead">Снять современный барнхаус посуточно в&nbsp;60&nbsp;км от&nbsp;Москвы</p>
-      <p class="bk-hero-description">Современный дом с панорамными окнами в популярном стиле барнхаус (65,9 м² на участке 15 соток) в уединённом месте на живописном берегу реки Слогавка. Дом 2023 года постройки с новой мебелью и техникой для комфортного отдыха до четырёх взрослых вдали от городской суеты. Подъезд по Носовихинскому шоссе.</p>
 
       <!-- Бронирование на первом экране -->
       <form class="bk bk-hero" aria-label="Бронирование дома" data-bk>
@@ -342,7 +341,7 @@
         </div>
         <div class="bk-foot">
           <div class="bk-foot-info">
-            <p class="bk-note" data-bk-hero-breakdown hidden></p>
+            <p class="bk-note" data-bk-hero-breakdown></p>
             <p class="bk-confirm">Даты и итоговую стоимость подтвердит хозяин</p>
           </div>
           <p class="bk-estimate" role="status">
@@ -432,7 +431,6 @@
                 <input type="checkbox" name="dog">
                 <span>Приедем с маленькой собакой<small>По согласованию, от 1 500 ₽</small></span>
               </label>
-              <label class="bk-label" data-bk-dog-details hidden>Порода или размер собаки<input type="text" name="dogDetails" maxlength="80" placeholder="Например, шпиц" disabled></label>
             </section>
             <section class="bk-group">
               <h3>Пожелания к заезду</h3>
@@ -456,7 +454,6 @@
                 <input type="checkbox" name="sup">
                 <span>Уточнить наличие сапбордов</span>
               </label>
-              <label class="bk-label">Планируемое время приезда<input type="time" name="arrivalTime"></label>
               <label class="bk-label">Другие пожелания<textarea name="comment" rows="2" maxlength="400" placeholder="Например, нужен ранний заезд"></textarea></label>
             </section>
           </div>
@@ -475,12 +472,12 @@
           <div class="bk-request">
             <p class="bk-range" data-bk-request-dates>Даты проживания</p>
             <p data-bk-request-nights hidden></p>
-            <p data-bk-request-guests>Состав гостей</p>
+            <ul data-bk-request-guests></ul>
             <div class="bk-actions" data-bk-date-action hidden>
               <button type="button" data-bk-contact-dates>Выбрать даты</button>
             </div>
-            <ul class="bk-list" data-bk-request-services hidden></ul>
             <ul class="bk-costs" data-bk-costs hidden></ul>
+            <ul class="bk-costs" data-bk-request-services hidden></ul>
             <p class="bk-estimate" role="status">
               <span data-bk-estimate>Стоимость проживания</span>
               <span data-bk-amount>от 5 900 ₽ / ночь</span>
@@ -645,7 +642,7 @@
     </div>
 
     <!-- SPREAD 2: Две уютные спальни по 6,1 м² (#FFFFFF) -->
-    <div class="bg-pure py-24 sm:py-28 px-5 sm:px-8 lg:px-12 border-t border-hairlineLight">
+    <div id="idlink-bedrooms" class="scroll-mt-[5.25rem] bg-pure py-24 sm:py-28 px-5 sm:px-8 lg:px-12 border-t border-hairlineLight">
       <div class="max-w-[1260px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
         <!-- Text Side (Left on Desktop) -->
         <div class="lg:col-span-5 lg:pr-4 order-2 lg:order-1 space-y-6 reveal">
@@ -1381,7 +1378,7 @@
         <nav class="flex flex-wrap gap-x-6 gap-y-2.5 text-[11px] tracking-[0.16em] uppercase text-body">
           <a href="#about" class="hover:text-ink transition-colors">О доме</a>
           <a href="#spaces" class="hover:text-ink transition-colors">Пространства</a>
-          <a href="#amenities" class="hover:text-ink transition-colors">Удобства</a>
+          <a href="#idlink-bedrooms" class="hover:text-ink transition-colors">Удобства</a>
           <a href="#territory" class="hover:text-ink transition-colors">Участок</a>
           <a href="#rates" class="hover:text-ink transition-colors">Тарифы</a>
           <a href="#gallery" class="hover:text-ink transition-colors">Галерея</a>
